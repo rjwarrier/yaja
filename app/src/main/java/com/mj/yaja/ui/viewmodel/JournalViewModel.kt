@@ -14,6 +14,8 @@ import com.mj.yaja.data.DailyJournalMetrics
 import com.mj.yaja.data.EventItem
 import com.mj.yaja.data.EventIndexRepository
 import com.mj.yaja.data.EntryKind
+import com.mj.yaja.data.IcsEvent
+import com.mj.yaja.data.toEventEntryText
 import com.mj.yaja.data.applyEntryKindMetadata
 import com.mj.yaja.data.FabPlacement
 import com.mj.yaja.data.FontScalePreference
@@ -70,6 +72,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -93,6 +96,8 @@ data class JournalUiState(
         val activeKeywordFilter: KeywordDefinition? = null,
         val keywordFilteredEntries: List<Pair<LocalDate, List<KeywordMatch>>>? = null
 )
+
+data class EventDraft(val date: LocalDate, val text: String, val position: Int, val total: Int)
 
 sealed interface ExternalOpenRequest {
     data class Date(val date: LocalDate) : ExternalOpenRequest
@@ -176,6 +181,13 @@ class JournalViewModel(
     val toastEvents: SharedFlow<String> = _toastEvents
     private val _externalOpenRequests = MutableSharedFlow<ExternalOpenRequest>()
     val externalOpenRequests: SharedFlow<ExternalOpenRequest> = _externalOpenRequests
+    // StateFlow (not SharedFlow) so drafts that arrive before the UI collects, or while the
+    // PIN screen is up, wait until JournalApp can open Add Entry for them.
+    private val _eventDrafts = MutableStateFlow<List<EventDraft>>(emptyList())
+    val eventDrafts: StateFlow<List<EventDraft>> = _eventDrafts.asStateFlow()
+    // Several events in one file: JournalApp shows a checklist before any are queued.
+    private val _eventChoices = MutableStateFlow<List<IcsEvent>>(emptyList())
+    val eventChoices: StateFlow<List<IcsEvent>> = _eventChoices.asStateFlow()
     private var lastBackgroundToastMessage: String? = null
     private var lastBackgroundToastAt: Long = 0L
 
@@ -943,6 +955,32 @@ class JournalViewModel(
             _externalOpenRequests.emit(ExternalOpenRequest.Date(date))
         }
     }
+
+    /** Shared/opened calendar events: one goes straight to Add Entry, several ask which to keep first. */
+    fun openEventDrafts(events: List<IcsEvent>) {
+        if (events.size == 1) queueEventDrafts(events) else _eventChoices.value = events
+    }
+
+    /** Each queued event opens its own prefilled Add Entry, one after another. */
+    fun queueEventDrafts(events: List<IcsEvent>) {
+        _eventChoices.value = emptyList()
+        _eventDrafts.value = events.mapIndexed { i, event ->
+            EventDraft(event.date ?: LocalDate.now(), event.toEventEntryText(), position = i + 1, total = events.size)
+        }
+    }
+
+    fun dismissEventChoices() {
+        _eventChoices.value = emptyList()
+    }
+
+    /** Selects the next draft's day so Add Entry saves it there. */
+    fun prepareNextEventDraft() {
+        val next = _eventDrafts.value.firstOrNull() ?: return
+        clearEditing()
+        selectDate(next.date)
+    }
+
+    fun consumeEventDraft(): EventDraft? = _eventDrafts.getAndUpdate { it.drop(1) }.firstOrNull()
 
     private suspend fun carryForwardOpenTodosIfNeeded(date: LocalDate) {
         if (date != LocalDate.now() || !settingsRepository.carryForwardTodosEnabled.value) return

@@ -1491,6 +1491,11 @@
     <string name="action_open">Open</string>
     <string name="addentry_cd_enter_focus_mode">Enter focus mode</string>
     <string name="addentry_focus_mode_hint">Switched to focus mode — not enough room for text.</string>
+    <string name="calendar_event_picker_title">Add calendar events</string>
+    <string name="calendar_event_picker_add">Add %1$d</string>
+    <string name="calendar_event_all_day">All day</string>
+    <string name="calendar_event_position">Event %1$d of %2$d — save or discard for the next</string>
+    <string name="calendar_event_import_failed">Couldn\'t read that calendar event.</string>
     <string name="addentry_cd_exit_focus_mode">Exit focus mode</string>
     <string name="addentry_reading_time_format">%1$d min read</string>
     <string name="home_cd_enable_hide_text_mode">Enable hide text mode</string>

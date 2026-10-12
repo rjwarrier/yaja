@@ -6,6 +6,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AlertDialog
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.toMutableStateList
+import androidx.compose.runtime.remember
+import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +31,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.mj.yaja.R
 import com.mj.yaja.data.EntryTemplate
+import com.mj.yaja.data.IcsEvent
+import java.time.format.DateTimeFormatter
 
 @Composable
 fun DiscardChangesDialog(
@@ -186,5 +200,68 @@ fun TemplateMergeDialog(
                 dismissButton = {
                         TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 }
+        )
+}
+
+/** Several events in one shared/opened calendar file: tick the ones to add. All start ticked. */
+@Composable
+fun CalendarEventPickerDialog(
+        events: List<IcsEvent>,
+        onConfirm: (List<IcsEvent>) -> Unit,
+        onDismiss: () -> Unit
+) {
+        val checked = remember(events) { events.map { true }.toMutableStateList() }
+        val selectedCount = checked.count { it }
+        val dateFormatter = remember { DateTimeFormatter.ofPattern("EEE, d MMM yyyy") }
+        val allDay = stringResource(R.string.calendar_event_all_day)
+        AlertDialog(
+                onDismissRequest = onDismiss,
+                title = { Text(stringResource(R.string.calendar_event_picker_title)) },
+                text = {
+                        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                                events.forEachIndexed { i, event ->
+                                        Row(
+                                                modifier =
+                                                        Modifier.fillMaxWidth()
+                                                                .toggleable(
+                                                                        value = checked[i],
+                                                                        role = Role.Checkbox,
+                                                                        onValueChange = { checked[i] = it }
+                                                                )
+                                                                .padding(vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                                Checkbox(checked = checked[i], onCheckedChange = null)
+                                                Spacer(Modifier.width(8.dp))
+                                                Column {
+                                                        Text(
+                                                                event.title.ifBlank { "Event" },
+                                                                style = MaterialTheme.typography.bodyLarge,
+                                                                color = MaterialTheme.colorScheme.onSurface
+                                                        )
+                                                        Text(
+                                                                listOfNotNull(
+                                                                        event.date?.format(dateFormatter),
+                                                                        event.time?.let { "%02d:%02d".format(it.hour, it.minute) } ?: allDay
+                                                                ).joinToString(" · "),
+                                                                style = MaterialTheme.typography.bodySmall
+                                                        )
+                                                }
+                                        }
+                                }
+                        }
+                },
+                confirmButton = {
+                        Button(
+                                onClick = { onConfirm(events.filterIndexed { i, _ -> checked[i] }) },
+                                enabled = selectedCount > 0
+                        ) { Text(stringResource(R.string.calendar_event_picker_add, selectedCount)) }
+                },
+                dismissButton = {
+                        TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+                },
+                containerColor = MaterialTheme.colorScheme.surface,
+                titleContentColor = MaterialTheme.colorScheme.onSurface,
+                textContentColor = MaterialTheme.colorScheme.onSurfaceVariant
         )
 }

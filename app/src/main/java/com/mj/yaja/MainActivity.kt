@@ -4,16 +4,21 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.remember
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
+import androidx.lifecycle.lifecycleScope
 import com.mj.yaja.data.KeywordMatchCache
 import com.mj.yaja.data.KeywordRepository
 import com.mj.yaja.data.MarkdownFileManager
 import com.mj.yaja.data.SettingsRepository
+import com.mj.yaja.data.parseIcsEvents
 import com.mj.yaja.ui.app.JournalApp
 import com.mj.yaja.ui.viewmodel.JournalViewModel
 import com.mj.yaja.ui.widget.WidgetAppearanceHelper
@@ -22,6 +27,9 @@ import com.mj.yaja.ui.widget.TodoListWidgetProvider
 import com.mj.yaja.util.PerformanceTrace
 import java.time.LocalDate
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
@@ -161,6 +169,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleExternalOpenIntent(intent: Intent?) {
         if (intent == null) return
+        if (handleCalendarEventIntent(intent)) return
         if (intent.action == ACTION_OPEN_TODAY) {
             // Consume the action so configuration changes don't re-trigger navigation.
             intent.action = Intent.ACTION_MAIN
@@ -175,10 +184,41 @@ class MainActivity : AppCompatActivity() {
         intent.removeExtra(TodoListWidgetProvider.EXTRA_ENTRY_INDEX)
     }
 
+    /** .ics/.vcs opened (VIEW) or shared (SEND) from a calendar or file manager. */
+    private fun handleCalendarEventIntent(intent: Intent): Boolean {
+        val isCalendarType = intent.type?.lowercase() in CALENDAR_MIME_TYPES
+        val uri: Uri? =
+            when (intent.action) {
+                Intent.ACTION_VIEW -> intent.data
+                Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                else -> return false
+            }
+        val inlineText = intent.getStringExtra(Intent.EXTRA_TEXT)?.takeIf { it.contains("BEGIN:VEVENT") }
+        if (!isCalendarType && inlineText == null) return false
+        // Consume so a configuration change doesn't import the event twice.
+        intent.action = Intent.ACTION_MAIN
+
+        lifecycleScope.launch {
+            val events = withContext(Dispatchers.IO) {
+                runCatching {
+                    inlineText?.let { parseIcsEvents(it) }
+                        ?: uri?.let { contentResolver.openInputStream(it)?.bufferedReader()?.useLines { lines -> parseIcsEvents(lines) } }
+                }.getOrNull()
+            }
+            if (events.isNullOrEmpty()) {
+                Toast.makeText(this@MainActivity, R.string.calendar_event_import_failed, Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            viewModel.openEventDrafts(events)
+        }
+        return true
+    }
+
     fun getAppActivityContext(): Context = applicationContext
 
     companion object {
         /** Launched by the "Today" app shortcut (res/xml/shortcuts.xml). */
         const val ACTION_OPEN_TODAY = "com.mj.yaja.action.OPEN_TODAY"
+        private val CALENDAR_MIME_TYPES = setOf("text/calendar", "text/x-vcalendar")
     }
 }

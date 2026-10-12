@@ -18,8 +18,10 @@ import com.mj.yaja.data.NavigationChromeMode
 import com.mj.yaja.ui.navigation.Route
 import com.mj.yaja.ui.design.ProvideAnimationPreference
 import com.mj.yaja.ui.theme.JournalTheme
+import com.mj.yaja.ui.screens.CalendarEventPickerDialog
 import com.mj.yaja.ui.viewmodel.ExternalOpenRequest
 import com.mj.yaja.ui.viewmodel.JournalViewModel
+import kotlinx.coroutines.flow.first
 
 @Composable
 fun JournalApp(
@@ -129,6 +131,40 @@ fun JournalApp(
                         }
                     }
                 }
+            }
+
+            // Re-fires when Add Entry closes, so queued calendar events open one after another.
+            val eventDrafts by viewModel.eventDrafts.collectAsStateWithLifecycle()
+            LaunchedEffect(eventDrafts, currentRoute) {
+                val route = currentRoute ?: return@LaunchedEffect
+                if (
+                    eventDrafts.isNotEmpty() &&
+                    route != Route.PinLock.path &&
+                    route != Route.Onboarding.path &&
+                    route != Route.AddEntry.path
+                ) {
+                    // NavHost keys its animation by route, so pushing Add Entry while the previous
+                    // one is still animating out leaves Home on screen. Wait for it to leave first.
+                    navController.visibleEntries.first { entries ->
+                        entries.none { it.destination.route == Route.AddEntry.path }
+                    }
+                    viewModel.prepareNextEventDraft()
+                    navController.navigate(Route.AddEntry.path) { launchSingleTop = true }
+                }
+            }
+
+            val eventChoices by viewModel.eventChoices.collectAsStateWithLifecycle()
+            if (
+                eventChoices.isNotEmpty() &&
+                currentRoute != null &&
+                currentRoute != Route.PinLock.path &&
+                currentRoute != Route.Onboarding.path
+            ) {
+                CalendarEventPickerDialog(
+                    events = eventChoices,
+                    onConfirm = viewModel::queueEventDrafts,
+                    onDismiss = viewModel::dismissEventChoices
+                )
             }
 
             LaunchedEffect(shouldConsumeOnboardingLaunchRequest) {

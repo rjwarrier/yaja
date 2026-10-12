@@ -103,6 +103,22 @@ fun AddEntryScreen(
                 }
         var selectedEntryKind by
                 remember(editingEntry, initialEntryKind) { mutableStateOf(initialEntryKind) }
+        // Shared calendar event: applied after the initial state so it counts as unsaved
+        // and back asks before discarding it.
+        LaunchedEffect(Unit) {
+                if (editingEntry != null) return@LaunchedEffect
+                viewModel.consumeEventDraft()?.let { draft ->
+                        selectedEntryKind = EntryKind.EVENT
+                        textFieldValue = buildInitialEntryTextFieldValue(draft.text)
+                        if (draft.total > 1) {
+                                Toast.makeText(
+                                        context,
+                                        context.getString(R.string.calendar_event_position, draft.position, draft.total),
+                                        Toast.LENGTH_SHORT
+                                ).show()
+                        }
+                }
+        }
         var selectedListMode by remember { mutableStateOf(ListInsertMode.NONE) }
         val defaultRecordedTime =
                 remember(editingEntry) {
