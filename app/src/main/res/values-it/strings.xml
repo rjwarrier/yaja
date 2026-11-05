@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">Scorri per cambiare data</string>
     <string name="settings_swipe_navigate_subtitle">Scorri da destra a sinistra per avanzare di una data e da sinistra a destra per tornare indietro.</string>
     <string name="settings_drag_reorder_title">Attiva il riordino con trascinamento</string>
-    <string name="settings_drag_reorder_subtitle">Tieni premute le voci per riordinarle</string>
+    <string name="settings_drag_reorder_subtitle">Trascina la maniglia per riordinare le voci</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Dati e ripristino</string>
@@ -1655,4 +1655,10 @@ Evento</string>
     <string name="shortcodes_code_hint">Testo che attiva l\'espansione, ad es. @today</string>
     <string name="shortcodes_expansion_hint">In cosa si espande quando digitato</string>
     <string name="shortcodes_help_format_codes_title">Codici di formato</string>
+    <string name="settings_day_header_mode">Intestazione del giorno</string>
+    <string name="day_header_hidden">Nascosta</string>
+    <string name="entry_drag_handle">Trascina la maniglia per riordinare le voci</string>
+    <string name="settings_day_header_mode_subtitle">Scegli la disposizione dell’intestazione del giorno.</string>
+    <string name="settings_small_display">Display piccolo</string>
+    <string name="settings_small_display_subtitle">Usa layout compatti senza ridurre il testo.</string>
 </resources>

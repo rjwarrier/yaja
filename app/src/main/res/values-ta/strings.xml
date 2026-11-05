@@ -420,7 +420,7 @@
     <string name="settings_swipe_navigate_title">தேதிகளை வழிசெலுத்த ஸ்வைப் செய்யவும்</string>
     <string name="settings_swipe_navigate_subtitle">ஒரு தேதி முன்னோக்கிச் செல்ல வலமிருந்து இடமாகவும், பின்னோக்கிச் செல்ல இடமிருந்து வலமாகவும் ஸ்வைப் செய்யவும்.</string>
     <string name="settings_drag_reorder_title">இழுத்து வரிசைப்படுத்துதலை இயக்கு</string>
-    <string name="settings_drag_reorder_subtitle">பதிவுகளை மறுசீரமைக்க அவற்றை நீண்ட நேரம் அழுத்தவும்</string>
+    <string name="settings_drag_reorder_subtitle">பதிவுகளை மறுவரிசைப்படுத்த கைப்பிடியை இழுக்கவும்</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">தரவு &amp; மீட்பு</string>
@@ -1659,4 +1659,10 @@
     <string name="shortcodes_code_hint">விரிவாக்கத்தைத் தொடங்கும் உரை, எ.கா. @today</string>
     <string name="shortcodes_expansion_hint">தட்டச்சு செய்யும்போது இது எதுவாக மாறும்</string>
     <string name="shortcodes_help_format_codes_title">வடிவமைப்புக் குறியீடுகள்</string>
+    <string name="settings_day_header_mode">நாள் தலைப்பு</string>
+    <string name="day_header_hidden">மறைக்கப்பட்டது</string>
+    <string name="entry_drag_handle">பதிவுகளை மறுவரிசைப்படுத்த கைப்பிடியை இழுக்கவும்</string>
+    <string name="settings_day_header_mode_subtitle">நாட்குறிப்பின் நாள் தலைப்பின் அமைப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="settings_small_display">சிறிய திரை</string>
+    <string name="settings_small_display_subtitle">உரையைச் சிறிதாக்காமல் அடக்கமான அமைப்புகளைப் பயன்படுத்தவும்.</string>
 </resources>

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Reduce repeated layout work in Journal settings and avoid creating hidden Today-button animations in Small Display mode.
+
+- Add Appearance → Small Display: compact journal header, collapsible search, one floating action button, tighter cards and spacing, and responsive settings choices. Existing font and header preferences are retained.
+
+- Fix entry reordering with a dedicated drag handle while retaining long-press selection for deletion. Reorder by entry key and save once when dragging ends.
+- Add saved Full, Compact, and Hidden day header modes in Journal settings. Compact retains the day title; Hidden keeps date navigation only.
+
 ## 3.1.6 - September 14, 2026
 
 ### Summary

@@ -173,6 +173,7 @@ fun JournalTheme(
     fontScale: Float = 1.0f,
     dataFontScale: Float = 1.0f,
     uiScale: Float = 1.0f,
+    smallDisplay: Boolean = false,
     appFontFamily: com.mj.yaja.data.AppFontFamily = com.mj.yaja.data.AppFontFamily.MONO,
     monoFontWeight: Int = MONO_WEIGHT_DEFAULT,
     customFontPath: String? = null,
@@ -260,6 +261,7 @@ fun JournalTheme(
         }
 
     CompositionLocalProvider(
+        LocalSmallDisplay provides smallDisplay,
         LocalDensity provides customDensity,
         LocalUiFontScale provides fontScale,
         LocalDataFontScale provides dataFontScale

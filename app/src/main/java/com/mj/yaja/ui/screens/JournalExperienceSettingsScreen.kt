@@ -77,6 +77,8 @@ fun JournalExperienceSettingsScreen(
                                         onRenderCheckboxesAsTextChange = {
                                                 viewModel.setRenderCheckboxesAsText(it)
                                         },
+                                        dayHeaderMode = uiState.dayHeaderMode,
+                                        onDayHeaderModeChange = viewModel::setDayHeaderMode,
                                         showDayHeaderStats = uiState.showDayHeaderStats,
                                         onShowDayHeaderStatsChange = {
                                                 viewModel.setShowDayHeaderStats(it)

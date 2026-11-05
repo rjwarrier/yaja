@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Przesuń, aby przeglądać daty</string>
     <string name="settings_swipe_navigate_subtitle">Przesuń palcem od prawej do lewej, aby przejść o jedną datę do przodu, lub od lewej do prawej, aby przejść do tyłu.</string>
     <string name="settings_drag_reorder_title">Włącz funkcję „Przeciągnij, aby zmienić kolejność”.</string>
-    <string name="settings_drag_reorder_subtitle">Naciśnij i przytrzymaj wpisy, aby je zmienić</string>
+    <string name="settings_drag_reorder_subtitle">Przeciągnij uchwyt, aby zmienić kolejność wpisów</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Dane i odzyskiwanie</string>
@@ -1683,4 +1683,10 @@ Rozpoczęcie harmonogramu</string>
     <string name="shortcodes_code_hint">Tekst wyzwalający rozwinięcie, np. @today</string>
     <string name="shortcodes_expansion_hint">W co rozwija się po wpisaniu</string>
     <string name="shortcodes_help_format_codes_title">Kody formatu</string>
+    <string name="settings_day_header_mode">Nagłówek dnia</string>
+    <string name="day_header_hidden">Ukryty</string>
+    <string name="entry_drag_handle">Przeciągnij uchwyt, aby zmienić kolejność wpisów</string>
+    <string name="settings_day_header_mode_subtitle">Wybierz układ nagłówka dnia w dzienniku.</string>
+    <string name="settings_small_display">Mały ekran</string>
+    <string name="settings_small_display_subtitle">Używaj zwartego układu bez zmniejszania tekstu.</string>
 </resources>

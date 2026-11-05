@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">തീയതികൾ മാറ്റാൻ സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="settings_swipe_navigate_subtitle">അടുത്ത ദിവസത്തിലേക്ക് പോകാൻ ഇടത്തോട്ടും മുൻപത്തെ ദിവസത്തിലേക്ക് പോകാൻ വലത്തോട്ടും സ്വൈപ്പ് ചെയ്യുക.</string>
     <string name="settings_drag_reorder_title">ഡ്രാഗ് ആൻഡ് ഡ്രോപ്പ് അനുവദിക്കുക</string>
-    <string name="settings_drag_reorder_subtitle">കുറിപ്പുകൾ പുനഃക്രമീകരിക്കാൻ അതിൽ അമർത്തിപ്പിടിച്ച് വലിക്കുക</string>
+    <string name="settings_drag_reorder_subtitle">കുറിപ്പുകളുടെ ക്രമം മാറ്റാൻ ഹാൻഡിൽ വലിക്കുക</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ഡാറ്റ &amp; വീണ്ടെടുക്കൽ</string>
@@ -1660,4 +1660,10 @@ ZXQPH0ZXQ ദിവസവും പ്രവർത്തിക്കുന്ന
     <string name="shortcodes_code_hint">വികസനം ആരംഭിക്കുന്ന ടെക്‌സ്റ്റ്, ഉദാ. @today</string>
     <string name="shortcodes_expansion_hint">ടൈപ്പ് ചെയ്യുമ്പോൾ ഇത് എന്തായി മാറുന്നു</string>
     <string name="shortcodes_help_format_codes_title">ഫോർമാറ്റ് കോഡുകൾ</string>
+    <string name="settings_day_header_mode">ദിവസത്തിന്റെ തലക്കെട്ട്</string>
+    <string name="day_header_hidden">മറച്ചത്</string>
+    <string name="entry_drag_handle">കുറിപ്പുകളുടെ ക്രമം മാറ്റാൻ ഹാൻഡിൽ വലിക്കുക</string>
+    <string name="settings_day_header_mode_subtitle">ജേണലിലെ ദിവസത്തിന്റെ തലക്കെട്ടിന്റെ രൂപം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="settings_small_display">ചെറിയ ഡിസ്പ്ലേ</string>
+    <string name="settings_small_display_subtitle">അക്ഷരങ്ങൾ ചെറുതാക്കാതെ ഒതുക്കമുള്ള ലേഔട്ട് ഉപയോഗിക്കുക.</string>
 </resources>

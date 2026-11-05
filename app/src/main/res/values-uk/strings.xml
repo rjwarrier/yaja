@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Проведіть пальцем, щоб перейти до дат</string>
     <string name="settings_swipe_navigate_subtitle">Проведіть пальцем справа наліво, щоб перейти на одну дату вперед, і зліва направо, щоб перейти назад.</string>
     <string name="settings_drag_reorder_title">Увімкніть перетягування для зміни порядку</string>
-    <string name="settings_drag_reorder_subtitle">Утримуйте записи, щоб змінити їх порядок</string>
+    <string name="settings_drag_reorder_subtitle">Перетягніть маркер, щоб змінити порядок записів</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Дані та відновлення</string>
@@ -1668,4 +1668,10 @@
     <string name="shortcodes_code_hint">Текст, що запускає підстановку, напр. @today</string>
     <string name="shortcodes_expansion_hint">На що перетворюється під час введення</string>
     <string name="shortcodes_help_format_codes_title">Коди формату</string>
+    <string name="settings_day_header_mode">Заголовок дня</string>
+    <string name="day_header_hidden">Прихований</string>
+    <string name="entry_drag_handle">Перетягніть маркер, щоб змінити порядок записів</string>
+    <string name="settings_day_header_mode_subtitle">Виберіть вигляд заголовка дня в щоденнику.</string>
+    <string name="settings_small_display">Маленький екран</string>
+    <string name="settings_small_display_subtitle">Використовуйте компактне компонування без зменшення тексту.</string>
 </resources>

@@ -516,7 +516,7 @@
     <string name="settings_swipe_navigate_title">ਤਾਰੀਖਾਂ ਨੂੰ ਨੈਵੀਗੇਟ ਕਰਨ ਲਈ ਸਵਾਈਪ ਕਰੋ</string>
     <string name="settings_swipe_navigate_subtitle">ਇੱਕ ਤਾਰੀਖ ਨੂੰ ਅੱਗੇ ਜਾਣ ਲਈ ਸੱਜੇ-ਤੋਂ-ਖੱਬੇ ਅਤੇ ਪਿੱਛੇ ਜਾਣ ਲਈ ਖੱਬੇ-ਤੋਂ-ਸੱਜੇ ਸਵਾਈਪ ਕਰੋ।</string>
     <string name="settings_drag_reorder_title">ਡ੍ਰੈਗ-ਟੂ-ਆਰਡਰ ਨੂੰ ਸਮਰੱਥ ਬਣਾਓ</string>
-    <string name="settings_drag_reorder_subtitle">ਉਹਨਾਂ ਨੂੰ ਮੁੜ ਵਿਵਸਥਿਤ ਕਰਨ ਲਈ ਐਂਟਰੀਆਂ ਨੂੰ ਲੰਬੇ ਸਮੇਂ ਲਈ ਦਬਾਓ</string>
+    <string name="settings_drag_reorder_subtitle">ਐਂਟਰੀਆਂ ਦਾ ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਹੈਂਡਲ ਖਿੱਚੋ</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ਡਾਟਾ ਅਤੇ ਰਿਕਵਰੀ</string>
@@ -1655,4 +1655,10 @@ ZXQPH1ZXQ ਦਾ</string>
     <string name="shortcodes_code_hint">ਵਿਸਥਾਰ ਸ਼ੁਰੂ ਕਰਨ ਵਾਲੀ ਲਿਖਤ, ਜਿਵੇਂ @today</string>
     <string name="shortcodes_expansion_hint">ਟਾਈਪ ਕਰਨ ਵੇਲੇ ਇਹ ਕੀ ਬਣਦਾ ਹੈ</string>
     <string name="shortcodes_help_format_codes_title">ਫਾਰਮੈਟ ਕੋਡ</string>
+    <string name="settings_day_header_mode">ਦਿਨ ਦਾ ਸਿਰਲੇਖ</string>
+    <string name="day_header_hidden">ਲੁਕਿਆ ਹੋਇਆ</string>
+    <string name="entry_drag_handle">ਐਂਟਰੀਆਂ ਦਾ ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਹੈਂਡਲ ਖਿੱਚੋ</string>
+    <string name="settings_day_header_mode_subtitle">ਜਰਨਲ ਵਿੱਚ ਦਿਨ ਦੇ ਸਿਰਲੇਖ ਦਾ ਖਾਕਾ ਚੁਣੋ।</string>
+    <string name="settings_small_display">ਛੋਟਾ ਡਿਸਪਲੇ</string>
+    <string name="settings_small_display_subtitle">ਲਿਖਤ ਛੋਟੀ ਕੀਤੇ ਬਿਨਾਂ ਸੰਖੇਪ ਖਾਕੇ ਵਰਤੋ।</string>
 </resources>

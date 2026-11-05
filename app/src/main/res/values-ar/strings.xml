@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">اسحب للتنقل في التواريخ</string>
     <string name="settings_swipe_navigate_subtitle">اسحب من اليمين إلى اليسار للمضي قدمًا بتاريخ واحد، ومن اليسار إلى اليمين للتحرك للخلف.</string>
     <string name="settings_drag_reorder_title">تمكين السحب لإعادة الترتيب</string>
-    <string name="settings_drag_reorder_subtitle">اضغط لفترة طويلة على الإدخالات لإعادة ترتيبها</string>
+    <string name="settings_drag_reorder_subtitle">اسحب المقبض لإعادة ترتيب الإدخالات</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">البيانات والاسترداد</string>
@@ -1695,4 +1695,10 @@
     <string name="shortcodes_code_hint">النص الذي يشغّل التوسيع، مثل @today</string>
     <string name="shortcodes_expansion_hint">ما الذي يتوسع إليه عند الكتابة</string>
     <string name="shortcodes_help_format_codes_title">رموز التنسيق</string>
+    <string name="settings_day_header_mode">عنوان اليوم</string>
+    <string name="day_header_hidden">مخفي</string>
+    <string name="entry_drag_handle">اسحب المقبض لإعادة ترتيب الإدخالات</string>
+    <string name="settings_day_header_mode_subtitle">اختر تخطيط عنوان اليوم في اليومية.</string>
+    <string name="settings_small_display">شاشة صغيرة</string>
+    <string name="settings_small_display_subtitle">استخدم تخطيطات مضغوطة دون تصغير النص.</string>
 </resources>

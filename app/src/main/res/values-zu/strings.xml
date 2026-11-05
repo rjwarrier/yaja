@@ -516,7 +516,7 @@
     <string name="settings_swipe_navigate_title">Swayipha ukuze Uzulazule Izinsuku</string>
     <string name="settings_swipe_navigate_subtitle">Swayiphela kwesokudla ukuya kwesokunxele ukuze uye phambili idethi eyodwa, futhi kwesokunxele ukuya kwesokudla ukuze uye emuva.</string>
     <string name="settings_drag_reorder_title">Nika amandla ukuhudula ukuze uhlele kabusha</string>
-    <string name="settings_drag_reorder_subtitle">Cindezela isikhathi eside okufakiwe ukuze ukuhlele kabusha</string>
+    <string name="settings_drag_reorder_subtitle">Hudula isibambo ukuze uhlele kabusha okufakiwe</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Idatha Nokubuyisela</string>
@@ -1753,4 +1753,10 @@ Umcimbi we-</string>
     <string name="shortcodes_code_hint">Umbhalo ovula ukunwetshwa, isb. @today</string>
     <string name="shortcodes_expansion_hint">Okuguqulwa kukho lapho ubhala</string>
     <string name="shortcodes_help_format_codes_title">Amakhodi Wefomethi</string>
+    <string name="settings_day_header_mode">Isihloko sosuku</string>
+    <string name="day_header_hidden">Kufihliwe</string>
+    <string name="entry_drag_handle">Hudula isibambo ukuze uhlele kabusha okufakiwe</string>
+    <string name="settings_day_header_mode_subtitle">Khetha ukwakheka kwesihloko sosuku kujenali.</string>
+    <string name="settings_small_display">Isibonisi esincane</string>
+    <string name="settings_small_display_subtitle">Sebenzisa izakhiwo eziminyene ngaphandle kokunciphisa umbhalo.</string>
 </resources>

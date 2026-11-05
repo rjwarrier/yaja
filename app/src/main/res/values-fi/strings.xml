@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Pyyhkäise kohtaan Navigoi päivämäärät</string>
     <string name="settings_swipe_navigate_subtitle">Pyyhkäise oikealta vasemmalle siirtyäksesi päivämäärän eteenpäin ja vasemmalta oikealle siirtyäksesi taaksepäin.</string>
     <string name="settings_drag_reorder_title">Ota käyttöön Vedä järjestele</string>
-    <string name="settings_drag_reorder_subtitle">Järjestä ne uudelleen painamalla merkintöjä pitkään</string>
+    <string name="settings_drag_reorder_subtitle">Järjestä merkinnät vetämällä kahvasta</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data ja palautus</string>
@@ -1653,4 +1653,10 @@ Vain manuaalinen</string>
     <string name="shortcodes_code_hint">Teksti joka laukaisee laajennuksen, esim. @today</string>
     <string name="shortcodes_expansion_hint">Miksi se laajenee kirjoitettaessa</string>
     <string name="shortcodes_help_format_codes_title">Muotoilukoodit</string>
+    <string name="settings_day_header_mode">Päivän otsake</string>
+    <string name="day_header_hidden">Piilotettu</string>
+    <string name="entry_drag_handle">Järjestä merkinnät vetämällä kahvasta</string>
+    <string name="settings_day_header_mode_subtitle">Valitse päiväkirjan päivän otsakkeen asettelu.</string>
+    <string name="settings_small_display">Pieni näyttö</string>
+    <string name="settings_small_display_subtitle">Käytä tiiviitä asetteluja pienentämättä tekstiä.</string>
 </resources>

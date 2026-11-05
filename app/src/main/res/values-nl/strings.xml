@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Veeg om door datums te navigeren</string>
     <string name="settings_swipe_navigate_subtitle">Veeg van rechts naar links om één datum vooruit te gaan en van links naar rechts om achteruit te gaan.</string>
     <string name="settings_drag_reorder_title">Schakel slepen om opnieuw te ordenen in</string>
-    <string name="settings_drag_reorder_subtitle">Houd de vermeldingen lang ingedrukt om ze opnieuw te rangschikken</string>
+    <string name="settings_drag_reorder_subtitle">Sleep de handgreep om items opnieuw te ordenen</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Gegevens en herstel</string>
@@ -1652,4 +1652,10 @@ Alleen</string>
     <string name="shortcodes_code_hint">Tekst die de uitbreiding activeert, bijv. @today</string>
     <string name="shortcodes_expansion_hint">Waarin het verandert bij typen</string>
     <string name="shortcodes_help_format_codes_title">Opmaakcodes</string>
+    <string name="settings_day_header_mode">Dagkop</string>
+    <string name="day_header_hidden">Verborgen</string>
+    <string name="entry_drag_handle">Sleep de handgreep om items opnieuw te ordenen</string>
+    <string name="settings_day_header_mode_subtitle">Kies de indeling van de dagkop in het dagboek.</string>
+    <string name="settings_small_display">Klein scherm</string>
+    <string name="settings_small_display_subtitle">Gebruik compacte indelingen zonder kleinere tekst.</string>
 </resources>

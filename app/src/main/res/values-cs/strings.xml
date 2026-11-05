@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Přejetím prstem můžete procházet data</string>
     <string name="settings_swipe_navigate_subtitle">Přejetím zprava doleva se posunete o jedno datum dopředu a zleva doprava se posunete zpět.</string>
     <string name="settings_drag_reorder_title">Povolit přetažení do změny pořadí</string>
-    <string name="settings_drag_reorder_subtitle">Dlouhým stisknutím položky přeuspořádejte</string>
+    <string name="settings_drag_reorder_subtitle">Přetažením úchytu změníte pořadí záznamů</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data a obnova</string>
@@ -1657,4 +1657,10 @@ Událost</string>
     <string name="shortcodes_code_hint">Text, který spustí rozbalení, např. @today</string>
     <string name="shortcodes_expansion_hint">Na co se rozbalí při psaní</string>
     <string name="shortcodes_help_format_codes_title">Kódy formátu</string>
+    <string name="settings_day_header_mode">Záhlaví dne</string>
+    <string name="day_header_hidden">Skryté</string>
+    <string name="entry_drag_handle">Přetažením úchytu změníte pořadí záznamů</string>
+    <string name="settings_day_header_mode_subtitle">Vyberte rozvržení záhlaví dne v deníku.</string>
+    <string name="settings_small_display">Malý displej</string>
+    <string name="settings_small_display_subtitle">Používejte kompaktní rozvržení bez zmenšení textu.</string>
 </resources>

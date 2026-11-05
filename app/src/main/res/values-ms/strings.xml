@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Leret ke Navigasi Tarikh</string>
     <string name="settings_swipe_navigate_subtitle">Leret dari kanan ke kiri untuk bergerak ke hadapan satu tarikh dan kiri ke kanan untuk bergerak ke belakang.</string>
     <string name="settings_drag_reorder_title">Dayakan Seret untuk Susun Semula</string>
-    <string name="settings_drag_reorder_subtitle">Tekan lama entri untuk menyusun semula</string>
+    <string name="settings_drag_reorder_subtitle">Seret pemegang untuk menyusun semula catatan</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data &amp; Pemulihan</string>
@@ -1685,4 +1685,10 @@ Acara</string>
     <string name="shortcodes_code_hint">Teks yang mencetuskan pengembangan, cth. @today</string>
     <string name="shortcodes_expansion_hint">Menjadi apa apabila ditaip</string>
     <string name="shortcodes_help_format_codes_title">Kod Format</string>
+    <string name="settings_day_header_mode">Pengepala hari</string>
+    <string name="day_header_hidden">Tersembunyi</string>
+    <string name="entry_drag_handle">Seret pemegang untuk menyusun semula catatan</string>
+    <string name="settings_day_header_mode_subtitle">Pilih susun atur pengepala hari dalam jurnal.</string>
+    <string name="settings_small_display">Paparan kecil</string>
+    <string name="settings_small_display_subtitle">Gunakan susun atur padat tanpa mengecilkan teks.</string>
 </resources>

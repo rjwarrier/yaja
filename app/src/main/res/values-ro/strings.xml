@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Glisați pentru a naviga prin date</string>
     <string name="settings_swipe_navigate_subtitle">Glisați de la dreapta la stânga pentru a avansa cu o dată și de la stânga la dreapta pentru a vă deplasa înapoi.</string>
     <string name="settings_drag_reorder_title">Activați Tragerea pentru reordonare</string>
-    <string name="settings_drag_reorder_subtitle">Apăsați lung intrările pentru a le rearanja</string>
+    <string name="settings_drag_reorder_subtitle">Trageți mânerul pentru a reordona înregistrările</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Date și recuperare</string>
@@ -1656,4 +1656,10 @@ Creion cu cerneală</string>
     <string name="shortcodes_code_hint">Textul care declanșează extinderea, de ex. @today</string>
     <string name="shortcodes_expansion_hint">În ce se transformă când este tastat</string>
     <string name="shortcodes_help_format_codes_title">Coduri de format</string>
+    <string name="settings_day_header_mode">Antetul zilei</string>
+    <string name="day_header_hidden">Ascuns</string>
+    <string name="entry_drag_handle">Trageți mânerul pentru a reordona înregistrările</string>
+    <string name="settings_day_header_mode_subtitle">Alegeți aspectul antetului zilei din jurnal.</string>
+    <string name="settings_small_display">Ecran mic</string>
+    <string name="settings_small_display_subtitle">Folosiți aspecte compacte fără a micșora textul.</string>
 </resources>

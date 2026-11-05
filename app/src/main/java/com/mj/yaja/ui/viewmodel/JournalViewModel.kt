@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.viewmodel
 
+import com.mj.yaja.data.DayHeaderMode
 import android.content.Context
 import android.content.ClipData
 import android.content.Intent
@@ -248,6 +249,12 @@ class JournalViewModel(
     val shouldShowOnboarding = settingsFeature.shouldShowOnboarding
     val showOnboardingNextLaunch = settingsFeature.showOnboardingNextLaunch
     val showTimestamps = settingsFeature.showTimestamps
+    val smallDisplay = settingsFeature.smallDisplay
+    fun setSmallDisplay(enabled: Boolean) = settingsFeature.setSmallDisplay(enabled)
+
+    val dayHeaderMode = settingsFeature.dayHeaderMode
+    fun setDayHeaderMode(mode: DayHeaderMode) = settingsFeature.setDayHeaderMode(mode)
+
     val showDayHeaderStats = settingsFeature.showDayHeaderStats
     val renderCheckboxesAsText = settingsFeature.renderCheckboxesAsText
     val uiScalePreference = settingsFeature.uiScalePreference
@@ -2209,13 +2216,14 @@ class JournalViewModel(
     }
 
     fun reorderEntries(reorderedEntries: List<String>) {
+        val date = _uiState.value.selectedDate
         viewModelScope.launch {
-            entryCoordinator.reorderEntries(reorderedEntries)
+            entryCoordinator.reorderEntries(reorderedEntries, date)
             appLogRepository.logInfo(
                 event = "Entries reordered",
-                details = "date=${_uiState.value.selectedDate} count=${reorderedEntries.size}"
+                details = "date=$date count=${reorderedEntries.size}"
             )
-            updateLoadedStatisticsForChangedDate(_uiState.value.selectedDate)
+            updateLoadedStatisticsForChangedDate(date)
         }
     }
 

@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">החלק כדי לנווט בתאריכים</string>
     <string name="settings_swipe_navigate_subtitle">החלק מימין לשמאל כדי להתקדם תאריך אחד, ומשמאל לימין כדי לעבור אחורה.</string>
     <string name="settings_drag_reorder_title">הפעל גרירה לסדר מחדש</string>
-    <string name="settings_drag_reorder_subtitle">לחץ לחיצה ארוכה על ערכים כדי לסדר אותם מחדש</string>
+    <string name="settings_drag_reorder_subtitle">גררו את הידית כדי לשנות את סדר הרשומות</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">נתונים ושחזור</string>
@@ -1676,4 +1676,10 @@
     <string name="shortcodes_code_hint">הטקסט שמפעיל את ההרחבה, למשל @today</string>
     <string name="shortcodes_expansion_hint">למה זה מתרחב בעת הקלדה</string>
     <string name="shortcodes_help_format_codes_title">קודי תבנית</string>
+    <string name="settings_day_header_mode">כותרת היום</string>
+    <string name="day_header_hidden">מוסתרת</string>
+    <string name="entry_drag_handle">גררו את הידית כדי לשנות את סדר הרשומות</string>
+    <string name="settings_day_header_mode_subtitle">בחרו את פריסת כותרת היום ביומן.</string>
+    <string name="settings_small_display">מסך קטן</string>
+    <string name="settings_small_display_subtitle">השתמשו בפריסות קומפקטיות בלי להקטין את הטקסט.</string>
 </resources>

@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">Vuốt Để Điều Hướng Ngày</string>
     <string name="settings_swipe_navigate_subtitle">Vuốt từ phải sang trái để chuyển tiếp một ngày và từ trái sang phải để lùi lại.</string>
     <string name="settings_drag_reorder_title">Bật Kéo Để Sắp Xếp Lại</string>
-    <string name="settings_drag_reorder_subtitle">Nhấn giữ mục nhật ký để kéo sắp xếp lại</string>
+    <string name="settings_drag_reorder_subtitle">Kéo tay nắm để sắp xếp lại các mục</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Dữ Liệu &amp; Khôi Phục</string>
@@ -1688,4 +1688,10 @@ Bắt đầu lịch trình</string>
     <string name="shortcodes_code_hint">Văn bản kích hoạt việc mở rộng, ví dụ @today</string>
     <string name="shortcodes_expansion_hint">Nội dung được thay thế khi gõ</string>
     <string name="shortcodes_help_format_codes_title">Mã định dạng</string>
+    <string name="settings_day_header_mode">Tiêu đề ngày</string>
+    <string name="day_header_hidden">Ẩn</string>
+    <string name="entry_drag_handle">Kéo tay nắm để sắp xếp lại các mục</string>
+    <string name="settings_day_header_mode_subtitle">Chọn bố cục tiêu đề ngày trong nhật ký.</string>
+    <string name="settings_small_display">Màn hình nhỏ</string>
+    <string name="settings_small_display_subtitle">Dùng bố cục gọn mà không thu nhỏ chữ.</string>
 </resources>

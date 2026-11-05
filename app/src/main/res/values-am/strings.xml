@@ -516,7 +516,7 @@
     <string name="settings_swipe_navigate_title">ቀኖችን ለማሰስ ያንሸራትቱ</string>
     <string name="settings_swipe_navigate_subtitle">አንድ ቀን ወደፊት ለመሄድ ከቀኝ-ወደ-ግራ ያንሸራትቱ፣ እና ወደ ኋላ ለመንቀሳቀስ ከግራ ወደ ቀኝ ያንሸራትቱ።</string>
     <string name="settings_drag_reorder_title">እንደገና ለመደርደር ጎትት አንቃ</string>
-    <string name="settings_drag_reorder_subtitle">ግቤቶችን እንደገና ለማስተካከል በረጅሙ ተጫን</string>
+    <string name="settings_drag_reorder_subtitle">ግቤቶችን ለማደራጀት መያዣውን ይጎትቱ</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ውሂብ እና መልሶ ማግኛ</string>
@@ -1651,4 +1651,10 @@
     <string name="shortcodes_code_hint">ማስፋፊያውን የሚያስነሳ ጽሑፍ፣ ለምሳሌ @today</string>
     <string name="shortcodes_expansion_hint">ሲተይቡ ወደ ምን እንደሚስፋፋ</string>
     <string name="shortcodes_help_format_codes_title">የቅርጸት ኮዶች</string>
+    <string name="settings_day_header_mode">የቀን ራስጌ</string>
+    <string name="day_header_hidden">የተደበቀ</string>
+    <string name="entry_drag_handle">ግቤቶችን ለማደራጀት መያዣውን ይጎትቱ</string>
+    <string name="settings_day_header_mode_subtitle">የቀን ራስጌውን አቀማመጥ ይምረጡ።</string>
+    <string name="settings_small_display">ትንሽ ማሳያ</string>
+    <string name="settings_small_display_subtitle">ጽሑፍን ሳያሳንሱ የታመቁ አቀማመጦችን ይጠቀሙ።</string>
 </resources>

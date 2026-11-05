@@ -13,6 +13,7 @@ import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -282,14 +283,15 @@ class EntryCoordinator(
         lastDeletedFlow.value = null
     }
 
-    suspend fun reorderEntries(reorderedEntries: List<String>) {
-        val currentDate = uiStateFlow.value.selectedDate
-        val mutation = withContext(Dispatchers.IO) {
+    suspend fun reorderEntries(reorderedEntries: List<String>, currentDate: LocalDate = uiStateFlow.value.selectedDate) {
+        val mutation = runStorageMutation("reorderEntries", currentDate) {
             fileManager.trySetEntriesForDate(currentDate, reorderedEntries)
         }
         if (!mutation.success) throw IOException("Failed to reorder entries for $currentDate")
         reindexKeywordsForDateInBackground(currentDate, mutation.entries)
-        uiStateFlow.value = uiStateFlow.value.copy(entries = mutation.entries)
+        uiStateFlow.update { state ->
+            if (state.selectedDate == currentDate) state.copy(entries = mutation.entries) else state
+        }
     }
 
     private fun reindexKeywordsForDateInBackground(date: LocalDate, entries: List<String>) {

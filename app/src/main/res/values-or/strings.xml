@@ -516,7 +516,7 @@
     <string name="settings_swipe_navigate_title">ତାରିଖ ନେଭିଗେଟ୍ କରିବାକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ |</string>
     <string name="settings_swipe_navigate_subtitle">ଗୋଟିଏ ତାରିଖକୁ ଆଗକୁ ବ to ିବାକୁ ଡାହାଣରୁ ବାମକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ ଏବଂ ପଛକୁ ଯିବାକୁ ବାମରୁ ଡାହାଣକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ |</string>
     <string name="settings_drag_reorder_title">ଡ୍ରାଗ୍-ଟୁ-ରେକର୍ଡର୍ ସକ୍ଷମ କରନ୍ତୁ |</string>
-    <string name="settings_drag_reorder_subtitle">ସେଗୁଡିକୁ ପୁନ arr ସଜାଇବା ପାଇଁ ଲଙ୍ଗ-ପ୍ରେସ୍ |</string>
+    <string name="settings_drag_reorder_subtitle">ଲେଖାଗୁଡ଼ିକର କ୍ରମ ବଦଳାଇବାକୁ ହ୍ୟାଣ୍ଡଲ୍ ଟାଣନ୍ତୁ</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ତଥ୍ୟ ଏବଂ ପୁନରୁଦ୍ଧାର</string>
@@ -1659,4 +1659,10 @@
     <string name="shortcodes_code_hint">ବିସ୍ତାର ଆରମ୍ଭ କରୁଥିବା ଟେକ୍ସଟ୍, ଯଥା @today</string>
     <string name="shortcodes_expansion_hint">ଟାଇପ୍ କଲାବେଳେ ଏହା ଯାହା ହୁଏ</string>
     <string name="shortcodes_help_format_codes_title">ଫର୍ମାଟ୍ କୋଡ୍</string>
+    <string name="settings_day_header_mode">ଦିନର ଶୀର୍ଷକ</string>
+    <string name="day_header_hidden">ଲୁକ୍କାୟିତ</string>
+    <string name="entry_drag_handle">ଲେଖାଗୁଡ଼ିକର କ୍ରମ ବଦଳାଇବାକୁ ହ୍ୟାଣ୍ଡଲ୍ ଟାଣନ୍ତୁ</string>
+    <string name="settings_day_header_mode_subtitle">ଜର୍ନାଲର ଦିନ ଶୀର୍ଷକର ବିନ୍ୟାସ ବାଛନ୍ତୁ।</string>
+    <string name="settings_small_display">ଛୋଟ ଡିସପ୍ଲେ</string>
+    <string name="settings_small_display_subtitle">ଲେଖା ଛୋଟ ନକରି ସଂକ୍ଷିପ୍ତ ବିନ୍ୟାସ ବ୍ୟବହାର କରନ୍ତୁ।</string>
 </resources>

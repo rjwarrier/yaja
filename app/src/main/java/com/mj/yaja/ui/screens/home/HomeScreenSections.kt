@@ -1,5 +1,7 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.ui.theme.LocalSmallDisplay
+import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -316,6 +318,7 @@ fun HomeTopBar(
     entryCount: Int,
     totalWords: Int,
     totalChars: Int,
+    dayHeaderMode: DayHeaderMode,
     showDayHeaderStats: Boolean,
     onPreviousDate: () -> Unit,
     onNextDate: () -> Unit,
@@ -348,22 +351,42 @@ fun HomeTopBar(
             val compactSearch = LocalConfiguration.current.screenWidthDp.dp - 32.dp < 360.dp
             // The dashboard's search button lands here; focusing the field (which raises the
             // keyboard) is what makes that tap read as "search" rather than a plain jump to Today.
+            val smallDisplay = LocalSmallDisplay.current
+            val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+            val keyboardController = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+            var searchExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+            val showSearch = !smallDisplay || searchExpanded || searchQuery.isNotEmpty() || searchFocusRequested
             val searchFocusRequester = remember { FocusRequester() }
-            LaunchedEffect(searchFocusRequested) {
-                if (searchFocusRequested) {
+            LaunchedEffect(searchFocusRequested, searchExpanded) {
+                if (searchFocusRequested || searchExpanded) {
+                    searchExpanded = true
                     searchFocusRequester.requestFocus()
-                    onSearchFocusConsumed()
+                    if (searchFocusRequested) onSearchFocusConsumed()
                 }
             }
+            val closeSearch: () -> Unit = {
+                onClearSearch()
+                searchExpanded = false
+                focusManager.clearFocus()
+                keyboardController?.hide()
+            }
+            androidx.activity.compose.BackHandler(enabled = smallDisplay && searchExpanded, onBack = closeSearch)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = if (smallDisplay) 12.dp else 16.dp, vertical = if (smallDisplay) 4.dp else 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AnimatedMenuButton(onClick = onOpenDrawer)
 
+                if (smallDisplay && !showSearch) {
+                    IconButton(onClick = { searchExpanded = true }) {
+                        Icon(Icons.Rounded.Search, stringResource(R.string.home_cd_search), tint = MaterialTheme.colorScheme.primary)
+                    }
+                    Spacer(Modifier.weight(1f))
+                }
+                if (showSearch) {
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = onSearchQueryChanged,
@@ -393,8 +416,8 @@ fun HomeTopBar(
                         )
                     },
                     trailingIcon = {
-                        if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = onClearSearch) {
+                        if (searchQuery.isNotEmpty() || (smallDisplay && searchExpanded)) {
+                            IconButton(onClick = if (smallDisplay) closeSearch else onClearSearch) {
                                 Icon(
                                     Icons.Rounded.Close,
                                     contentDescription = stringResource(R.string.home_cd_clear_search),
@@ -412,7 +435,9 @@ fun HomeTopBar(
                     ),
                     singleLine = true
                 )
+                }
 
+                if (!smallDisplay || !showSearch) {
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     shape = RoundedCornerShape(18.dp),
@@ -507,6 +532,7 @@ fun HomeTopBar(
                     }
                 }
             }
+            }
 
             AnimatedVisibility(
                 visible = searchQuery.isEmpty(),
@@ -536,6 +562,7 @@ fun HomeTopBar(
                     entryCount = entryCount,
                     totalWords = totalWords,
                     totalChars = totalChars,
+                    dayHeaderMode = dayHeaderMode,
                     showDayHeaderStats = showDayHeaderStats,
                     dayFormatter = dayFormatter,
                     weekdayFormatter = weekdayFormatter,
@@ -695,11 +722,41 @@ private fun HomeDateNavigator(
     entryCount: Int,
     totalWords: Int,
     totalChars: Int,
+    dayHeaderMode: DayHeaderMode,
     showDayHeaderStats: Boolean,
     dayFormatter: DateTimeFormatter,
     weekdayFormatter: DateTimeFormatter,
     monthYearFormatter: DateTimeFormatter
 ) {
+    val effectiveHeader = com.mj.yaja.ui.theme.effectiveDayHeaderMode(dayHeaderMode, LocalSmallDisplay.current)
+    if (effectiveHeader != DayHeaderMode.FULL) {
+        // Hidden removes the decorative card and strip; retain essential date navigation.
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onPreviousDate) {
+                Icon(Icons.Rounded.ChevronLeft, stringResource(R.string.cd_previous))
+            }
+            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                Text(selectedDate.format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)),
+                    style = MaterialTheme.typography.titleSmall)
+                if (effectiveHeader == DayHeaderMode.COMPACT && dayLabel.isNotBlank()) {
+                    Text(dayLabel, Modifier.clickable(onClick = onEditDayLabel),
+                        style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            if (selectedDate != LocalDate.now()) {
+                IconButton(onClick = { onSelectDate(LocalDate.now()) }) {
+                    Icon(Icons.Rounded.Today, stringResource(R.string.dashboard_goto_today))
+                }
+            }
+            IconButton(onClick = onNextDate) {
+                Icon(Icons.Rounded.ChevronRight, stringResource(R.string.cd_next))
+            }
+        }
+        return
+    }
     val motionPreference = LocalAnimationPreference.current
     val today = remember { LocalDate.now() }
     val dateStripAnchor = remember { today.minusDays(3650) }
@@ -1600,6 +1657,90 @@ fun EmptyEntriesState(
 }
 
 @Composable
+private fun HomeTodayFab(
+    selectedDate: LocalDate,
+    drawerOpen: Boolean,
+    onJumpToToday: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val motionPreference = LocalAnimationPreference.current
+    val todayFabInteraction = remember { MutableInteractionSource() }
+    val showTodayFab = selectedDate != LocalDate.now()
+    val todayFabOffset by animateFloatAsState(
+        targetValue = if (showTodayFab) 0f else 88f,
+        animationSpec = if (motionPreference == AnimationPreference.OFF) {
+            tween(0)
+        } else {
+            motionPreference.floatSpring(
+                dampingRatio = if (motionPreference == AnimationPreference.REDUCED) 0.92f else 0.58f,
+                stiffness = if (motionPreference == AnimationPreference.REDUCED) 760f else 420f
+            )
+        },
+        label = "today_fab_offset"
+    )
+    val todayFabAlpha by animateFloatAsState(
+        targetValue = if (showTodayFab) 1f else 0f,
+        animationSpec = if (motionPreference == AnimationPreference.OFF) {
+            tween(0)
+        } else {
+            tween(
+                durationMillis = if (motionPreference == AnimationPreference.REDUCED) 120 else 180,
+                easing = FastOutSlowInEasing
+            )
+        },
+        label = "today_fab_alpha"
+    )
+    val todayFabScale by animateFloatAsState(
+        targetValue = if (showTodayFab) 1f else 0.56f,
+        animationSpec = if (motionPreference == AnimationPreference.OFF) {
+            tween(0)
+        } else {
+            motionPreference.floatSpring(
+                dampingRatio = if (motionPreference == AnimationPreference.REDUCED) 0.82f else 0.46f,
+                stiffness = if (motionPreference == AnimationPreference.REDUCED) 620f else 360f
+            )
+        },
+        label = "today_fab_scale"
+    )
+    val todayFabRotation by animateFloatAsState(
+        targetValue = if (showTodayFab) 0f else 28f,
+        animationSpec = if (motionPreference == AnimationPreference.OFF) {
+            tween(0)
+        } else {
+            motionPreference.floatSpring(
+                dampingRatio = if (motionPreference == AnimationPreference.REDUCED) 0.9f else 0.62f,
+                stiffness = if (motionPreference == AnimationPreference.REDUCED) 680f else 430f
+            )
+        },
+        label = "today_fab_rotation"
+    )
+
+    if (showTodayFab || todayFabAlpha > 0.01f) {
+        FloatingActionButton(
+            onClick = {
+                if (!drawerOpen) onJumpToToday()
+            },
+            interactionSource = todayFabInteraction,
+            modifier = modifier
+                .offset(y = (-88).dp)
+                .size(64.dp)
+                .expressiveFabMotion(todayFabInteraction)
+                .graphicsLayer {
+                    translationY = todayFabOffset
+                    alpha = todayFabAlpha
+                    scaleX = todayFabScale
+                    scaleY = todayFabScale
+                    rotationZ = todayFabRotation
+                },
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ) {
+            Icon(Icons.Rounded.Today, contentDescription = stringResource(R.string.addentry_cd_jump_to_today))
+        }
+    }
+}
+
+@Composable
 fun HomeFabCluster(
     selectedDate: LocalDate,
     drawerOpen: Boolean,
@@ -1696,55 +1837,6 @@ fun HomeFabCluster(
     ) { isOpen ->
         if (isOpen) -540f else 0f
     }
-    val showTodayFab = selectedDate != LocalDate.now()
-    val todayFabOffset by animateFloatAsState(
-        targetValue = if (showTodayFab) 0f else 88f,
-        animationSpec = if (motionPreference == AnimationPreference.OFF) {
-            tween(0)
-        } else {
-            motionPreference.floatSpring(
-                dampingRatio = if (motionPreference == AnimationPreference.REDUCED) 0.92f else 0.58f,
-                stiffness = if (motionPreference == AnimationPreference.REDUCED) 760f else 420f
-            )
-        },
-        label = "today_fab_offset"
-    )
-    val todayFabAlpha by animateFloatAsState(
-        targetValue = if (showTodayFab) 1f else 0f,
-        animationSpec = if (motionPreference == AnimationPreference.OFF) {
-            tween(0)
-        } else {
-            tween(
-                durationMillis = if (motionPreference == AnimationPreference.REDUCED) 120 else 180,
-                easing = FastOutSlowInEasing
-            )
-        },
-        label = "today_fab_alpha"
-    )
-    val todayFabScale by animateFloatAsState(
-        targetValue = if (showTodayFab) 1f else 0.56f,
-        animationSpec = if (motionPreference == AnimationPreference.OFF) {
-            tween(0)
-        } else {
-            motionPreference.floatSpring(
-                dampingRatio = if (motionPreference == AnimationPreference.REDUCED) 0.82f else 0.46f,
-                stiffness = if (motionPreference == AnimationPreference.REDUCED) 620f else 360f
-            )
-        },
-        label = "today_fab_scale"
-    )
-    val todayFabRotation by animateFloatAsState(
-        targetValue = if (showTodayFab) 0f else 28f,
-        animationSpec = if (motionPreference == AnimationPreference.OFF) {
-            tween(0)
-        } else {
-            motionPreference.floatSpring(
-                dampingRatio = if (motionPreference == AnimationPreference.REDUCED) 0.9f else 0.62f,
-                stiffness = if (motionPreference == AnimationPreference.REDUCED) 680f else 430f
-            )
-        },
-        label = "today_fab_rotation"
-    )
 
     Box(
         modifier = modifier
@@ -1756,31 +1848,9 @@ fun HomeFabCluster(
                 transformOrigin = TransformOrigin.Center
             }
     ) {
-        val todayFabInteraction = remember { MutableInteractionSource() }
         val addFabInteraction = remember { MutableInteractionSource() }
-        if (showTodayFab || todayFabAlpha > 0.01f) {
-            FloatingActionButton(
-                onClick = {
-                    if (!drawerOpen) onJumpToToday()
-                },
-                interactionSource = todayFabInteraction,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(y = (-88).dp)
-                    .size(64.dp)
-                    .expressiveFabMotion(todayFabInteraction)
-                    .graphicsLayer {
-                        translationY = todayFabOffset
-                        alpha = todayFabAlpha
-                        scaleX = todayFabScale
-                        scaleY = todayFabScale
-                        rotationZ = todayFabRotation
-                    },
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            ) {
-                Icon(Icons.Rounded.Today, contentDescription = stringResource(R.string.addentry_cd_jump_to_today))
-            }
+        if (!LocalSmallDisplay.current) {
+            HomeTodayFab(selectedDate, drawerOpen, onJumpToToday, Modifier.align(Alignment.BottomEnd))
         }
 
         AnimatedVisibility(

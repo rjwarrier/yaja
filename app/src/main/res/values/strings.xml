@@ -551,7 +551,7 @@
     <string name="settings_swipe_navigate_title">Swipe to Navigate Dates</string>
     <string name="settings_swipe_navigate_subtitle">Swipe right-to-left to move forward one date, and left-to-right to move backward.</string>
     <string name="settings_drag_reorder_title">Enable Drag-to-Reorder</string>
-    <string name="settings_drag_reorder_subtitle">Long-press entries to rearrange them</string>
+    <string name="settings_drag_reorder_subtitle">Drag the handle beside an entry to rearrange it</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data &amp; Recovery</string>
@@ -1663,4 +1663,10 @@
     <string name="action_clear">Clear</string>
     <string name="recurring_task_start_section">Schedule Start</string>
     <string name="recurring_task_start_help">Select the start date and optional time for this recurring schedule.</string>
+    <string name="settings_day_header_mode">Day header</string>
+    <string name="day_header_hidden">Hidden</string>
+    <string name="entry_drag_handle">Drag to reorder entry</string>
+    <string name="settings_day_header_mode_subtitle">Choose the journal day header layout.</string>
+    <string name="settings_small_display">Small Display</string>
+    <string name="settings_small_display_subtitle">Use compact layouts without shrinking text.</string>
 </resources>

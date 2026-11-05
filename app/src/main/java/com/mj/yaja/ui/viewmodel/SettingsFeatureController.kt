@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.viewmodel
 
+import com.mj.yaja.data.DayHeaderMode
 import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.data.AppFontFamily
 import com.mj.yaja.data.AppLanguage
@@ -129,7 +130,8 @@ internal class SettingsFeatureController(
         val customFontPath: String?,
         val customFontName: String?,
         val fabPlacement: FabPlacement,
-        val uiScalePreference: UiScalePreference
+        val uiScalePreference: UiScalePreference,
+        val smallDisplay: Boolean
     )
 
     val themePreference = settingsRepository.themePreference
@@ -150,6 +152,12 @@ internal class SettingsFeatureController(
     val shouldShowOnboarding = settingsRepository.shouldShowOnboarding
     val showOnboardingNextLaunch = settingsRepository.showOnboardingNextLaunch
     val showTimestamps = settingsRepository.showTimestamps
+    val smallDisplay = settingsRepository.smallDisplay
+    fun setSmallDisplay(enabled: Boolean) = settingsRepository.setSmallDisplay(enabled)
+
+    val dayHeaderMode = settingsRepository.dayHeaderMode
+    fun setDayHeaderMode(mode: DayHeaderMode) = settingsRepository.setDayHeaderMode(mode)
+
     val showDayHeaderStats = settingsRepository.showDayHeaderStats
     val renderCheckboxesAsText = settingsRepository.renderCheckboxesAsText
     val uiScalePreference = settingsRepository.uiScalePreference
@@ -417,7 +425,7 @@ internal class SettingsFeatureController(
                     fuzzyThreshold = threshold
                 )
             },
-            defaultScreenPreference
+            combine(defaultScreenPreference, dayHeaderMode) { screen, mode -> screen to mode }
         ) { display, date, preview, defaultScreen ->
             JournalExperienceSettingsUiState(
                 animationPreference = display.animationPreference,
@@ -434,7 +442,8 @@ internal class SettingsFeatureController(
                 calendarDensityPreference = date.calendarDensityPreference,
                 fuzzyThreshold = preview.fuzzyThreshold,
                 entryStyle = display.entryStyle,
-                defaultScreenPreference = defaultScreen
+                defaultScreenPreference = defaultScreen.first,
+                dayHeaderMode = defaultScreen.second
             )
         }.stateIn(
             scope = scope,
@@ -454,7 +463,8 @@ internal class SettingsFeatureController(
                 calendarDensityPreference = calendarDensityPreference.value,
                 fuzzyThreshold = fuzzyThreshold.value,
                 entryStyle = entryStyle.value,
-                defaultScreenPreference = defaultScreenPreference.value
+                defaultScreenPreference = defaultScreenPreference.value,
+                dayHeaderMode = dayHeaderMode.value
             )
         )
 
@@ -527,13 +537,15 @@ internal class SettingsFeatureController(
                 customFontPath,
                 customFontName,
                 fabPlacement,
-                uiScalePreference
-            ) { fontPath, fontName, placement, uiScale ->
+                uiScalePreference,
+                smallDisplay
+            ) { fontPath, fontName, placement, uiScale, compactDisplay ->
                 AppearanceCustomFontSettingsSlice(
                     customFontPath = fontPath,
                     customFontName = fontName,
                     fabPlacement = placement,
-                    uiScalePreference = uiScale
+                    uiScalePreference = uiScale,
+                    smallDisplay = compactDisplay
                 )
             }
         ) { theme, personalTheme, font, customFont ->
@@ -553,7 +565,8 @@ internal class SettingsFeatureController(
                 customFontPath = customFont.customFontPath,
                 customFontName = customFont.customFontName,
                 fabPlacement = customFont.fabPlacement,
-                uiScalePreference = customFont.uiScalePreference
+                uiScalePreference = customFont.uiScalePreference,
+                smallDisplay = customFont.smallDisplay
             )
         }.stateIn(
             scope = scope,
@@ -574,7 +587,8 @@ internal class SettingsFeatureController(
                 customFontPath = customFontPath.value,
                 customFontName = customFontName.value,
                 fabPlacement = fabPlacement.value,
-                uiScalePreference = uiScalePreference.value
+                uiScalePreference = uiScalePreference.value,
+                smallDisplay = smallDisplay.value
             )
         )
 

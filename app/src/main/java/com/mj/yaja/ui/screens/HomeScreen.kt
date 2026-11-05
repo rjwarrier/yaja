@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -64,6 +65,7 @@ fun HomeScreen(
 ) {
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val showTimestamps by viewModel.showTimestamps.collectAsStateWithLifecycle()
+        val dayHeaderMode by viewModel.dayHeaderMode.collectAsStateWithLifecycle()
         val showDayHeaderStats by viewModel.showDayHeaderStats.collectAsStateWithLifecycle()
         val hideTextModeEnabled by viewModel.hideTextModeEnabled.collectAsStateWithLifecycle()
         val renderCheckboxesAsText by viewModel.renderCheckboxesAsText.collectAsStateWithLifecycle()
@@ -193,6 +195,7 @@ fun HomeScreen(
                         searchFocusRequested = searchFocusRequested,
                         onSearchFocusConsumed = { viewModel.consumeSearchFocusRequest() },
                         showTimestamps = showTimestamps,
+                        dayHeaderMode = dayHeaderMode,
                         showDayHeaderStats = showDayHeaderStats,
                         hideTextModeEnabled = hideTextModeEnabled,
                         onHideTextModeEnabledChange = { viewModel.setHideTextModeEnabled(it) },
@@ -333,6 +336,7 @@ fun HomeScreenContent(
         searchFocusRequested: Boolean = false,
         onSearchFocusConsumed: () -> Unit = {},
         showTimestamps: Boolean = true,
+        dayHeaderMode: DayHeaderMode = DayHeaderMode.FULL,
         showDayHeaderStats: Boolean = true,
         hideTextModeEnabled: Boolean = false,
         onHideTextModeEnabledChange: (Boolean) -> Unit = {},
@@ -393,13 +397,13 @@ fun HomeScreenContent(
 
         // Reorderable list state
         val listState = rememberLazyListState()
+        var reorderingDate by remember { mutableStateOf<LocalDate?>(null) }
         val reorderState = rememberReorderableLazyListState(
                 lazyListState = listState,
                 onMove = { from, to ->
-                        reorderedEntryItems = reorderedEntryItems.toMutableList().apply {
-                                add(to.index, removeAt(from.index))
+                        if (enableDragAndDrop && selectedEntryItemIds.isEmpty() && reorderingDate == selectedDate) {
+                                reorderedEntryItems = moveHomeEntry(reorderedEntryItems, from.key, to.key)
                         }
-                        onReorderEntries(reorderedEntryItems.map { it.text })
                 }
         )
 
@@ -422,6 +426,7 @@ fun HomeScreenContent(
                                 entryCount = entries.size,
                                 totalWords = totalWords,
                                 totalChars = totalChars,
+                                dayHeaderMode = dayHeaderMode,
                                 showDayHeaderStats = showDayHeaderStats,
                                 onPreviousDate = onPreviousDate,
                                 onNextDate = onNextDate,
@@ -545,6 +550,14 @@ fun HomeScreenContent(
                                                 HomeLoadedEntriesSection(
                                                         listState = listState,
                                                         reorderState = reorderState,
+                                                        onReorderStarted = { reorderingDate = selectedDate },
+                                                        onReorderFinished = {
+                                                                if (reorderingDate == selectedDate) {
+                                                                        val reordered = reorderedEntryItems.map { it.text }
+                                                                        if (reordered != entries) onReorderEntries(reordered)
+                                                                }
+                                                                reorderingDate = null
+                                                        },
                                                         reorderedEntryItems = reorderedEntryItems,
                                                         contentPadding =
                                                                 WindowInsets.navigationBars

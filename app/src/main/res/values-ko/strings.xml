@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">스와이프로 날짜 탐색</string>
     <string name="settings_swipe_navigate_subtitle">오른쪽에서 왼쪽으로 스와이프하면 하루 뒤로, 왼쪽에서 오른쪽으로 스와이프하면 하루 앞으로 이동합니다.</string>
     <string name="settings_drag_reorder_title">드래그하여 순서 변경 활성화</string>
-    <string name="settings_drag_reorder_subtitle">항목을 길게 누른 채 드래그하여 순서를 바꿀 수 있습니다.</string>
+    <string name="settings_drag_reorder_subtitle">핸들을 드래그하여 항목 순서를 변경하세요</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">데이터 및 복구</string>
@@ -1656,4 +1656,10 @@
     <string name="shortcodes_code_hint">확장을 실행하는 텍스트(예: @today)</string>
     <string name="shortcodes_expansion_hint">입력 시 확장되는 내용</string>
     <string name="shortcodes_help_format_codes_title">형식 코드</string>
+    <string name="settings_day_header_mode">날짜 머리글</string>
+    <string name="day_header_hidden">숨김</string>
+    <string name="entry_drag_handle">핸들을 드래그하여 항목 순서를 변경하세요</string>
+    <string name="settings_day_header_mode_subtitle">일기 날짜 머리글의 레이아웃을 선택하세요.</string>
+    <string name="settings_small_display">작은 화면</string>
+    <string name="settings_small_display_subtitle">글자를 줄이지 않고 간결한 레이아웃을 사용합니다.</string>
 </resources>

@@ -418,7 +418,7 @@
     <string name="settings_swipe_navigate_title">తేదీలను మార్చడానికి స్వైప్ చేయండి</string>
     <string name="settings_swipe_navigate_subtitle">తదుపరి తేదీకి వెళ్ళడానికి కుడి నుండి ఎడమకు మరియు మునుపటి తేదీకి వెళ్ళడానికి ఎడమ నుండి కుడికి స్వైప్ చేయండి.</string>
     <string name="settings_drag_reorder_title">డ్రాగ్ ద్వారా క్రమాన్ని మార్చడాన్ని ప్రారంభించు</string>
-    <string name="settings_drag_reorder_subtitle">నమోదుల క్రమాన్ని మార్చడానికి వాటిని ఎక్కువ సేపు నొక్కి పట్టుకుని లాగండి</string>
+    <string name="settings_drag_reorder_subtitle">నమోదుల క్రమాన్ని మార్చడానికి హ్యాండిల్‌ను లాగండి</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">డేటా మరియు రికవరీ</string>
@@ -1635,4 +1635,10 @@ ZXQPH1ZXQ యొక్క</string>
     <string name="shortcodes_code_hint">విస్తరణను ప్రారంభించే వచనం, ఉదా. @today</string>
     <string name="shortcodes_expansion_hint">టైప్ చేసినప్పుడు ఇది దేనిగా మారుతుంది</string>
     <string name="shortcodes_help_format_codes_title">ఫార్మాట్ కోడ్‌లు</string>
+    <string name="settings_day_header_mode">రోజు శీర్షిక</string>
+    <string name="day_header_hidden">దాచబడింది</string>
+    <string name="entry_drag_handle">నమోదుల క్రమాన్ని మార్చడానికి హ్యాండిల్‌ను లాగండి</string>
+    <string name="settings_day_header_mode_subtitle">జర్నల్‌లో రోజు శీర్షిక అమరికను ఎంచుకోండి.</string>
+    <string name="settings_small_display">చిన్న డిస్‌ప్లే</string>
+    <string name="settings_small_display_subtitle">అక్షరాలను చిన్నవి చేయకుండా సంక్షిప్త అమరికలను వాడండి.</string>
 </resources>

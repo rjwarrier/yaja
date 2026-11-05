@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">Geser untuk Navigasi Tanggal</string>
     <string name="settings_swipe_navigate_subtitle">Geser dari kanan ke kiri untuk maju satu tanggal, dan kiri ke kanan untuk mundur.</string>
     <string name="settings_drag_reorder_title">Aktifkan Seret-untuk-Urutkan-Ulang</string>
-    <string name="settings_drag_reorder_subtitle">Tekan lama entri untuk menyusun ulang</string>
+    <string name="settings_drag_reorder_subtitle">Seret pegangan untuk mengurutkan ulang entri</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data &amp; Pemulihan</string>
@@ -1687,6 +1687,12 @@ Jadwal</string>
     <string name="shortcodes_code_hint">Teks yang memicu perluasan, mis. @today</string>
     <string name="shortcodes_expansion_hint">Menjadi apa saat diketik</string>
     <string name="shortcodes_help_format_codes_title">Kode Format</string>
+    <string name="settings_day_header_mode">Header hari</string>
+    <string name="day_header_hidden">Tersembunyi</string>
+    <string name="entry_drag_handle">Seret pegangan untuk mengurutkan ulang entri</string>
+    <string name="settings_day_header_mode_subtitle">Pilih tata letak header hari di jurnal.</string>
+    <string name="settings_small_display">Layar kecil</string>
+    <string name="settings_small_display_subtitle">Gunakan tata letak ringkas tanpa memperkecil teks.</string>
 </resources>
 
 

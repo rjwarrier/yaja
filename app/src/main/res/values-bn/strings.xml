@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">তারিখ পরিবর্তনের জন্য সোয়াইপ করুন</string>
     <string name="settings_swipe_navigate_subtitle">একটি তারিখ এগোতে ডান থেকে বামে সোয়াইপ করুন, এবং পিছনে যাওয়ার জন্য বাম থেকে ডানে।</string>
     <string name="settings_drag_reorder_title">ড্র্যাগ-টু-রিঅর্ডার সক্রিয় করুন</string>
-    <string name="settings_drag_reorder_subtitle">এন্ট্রি পুনর্বিন্যাস করতে দীর্ঘক্ষণ চাপুন</string>
+    <string name="settings_drag_reorder_subtitle">লেখাগুলি সাজাতে হাতলটি টানুন</string>
 
     <!-- Settings: Data &amp; Recovery -->
     <string name="settings_data_recovery_title">ডেটা &amp; পুনরুদ্ধার</string>
@@ -1657,4 +1657,10 @@ ZXQPH1ZXQ এর</string>
     <string name="shortcodes_code_hint">যে টেক্সট সম্প্রসারণ শুরু করে, যেমন @today</string>
     <string name="shortcodes_expansion_hint">টাইপ করলে এটি কীসে পরিণত হয়</string>
     <string name="shortcodes_help_format_codes_title">ফরম্যাট কোড</string>
+    <string name="settings_day_header_mode">দিনের শিরোনাম</string>
+    <string name="day_header_hidden">লুকানো</string>
+    <string name="entry_drag_handle">লেখাগুলি সাজাতে হাতলটি টানুন</string>
+    <string name="settings_day_header_mode_subtitle">জার্নালের দিনের শিরোনামের বিন্যাস বেছে নিন।</string>
+    <string name="settings_small_display">ছোট ডিসপ্লে</string>
+    <string name="settings_small_display_subtitle">লেখা ছোট না করে সংক্ষিপ্ত বিন্যাস ব্যবহার করুন।</string>
 </resources>

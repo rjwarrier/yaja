@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">تاریخوں کو نیویگیٹ کرنے کے لیے سوائپ کریں۔</string>
     <string name="settings_swipe_navigate_subtitle">ایک تاریخ کو آگے بڑھانے کے لیے دائیں سے بائیں اور پیچھے جانے کے لیے بائیں سے دائیں سوائپ کریں۔</string>
     <string name="settings_drag_reorder_title">ڈریگ ٹو ری آرڈر کو فعال کریں۔</string>
-    <string name="settings_drag_reorder_subtitle">ان کو دوبارہ ترتیب دینے کے لیے اندراجات کو دیر تک دبائیں۔</string>
+    <string name="settings_drag_reorder_subtitle">اندراجات کی ترتیب بدلنے کے لیے ہینڈل کھینچیں</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ڈیٹا اور ریکوری</string>
@@ -1652,4 +1652,10 @@
     <string name="shortcodes_code_hint">وہ متن جو توسیع شروع کرتا ہے، مثلاً @today</string>
     <string name="shortcodes_expansion_hint">ٹائپ کرنے پر یہ کیا بن جاتا ہے</string>
     <string name="shortcodes_help_format_codes_title">فارمیٹ کوڈز</string>
+    <string name="settings_day_header_mode">دن کی سرخی</string>
+    <string name="day_header_hidden">پوشیدہ</string>
+    <string name="entry_drag_handle">اندراجات کی ترتیب بدلنے کے لیے ہینڈل کھینچیں</string>
+    <string name="settings_day_header_mode_subtitle">جرنل میں دن کی سرخی کی ترتیب منتخب کریں۔</string>
+    <string name="settings_small_display">چھوٹا ڈسپلے</string>
+    <string name="settings_small_display_subtitle">متن چھوٹا کیے بغیر مختصر ترتیب استعمال کریں۔</string>
 </resources>

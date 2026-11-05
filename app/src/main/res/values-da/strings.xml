@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Stryg for at navigere i datoer</string>
     <string name="settings_swipe_navigate_subtitle">Stryg fra højre mod venstre for at gå én dato frem, og fra venstre mod højre for at gå tilbage.</string>
     <string name="settings_drag_reorder_title">Aktiver Drag-to-Reorder</string>
-    <string name="settings_drag_reorder_subtitle">Tryk længe på indtastninger for at omarrangere dem</string>
+    <string name="settings_drag_reorder_subtitle">Træk i håndtaget for at ændre rækkefølgen af indlæg</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data &amp; Gendannelse</string>
@@ -1651,4 +1651,10 @@
     <string name="shortcodes_code_hint">Tekst der udløser udvidelsen, f.eks. @today</string>
     <string name="shortcodes_expansion_hint">Hvad det udvides til, når det skrives</string>
     <string name="shortcodes_help_format_codes_title">Formatkoder</string>
+    <string name="settings_day_header_mode">Dagsoverskrift</string>
+    <string name="day_header_hidden">Skjult</string>
+    <string name="entry_drag_handle">Træk i håndtaget for at ændre rækkefølgen af indlæg</string>
+    <string name="settings_day_header_mode_subtitle">Vælg layoutet for dagsoverskriften i journalen.</string>
+    <string name="settings_small_display">Lille skærm</string>
+    <string name="settings_small_display_subtitle">Brug kompakte layouts uden at formindske teksten.</string>
 </resources>

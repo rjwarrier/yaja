@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">左右滑动切换日期</string>
     <string name="settings_swipe_navigate_subtitle">从右向左滑动以向后移动一天，从左向右滑动以向前移动一天。</string>
     <string name="settings_drag_reorder_title">启用拖拽排序</string>
-    <string name="settings_drag_reorder_subtitle">长按记录以重新排列它们</string>
+    <string name="settings_drag_reorder_subtitle">拖动手柄以重新排列条目</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">数据与恢复</string>
@@ -1659,4 +1659,10 @@
     <string name="shortcodes_code_hint">触发展开的文本，例如 @today</string>
     <string name="shortcodes_expansion_hint">输入时展开为什么内容</string>
     <string name="shortcodes_help_format_codes_title">格式代码</string>
+    <string name="settings_day_header_mode">日期标题</string>
+    <string name="day_header_hidden">隐藏</string>
+    <string name="entry_drag_handle">拖动手柄以重新排列条目</string>
+    <string name="settings_day_header_mode_subtitle">选择日记的日期标题布局。</string>
+    <string name="settings_small_display">小屏幕</string>
+    <string name="settings_small_display_subtitle">使用紧凑布局而不缩小文字。</string>
 </resources>

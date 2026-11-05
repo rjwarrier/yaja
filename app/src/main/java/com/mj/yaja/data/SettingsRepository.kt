@@ -268,6 +268,22 @@ class SettingsRepository(private val context: Context) {
     private val _showTimestamps = MutableStateFlow(getSavedShowTimestamps())
     val showTimestamps: StateFlow<Boolean> = _showTimestamps.asStateFlow()
 
+    private val _smallDisplay = MutableStateFlow(prefs.getBoolean(KEY_SMALL_DISPLAY, false))
+    val smallDisplay: StateFlow<Boolean> = _smallDisplay.asStateFlow()
+
+    fun setSmallDisplay(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SMALL_DISPLAY, enabled).apply()
+        _smallDisplay.value = enabled
+    }
+
+    private val _dayHeaderMode = MutableStateFlow(DayHeaderMode.fromStored(prefs.getString(KEY_DAY_HEADER_MODE, null)))
+    val dayHeaderMode: StateFlow<DayHeaderMode> = _dayHeaderMode.asStateFlow()
+
+    fun setDayHeaderMode(mode: DayHeaderMode) {
+        prefs.edit().putString(KEY_DAY_HEADER_MODE, mode.name).apply()
+        _dayHeaderMode.value = mode
+    }
+
     private val _showDayHeaderStats = MutableStateFlow(getSavedShowDayHeaderStats())
     val showDayHeaderStats: StateFlow<Boolean> = _showDayHeaderStats.asStateFlow()
 
@@ -1565,6 +1581,8 @@ class SettingsRepository(private val context: Context) {
         private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
         private const val KEY_SHOW_ONBOARDING_NEXT_LAUNCH = "show_onboarding_next_launch"
         private const val KEY_SHOW_TIMESTAMPS = "show_timestamps"
+        private const val KEY_SMALL_DISPLAY = "small_display"
+        private const val KEY_DAY_HEADER_MODE = "day_header_mode"
         private const val KEY_SHOW_DAY_HEADER_STATS = "show_day_header_stats"
         private const val KEY_RENDER_CHECKBOXES_AS_TEXT = "render_checkboxes_as_text"
         private const val KEY_UI_SCALE = "ui_scale"

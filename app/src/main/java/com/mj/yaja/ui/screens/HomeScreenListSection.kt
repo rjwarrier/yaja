@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.ui.theme.LocalSmallDisplay
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -9,6 +10,15 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import com.mj.yaja.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -45,6 +55,8 @@ import sh.calvin.reorderable.ReorderableLazyListState
 internal fun HomeLoadedEntriesSection(
         listState: LazyListState,
         reorderState: ReorderableLazyListState,
+        onReorderStarted: () -> Unit,
+        onReorderFinished: () -> Unit,
         reorderedEntryItems: List<HomeEntryListItem>,
         contentPadding: PaddingValues,
         dueRevisits: List<DueRevisitItem>,
@@ -81,7 +93,7 @@ internal fun HomeLoadedEntriesSection(
                                         onClick = onClearEntrySelection
                                 ),
                 state = listState,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(if (LocalSmallDisplay.current) 6.dp else 12.dp),
                 contentPadding = contentPadding
         ) {
                 if (dueRevisits.isNotEmpty()) {
@@ -147,6 +159,25 @@ internal fun HomeLoadedEntriesSection(
                                         modifier = itemModifier
                                 ) {
                                         JournalEntryItem(
+                                                trailingControl = if (enableDragAndDrop && selectedEntryItemIds.isEmpty() && reorderedEntryItems.size > 1) {
+                                                        {
+                                                                Box(
+                                                                        Modifier.size(48.dp).draggableHandle(
+                                                                                onDragStarted = { onReorderStarted() },
+                                                                                onDragStopped = onReorderFinished
+                                                                        ),
+                                                                        contentAlignment = Alignment.Center
+                                                                ) {
+                                                                        Icon(
+                                                                                imageVector = Icons.Rounded.DragHandle,
+                                                                                contentDescription = stringResource(R.string.entry_drag_handle),
+                                                                                modifier = Modifier.size(18.dp),
+                                                                                tint = if (isDragging) MaterialTheme.colorScheme.primary
+                                                                                        else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)
+                                                                        )
+                                                                }
+                                                        }
+                                                } else null,
                                                 entry = item.text,
                                                 showTimestamps = showTimestamps,
                                                 hideTextModeEnabled = hideTextModeEnabled,

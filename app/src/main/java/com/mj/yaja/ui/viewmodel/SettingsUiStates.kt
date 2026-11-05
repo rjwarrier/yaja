@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.viewmodel
 
+import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.runtime.Immutable
 import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.data.AppLanguage
@@ -68,6 +69,7 @@ data class JournalExperienceSettingsUiState(
     val calendarDensityPreference: CalendarDensityPreference = CalendarDensityPreference.COMFORTABLE,
     val fuzzyThreshold: Float = 0.90f,
     val entryStyle: EntryStyle = EntryStyle.CARDS,
+    val dayHeaderMode: DayHeaderMode = DayHeaderMode.FULL,
     val defaultScreenPreference: DefaultScreenPreference = DefaultScreenPreference.TODAY
 )
 
@@ -87,6 +89,7 @@ data class DataRecoverySettingsUiState(
 
 @Immutable
 data class AppearanceSettingsUiState(
+    val smallDisplay: Boolean = false,
     val themePreference: ThemePreference = ThemePreference.SYSTEM,
     val colorSource: ColorSource = ColorSource.MATERIAL_YOU,
     val customPalette: CustomPalette = CustomPalette.YAJA,

@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Telezesha kidole ili Kuelekeza Tarehe</string>
     <string name="settings_swipe_navigate_subtitle">Telezesha kidole kulia kwenda kushoto ili kusonga mbele tarehe moja, na kushoto kwenda kulia ili kurudi nyuma.</string>
     <string name="settings_drag_reorder_title">Washa Buruta ili Upange Upya</string>
-    <string name="settings_drag_reorder_subtitle">Bonyeza kwa muda maingizo ili kuyapanga upya</string>
+    <string name="settings_drag_reorder_subtitle">Buruta kishikio kupanga upya maingizo</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data na Urejeshaji</string>
@@ -1704,4 +1704,10 @@ Ratiba ya</string>
     <string name="shortcodes_code_hint">Maandishi yanayoanzisha upanuzi, k.m. @today</string>
     <string name="shortcodes_expansion_hint">Inakuwa nini inapoandikwa</string>
     <string name="shortcodes_help_format_codes_title">Misimbo ya Umbizo</string>
+    <string name="settings_day_header_mode">Kichwa cha siku</string>
+    <string name="day_header_hidden">Kimefichwa</string>
+    <string name="entry_drag_handle">Buruta kishikio kupanga upya maingizo</string>
+    <string name="settings_day_header_mode_subtitle">Chagua mpangilio wa kichwa cha siku kwenye jarida.</string>
+    <string name="settings_small_display">Skrini ndogo</string>
+    <string name="settings_small_display_subtitle">Tumia mipangilio iliyobana bila kupunguza maandishi.</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.ui.theme.LocalSmallDisplay
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.animateContentSize
@@ -96,6 +97,7 @@ fun JournalEntryItem(
         onToggleSelected: () -> Unit = {},
         onLongSelect: () -> Unit = {},
         modifier: Modifier = Modifier,
+        trailingControl: (@Composable () -> Unit)? = null,
         entryDate: LocalDate? = null,
         onDateLinkClick: ((LocalDate) -> Unit)? = null,
         keywords: List<KeywordDefinition> = emptyList(),
@@ -103,6 +105,7 @@ fun JournalEntryItem(
         customKeywords: List<com.mj.yaja.data.DateKeywordEntry> = emptyList(),
         entryStyle: EntryStyle = EntryStyle.CARDS
 ) {
+        val smallDisplay = LocalSmallDisplay.current
         val view = LocalView.current
         val motionPreference = LocalAnimationPreference.current
         var isExpanded by remember { mutableStateOf(false) }
@@ -262,7 +265,7 @@ fun JournalEntryItem(
                         val interactionSource = remember { MutableInteractionSource() }
                         val commonModifier =
                                 Modifier.fillMaxWidth()
-                                        .padding(horizontal = 20.dp)
+                                        .padding(horizontal = if (smallDisplay) 12.dp else 20.dp)
                                         .then(wobbleModifier)
                                         .animateContentSize(animationSpec = motionPreference.tweenSpec(180))
                                         .expressivePressMotion(interactionSource, pressedScale = 0.98f)
@@ -377,7 +380,7 @@ fun JournalEntryItem(
                         }
 
                         val entryContent: @Composable () -> Unit = {
-                                Column {
+                                Column(Modifier.padding(end = if (trailingControl != null) 32.dp else 0.dp)) {
                                                 if (!isEventEntry) {
                                                         renderTimestamp()
                                                 }
@@ -550,127 +553,134 @@ fun JournalEntryItem(
                                         flatBarBlend
                                 )
 
-                        if (entryStyle == EntryStyle.CARDS) {
-                                ElevatedCard(
-                                        modifier = commonModifier,
-                                        colors =
-                                                CardDefaults.elevatedCardColors(
-                                                containerColor =
-                                                                if (isSelected) {
-                                                                        MaterialTheme.colorScheme
-                                                                                .secondaryContainer
-                                                                } else if (isEventEntry) {
-                                                                        lerp(
-                                                                                MaterialTheme.colorScheme.surfaceContainerLow,
-                                                                                MaterialTheme.colorScheme.tertiaryContainer,
-                                                                                0.12f
-                                                                        )
-                                                                } else {
-                                                                        MaterialTheme.colorScheme
-                                                                                .surfaceContainerLow
-                                                                }
-                                                ),
-                                        elevation =
-                                                CardDefaults.elevatedCardElevation(defaultElevation = 1.dp),
-                                        shape = MaterialTheme.shapes.large
-                                ) {
-                                        Row(
-                                                modifier =
-                                                        Modifier.fillMaxWidth()
-                                                                .padding(
-                                                                        start = 22.dp,
-                                                                        end = 18.dp,
-                                                                        top = 18.dp,
-                                                                        bottom = 18.dp
-                                                                )
-                                                                .height(IntrinsicSize.Min),
-                                                verticalAlignment = Alignment.Top
+                        Box {
+                                if (entryStyle == EntryStyle.CARDS) {
+                                        ElevatedCard(
+                                                modifier = commonModifier,
+                                                colors =
+                                                        CardDefaults.elevatedCardColors(
+                                                        containerColor =
+                                                                        if (isSelected) {
+                                                                                MaterialTheme.colorScheme
+                                                                                        .secondaryContainer
+                                                                        } else if (isEventEntry) {
+                                                                                lerp(
+                                                                                        MaterialTheme.colorScheme.surfaceContainerLow,
+                                                                                        MaterialTheme.colorScheme.tertiaryContainer,
+                                                                                        0.12f
+                                                                                )
+                                                                        } else {
+                                                                                MaterialTheme.colorScheme
+                                                                                        .surfaceContainerLow
+                                                                        }
+                                                        ),
+                                                elevation =
+                                                        CardDefaults.elevatedCardElevation(defaultElevation = 1.dp),
+                                                shape = MaterialTheme.shapes.large
                                         ) {
-                                                Box(
+                                                Row(
                                                         modifier =
-                                                                Modifier.width(22.dp)
-                                                                        .fillMaxHeight(),
-                                                        contentAlignment = Alignment.TopCenter
+                                                                Modifier.fillMaxWidth()
+                                                                        .padding(
+                                                                                start = if (smallDisplay) 14.dp else 22.dp,
+                                                                                end = if (smallDisplay) 12.dp else 18.dp,
+                                                                                top = if (smallDisplay) 10.dp else 18.dp,
+                                                                                bottom = if (smallDisplay) 10.dp else 18.dp
+                                                                        )
+                                                                        .height(IntrinsicSize.Min),
+                                                        verticalAlignment = Alignment.Top
                                                 ) {
                                                         Box(
                                                                 modifier =
-                                                                        Modifier.width(1.5.dp)
-                                                                                .fillMaxHeight()
-                                                                                .background(
-                                                                                        flatBarBaseColor.copy(
-                                                                                                alpha = 0.4f
-                                                                                        ),
-                                                                                        shape = CircleShape
-                                                                                )
-                                                        )
-                                                        Surface(
-                                                                color = flatBarBaseColor,
-                                                                shape = CircleShape,
-                                                                modifier = Modifier.padding(top = 5.dp)
+                                                                        Modifier.width(if (smallDisplay) 14.dp else 22.dp)
+                                                                                .fillMaxHeight(),
+                                                                contentAlignment = Alignment.TopCenter
                                                         ) {
                                                                 Box(
-                                                                        modifier = Modifier.size(9.dp),
-                                                                        contentAlignment = Alignment.Center
+                                                                        modifier =
+                                                                                Modifier.width(1.5.dp)
+                                                                                        .fillMaxHeight()
+                                                                                        .background(
+                                                                                                flatBarBaseColor.copy(
+                                                                                                        alpha = 0.4f
+                                                                                                ),
+                                                                                                shape = CircleShape
+                                                                                        )
+                                                                )
+                                                                Surface(
+                                                                        color = flatBarBaseColor,
+                                                                        shape = CircleShape,
+                                                                        modifier = Modifier.padding(top = 5.dp)
                                                                 ) {
                                                                         Box(
-                                                                                modifier =
-                                                                                        Modifier.size(
-                                                                                                3.dp
-                                                                                        )
-                                                                                                .background(
-                                                                                                        MaterialTheme.colorScheme.onPrimary,
-                                                                                                        shape =
-                                                                                                                CircleShape
+                                                                                modifier = Modifier.size(9.dp),
+                                                                                contentAlignment = Alignment.Center
+                                                                        ) {
+                                                                                Box(
+                                                                                        modifier =
+                                                                                                Modifier.size(
+                                                                                                        3.dp
                                                                                                 )
-                                                                        )
+                                                                                                        .background(
+                                                                                                                MaterialTheme.colorScheme.onPrimary,
+                                                                                                                shape =
+                                                                                                                        CircleShape
+                                                                                                        )
+                                                                                )
+                                                                        }
                                                                 }
                                                         }
+                                                        Spacer(modifier = Modifier.width(if (smallDisplay) 8.dp else 18.dp))
+                                                        Box(modifier = Modifier.weight(1f)) {
+                                                                entryContent()
+                                                        }
                                                 }
-                                                Spacer(modifier = Modifier.width(18.dp))
-                                                Box(modifier = Modifier.weight(1f)) {
-                                                        entryContent()
+                                        }
+                                } else {
+                                        Surface(
+                                                modifier = commonModifier,
+                                                color = MaterialTheme.colorScheme.surface,
+                                                border =
+                                                        if (isSelected) {
+                                                                androidx.compose.foundation.BorderStroke(
+                                                                        1.dp,
+                                                                        MaterialTheme.colorScheme.primary
+                                                                )
+                                                        } else {
+                                                                null
+                                                        },
+                                                tonalElevation = 0.dp,
+                                                shadowElevation = 0.dp,
+                                                shape = androidx.compose.foundation.shape.RoundedCornerShape(0.dp)
+                                        ) {
+                                                Row(
+                                                        modifier = Modifier
+                                                                .fillMaxWidth()
+                                                                .padding(
+                                                                        horizontal = if (smallDisplay) 12.dp else 16.dp,
+                                                                        vertical = if (smallDisplay) 10.dp else 14.dp
+                                                                )
+                                                                .height(IntrinsicSize.Min),
+                                                        verticalAlignment = Alignment.Top
+                                                ) {
+                                                        Box(
+                                                                modifier =
+                                                                        Modifier.width(3.dp)
+                                                                                .fillMaxHeight()
+                                                                                .background(flatBarColor)
+                                                        )
+                                                        Spacer(modifier = Modifier.width(12.dp))
+                                                        Box(
+                                                                modifier = Modifier.weight(1f)
+                                                        ) {
+                                                                entryContent()
+                                                        }
                                                 }
                                         }
                                 }
-                        } else {
-                                Surface(
-                                        modifier = commonModifier,
-                                        color = MaterialTheme.colorScheme.surface,
-                                        border =
-                                                if (isSelected) {
-                                                        androidx.compose.foundation.BorderStroke(
-                                                                1.dp,
-                                                                MaterialTheme.colorScheme.primary
-                                                        )
-                                                } else {
-                                                        null
-                                                },
-                                        tonalElevation = 0.dp,
-                                        shadowElevation = 0.dp,
-                                        shape = androidx.compose.foundation.shape.RoundedCornerShape(0.dp)
-                                ) {
-                                        Row(
-                                                modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .padding(
-                                                                horizontal = 16.dp,
-                                                                vertical = 14.dp
-                                                        )
-                                                        .height(IntrinsicSize.Min),
-                                                verticalAlignment = Alignment.Top
-                                        ) {
-                                                Box(
-                                                        modifier =
-                                                                Modifier.width(3.dp)
-                                                                        .fillMaxHeight()
-                                                                        .background(flatBarColor)
-                                                )
-                                                Spacer(modifier = Modifier.width(12.dp))
-                                                Box(
-                                                        modifier = Modifier.weight(1f)
-                                                ) {
-                                                        entryContent()
-                                                }
+                                if (trailingControl != null) {
+                                        Box(Modifier.align(Alignment.TopEnd).padding(end = if (smallDisplay) 12.dp else 20.dp, top = if (smallDisplay) 0.dp else 8.dp)) {
+                                                trailingControl()
                                         }
                                 }
                         }

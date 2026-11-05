@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Mag-swipe para Mag-navigate sa Mga Petsa</string>
     <string name="settings_swipe_navigate_subtitle">Mag-swipe pakanan-pakaliwa upang sumulong sa isang petsa, at kaliwa-pakanan upang umusad.</string>
     <string name="settings_drag_reorder_title">Paganahin ang Drag-to-Reorder</string>
-    <string name="settings_drag_reorder_subtitle">Pindutin nang matagal ang mga entry upang muling ayusin ang mga ito</string>
+    <string name="settings_drag_reorder_subtitle">I-drag ang hawakan upang ayusin ang mga entry</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data at Pagbawi</string>
@@ -1659,4 +1659,10 @@ Ang</string>
     <string name="shortcodes_code_hint">Tekstong nagpapagana ng pagpapalawak, hal. @today</string>
     <string name="shortcodes_expansion_hint">Kung saan ito lumalawak kapag na-type</string>
     <string name="shortcodes_help_format_codes_title">Mga Format Code</string>
+    <string name="settings_day_header_mode">Header ng araw</string>
+    <string name="day_header_hidden">Nakatago</string>
+    <string name="entry_drag_handle">I-drag ang hawakan upang ayusin ang mga entry</string>
+    <string name="settings_day_header_mode_subtitle">Piliin ang layout ng header ng araw sa journal.</string>
+    <string name="settings_small_display">Maliit na display</string>
+    <string name="settings_small_display_subtitle">Gumamit ng compact na layout nang hindi pinaliliit ang teksto.</string>
 </resources>

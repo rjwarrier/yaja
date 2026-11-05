@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">ปัดเพื่อนำทางวันที่</string>
     <string name="settings_swipe_navigate_subtitle">ปัดจากขวาไปซ้ายเพื่อเลื่อนไปข้างหน้าหนึ่งวัน และปัดจากซ้ายไปขวาเพื่อย้อนกลับ</string>
     <string name="settings_drag_reorder_title">เปิดใช้งานการลากเพื่อจัดลำดับใหม่</string>
-    <string name="settings_drag_reorder_subtitle">รายการกดแบบยาวเพื่อจัดเรียงใหม่</string>
+    <string name="settings_drag_reorder_subtitle">ลากที่จับเพื่อจัดลำดับรายการใหม่</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ข้อมูลและการกู้คืน</string>
@@ -1655,4 +1655,10 @@
     <string name="shortcodes_code_hint">ข้อความที่ทำให้เกิดการขยาย เช่น @today</string>
     <string name="shortcodes_expansion_hint">สิ่งที่จะขยายเป็นเมื่อพิมพ์</string>
     <string name="shortcodes_help_format_codes_title">รหัสรูปแบบ</string>
+    <string name="settings_day_header_mode">ส่วนหัวของวัน</string>
+    <string name="day_header_hidden">ซ่อน</string>
+    <string name="entry_drag_handle">ลากที่จับเพื่อจัดลำดับรายการใหม่</string>
+    <string name="settings_day_header_mode_subtitle">เลือกเค้าโครงส่วนหัวของวันในบันทึก</string>
+    <string name="settings_small_display">หน้าจอขนาดเล็ก</string>
+    <string name="settings_small_display_subtitle">ใช้เค้าโครงกะทัดรัดโดยไม่ลดขนาดข้อความ</string>
 </resources>

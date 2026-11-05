@@ -95,6 +95,20 @@ fun AppearanceSettingsScreen(
                                         .padding(horizontal = 20.dp)
                                         .verticalScroll(scrollState)
                         ) {
+                                androidx.compose.material3.ElevatedCard(
+                                        colors = androidx.compose.material3.CardDefaults.elevatedCardColors(
+                                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                                        ),
+                                        elevation = androidx.compose.material3.CardDefaults.elevatedCardElevation(defaultElevation = 0.dp)
+                                ) {
+                                        PreferencesSwitchRow(
+                                                title = stringResource(R.string.settings_small_display),
+                                                subtitle = stringResource(R.string.settings_small_display_subtitle),
+                                                checked = uiState.smallDisplay,
+                                                onCheckedChange = viewModel::setSmallDisplay
+                                        )
+                                }
+                                androidx.compose.foundation.layout.Spacer(Modifier.size(16.dp))
                                 AppearanceSection(
                                         themePreference = uiState.themePreference,
                                         onThemeSelected = { viewModel.setThemePreference(it) },

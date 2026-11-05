@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">スワイプで日付を移動</string>
     <string name="settings_swipe_navigate_subtitle">右から左へスワイプして1日進み、左から右へスワイプして1日戻ります。</string>
     <string name="settings_drag_reorder_title">ドラッグによる並べ替えを有効にする</string>
-    <string name="settings_drag_reorder_subtitle">エントリを長押しして並べ替えます</string>
+    <string name="settings_drag_reorder_subtitle">ハンドルをドラッグして記録を並べ替えます</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">データと復旧</string>
@@ -1658,4 +1658,10 @@
     <string name="shortcodes_code_hint">展開を実行するテキスト（例: @today）</string>
     <string name="shortcodes_expansion_hint">入力時に何に展開されるか</string>
     <string name="shortcodes_help_format_codes_title">書式コード</string>
+    <string name="settings_day_header_mode">日のヘッダー</string>
+    <string name="day_header_hidden">非表示</string>
+    <string name="entry_drag_handle">ハンドルをドラッグして記録を並べ替えます</string>
+    <string name="settings_day_header_mode_subtitle">日記の日付ヘッダーのレイアウトを選択します。</string>
+    <string name="settings_small_display">小さい画面</string>
+    <string name="settings_small_display_subtitle">文字を小さくせずにコンパクトなレイアウトを使用します。</string>
 </resources>

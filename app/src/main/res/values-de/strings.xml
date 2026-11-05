@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">Wischen, um Daten zu wechseln</string>
     <string name="settings_swipe_navigate_subtitle">Wische von rechts nach links, um ein Datum vorwärts zu gehen, und von links nach rechts, um zurückzugehen.</string>
     <string name="settings_drag_reorder_title">Verschieben zum Neuordnen aktivieren</string>
-    <string name="settings_drag_reorder_subtitle">Halte Einträge gedrückt, um sie neu anzuordnen</string>
+    <string name="settings_drag_reorder_subtitle">Einträge am Griff ziehen, um sie neu anzuordnen</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Daten &amp; Wiederherstellung</string>
@@ -1652,4 +1652,10 @@
     <string name="shortcodes_code_hint">Text, der die Erweiterung auslöst, z. B. @today</string>
     <string name="shortcodes_expansion_hint">Wozu es beim Tippen erweitert wird</string>
     <string name="shortcodes_help_format_codes_title">Formatcodes</string>
+    <string name="settings_day_header_mode">Tageskopf</string>
+    <string name="day_header_hidden">Ausgeblendet</string>
+    <string name="entry_drag_handle">Einträge am Griff ziehen, um sie neu anzuordnen</string>
+    <string name="settings_day_header_mode_subtitle">Wähle das Layout des Tageskopfs im Tagebuch.</string>
+    <string name="settings_small_display">Kleines Display</string>
+    <string name="settings_small_display_subtitle">Nutze kompakte Layouts ohne kleinere Schrift.</string>
 </resources>

@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">برای پیمایش تاریخ ها انگشت خود را بکشید</string>
     <string name="settings_swipe_navigate_subtitle">برای حرکت به جلو یک تاریخ از راست به چپ و برای حرکت به عقب از چپ به راست بکشید.</string>
     <string name="settings_drag_reorder_title">کشیدن به ترتیب مجدد را فعال کنید</string>
-    <string name="settings_drag_reorder_subtitle">مدخل ها را برای مرتب کردن مجدد آنها فشار دهید</string>
+    <string name="settings_drag_reorder_subtitle">برای مرتب‌سازی نوشته‌ها دستگیره را بکشید</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">داده و بازیابی</string>
@@ -1696,4 +1696,10 @@ FAB های</string>
     <string name="shortcodes_code_hint">متنی که گسترش را آغاز می‌کند، مثلاً @today</string>
     <string name="shortcodes_expansion_hint">هنگام تایپ به چه چیزی گسترش می‌یابد</string>
     <string name="shortcodes_help_format_codes_title">کدهای قالب</string>
+    <string name="settings_day_header_mode">سرصفحه روز</string>
+    <string name="day_header_hidden">پنهان</string>
+    <string name="entry_drag_handle">برای مرتب‌سازی نوشته‌ها دستگیره را بکشید</string>
+    <string name="settings_day_header_mode_subtitle">چیدمان سرصفحه روز در دفتر را انتخاب کنید.</string>
+    <string name="settings_small_display">نمایشگر کوچک</string>
+    <string name="settings_small_display_subtitle">از چیدمان فشرده بدون کوچک کردن متن استفاده کنید.</string>
 </resources>

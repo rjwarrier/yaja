@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.ui.theme.LocalSmallDisplay
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -116,6 +117,7 @@ fun AppearanceEntrySection(onNavigateToAppearance: () -> Unit) {
     )
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun AppearanceSection(
     themePreference: ThemePreference,
@@ -164,9 +166,11 @@ fun AppearanceSection(
 
     SectionLabel(stringResource(R.string.settings_theme))
 
-    Row(
+    androidx.compose.foundation.layout.FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        maxItemsInEachRow = if (LocalSmallDisplay.current) 2 else 4
     ) {
         listOf(
             ThemePreference.SYSTEM to stringResource(R.string.settings_theme_system),
@@ -185,7 +189,7 @@ fun AppearanceSection(
         }
     }
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_colors_label))
     SourceToggleRow(
         selected = colorSource,
@@ -228,7 +232,7 @@ fun AppearanceSection(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 12.dp else 20.dp))
             val intensityLabels = ThemeColorIntensity.entries.map { it.label() }
             LabeledDiscreteSlider(
                 title = stringResource(R.string.settings_color_intensity_title),
@@ -303,7 +307,7 @@ fun AppearanceSection(
         }
     }
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_font))
 
     Row(
@@ -371,7 +375,7 @@ fun AppearanceSection(
         }
     }
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_ui_size_label))
     UiScaleCard(
         uiScalePreference = uiScalePreference,
@@ -379,7 +383,7 @@ fun AppearanceSection(
         onUiScaleSelected = onUiScaleSelected
     )
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_ui_font_size_label))
     FontScaleCard(
         fontScalePreference = fontScalePreference,
@@ -425,7 +429,7 @@ fun AppearanceSection(
         }
     }
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_layout_label))
     Text(
         text = stringResource(R.string.settings_layout_desc),
@@ -439,7 +443,7 @@ fun AppearanceSection(
         onFabPlacementSelected = onFabPlacementSelected
     )
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_app_icon_label))
     Text(
         text = stringResource(R.string.settings_app_icon_desc),

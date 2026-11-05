@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">Tarih Gezinmesi için Kaydır</string>
     <string name="settings_swipe_navigate_subtitle">Bir gün ilerlemek için sağdan sola, bir gün geri gitmek için soldan sağa kaydırın.</string>
     <string name="settings_drag_reorder_title">Sürükleyip Sıralamayı Etkinleştir</string>
-    <string name="settings_drag_reorder_subtitle">Yeniden sıralamak için bir girişe uzun basın</string>
+    <string name="settings_drag_reorder_subtitle">Kayıtları yeniden sıralamak için tutamacı sürükleyin</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Veri &amp; Kurtarma</string>
@@ -1651,4 +1651,10 @@
     <string name="shortcodes_code_hint">Genişletmeyi tetikleyen metin, örn. @today</string>
     <string name="shortcodes_expansion_hint">Yazıldığında neye dönüştüğü</string>
     <string name="shortcodes_help_format_codes_title">Biçim Kodları</string>
+    <string name="settings_day_header_mode">Gün başlığı</string>
+    <string name="day_header_hidden">Gizli</string>
+    <string name="entry_drag_handle">Kayıtları yeniden sıralamak için tutamacı sürükleyin</string>
+    <string name="settings_day_header_mode_subtitle">Günlükteki gün başlığının düzenini seçin.</string>
+    <string name="settings_small_display">Küçük ekran</string>
+    <string name="settings_small_display_subtitle">Metni küçültmeden kompakt düzenler kullanın.</string>
 </resources>

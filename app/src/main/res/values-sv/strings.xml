@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Svep för att navigera datum</string>
     <string name="settings_swipe_navigate_subtitle">Svep från höger till vänster för att flytta ett datum framåt och från vänster till höger för att gå bakåt.</string>
     <string name="settings_drag_reorder_title">Aktivera Dra för att ändra ordning</string>
-    <string name="settings_drag_reorder_subtitle">Tryck länge på poster för att ordna om dem</string>
+    <string name="settings_drag_reorder_subtitle">Dra i handtaget för att ändra ordningen på inlägg</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Data &amp; Återställning</string>
@@ -1651,4 +1651,10 @@
     <string name="shortcodes_code_hint">Text som utlöser expansionen, t.ex. @today</string>
     <string name="shortcodes_expansion_hint">Vad det expanderar till när du skriver</string>
     <string name="shortcodes_help_format_codes_title">Formatkoder</string>
+    <string name="settings_day_header_mode">Dagsrubrik</string>
+    <string name="day_header_hidden">Dold</string>
+    <string name="entry_drag_handle">Dra i handtaget för att ändra ordningen på inlägg</string>
+    <string name="settings_day_header_mode_subtitle">Välj layout för dagsrubriken i dagboken.</string>
+    <string name="settings_small_display">Liten skärm</string>
+    <string name="settings_small_display_subtitle">Använd kompakta layouter utan att förminska texten.</string>
 </resources>

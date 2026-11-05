@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -60,6 +61,8 @@ import kotlin.math.roundToInt
 fun JournalExperienceSection(
     renderCheckboxesAsText: Boolean,
     onRenderCheckboxesAsTextChange: (Boolean) -> Unit,
+    dayHeaderMode: DayHeaderMode,
+    onDayHeaderModeChange: (DayHeaderMode) -> Unit,
     showDayHeaderStats: Boolean,
     onShowDayHeaderStatsChange: (Boolean) -> Unit,
     carryForwardTodosEnabled: Boolean,
@@ -89,6 +92,8 @@ fun JournalExperienceSection(
     firstDayOfWeek: DayOfWeek,
     onFirstDayOfWeekChange: (DayOfWeek) -> Unit
 ) {
+    val smallDisplay = com.mj.yaja.ui.theme.LocalSmallDisplay.current
+    val effectiveHeaderMode = com.mj.yaja.ui.theme.effectiveDayHeaderMode(dayHeaderMode, smallDisplay)
     var showAddKeywordDialog by remember { mutableStateOf(false) }
     var showKeywordsListDialog by remember { mutableStateOf(false) }
 
@@ -100,188 +105,50 @@ fun JournalExperienceSection(
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
         shape = MaterialTheme.shapes.medium
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_journal_entry_style_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_journal_entry_style_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        PreferenceChoiceRow(
+            title = R.string.settings_journal_entry_style_title,
+            subtitle = R.string.settings_journal_entry_style_subtitle,
+            options = remember {
                 listOf(
-                    stringResource(R.string.settings_journal_entry_style_cards) to EntryStyle.CARDS,
-                    stringResource(R.string.settings_journal_entry_style_flat) to EntryStyle.FLAT
-                ).forEach { (label, style) ->
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (entryStyle == style) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    Color.Transparent
-                                },
-                                shape = MaterialTheme.shapes.small
-                            )
-                            .clickable { onEntryStyleSelected(style) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (entryStyle == style) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-        }
+                    R.string.settings_journal_entry_style_cards to EntryStyle.CARDS,
+                    R.string.settings_journal_entry_style_flat to EntryStyle.FLAT
+                )
+            },
+            selected = entryStyle,
+            onSelected = onEntryStyleSelected,
+            optionPadding = 12.dp
+        )
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_default_screen_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_default_screen_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        PreferenceChoiceRow(
+            title = R.string.settings_default_screen_title,
+            subtitle = R.string.settings_default_screen_subtitle,
+            options = remember {
                 listOf(
-                    stringResource(R.string.settings_default_screen_home) to DefaultScreenPreference.HOME,
-                    stringResource(R.string.settings_default_screen_today) to DefaultScreenPreference.TODAY
-                ).forEach { (label, preference) ->
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (defaultScreenPreference == preference) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    Color.Transparent
-                                },
-                                shape = MaterialTheme.shapes.small
-                            )
-                            .clickable { onDefaultScreenPreferenceChange(preference) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (defaultScreenPreference == preference) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-        }
+                    R.string.settings_default_screen_home to DefaultScreenPreference.HOME,
+                    R.string.settings_default_screen_today to DefaultScreenPreference.TODAY
+                )
+            },
+            selected = defaultScreenPreference,
+            onSelected = onDefaultScreenPreferenceChange,
+            optionPadding = 12.dp
+        )
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_calendar_density_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_calendar_density_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        PreferenceChoiceRow(
+            title = R.string.settings_calendar_density_title,
+            subtitle = R.string.settings_calendar_density_subtitle,
+            options = remember {
                 listOf(
-                    stringResource(R.string.settings_calendar_density_comfortable) to CalendarDensityPreference.COMFORTABLE,
-                    stringResource(R.string.settings_calendar_density_compact) to CalendarDensityPreference.COMPACT,
-                    stringResource(R.string.settings_calendar_density_dense) to CalendarDensityPreference.DENSE
-                ).forEach { (label, preference) ->
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (calendarDensityPreference == preference) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    Color.Transparent
-                                },
-                                shape = MaterialTheme.shapes.small
-                            )
-                            .clickable { onCalendarDensityPreferenceChange(preference) }
-                            .padding(horizontal = 10.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (calendarDensityPreference == preference) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-        }
+                    R.string.settings_calendar_density_comfortable to CalendarDensityPreference.COMFORTABLE,
+                    R.string.settings_calendar_density_compact to CalendarDensityPreference.COMPACT,
+                    R.string.settings_calendar_density_dense to CalendarDensityPreference.DENSE
+                )
+            },
+            selected = calendarDensityPreference,
+            onSelected = onCalendarDensityPreferenceChange,
+            optionPadding = 10.dp
+        )
 
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
@@ -291,15 +158,32 @@ fun JournalExperienceSection(
             checked = renderCheckboxesAsText,
             onCheckedChange = onRenderCheckboxesAsTextChange
         )
-
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
-        PreferencesSwitchRow(
-            title = stringResource(R.string.settings_journal_day_header_counts_title),
-            subtitle = stringResource(R.string.settings_journal_day_header_counts_subtitle),
-            checked = showDayHeaderStats,
-            onCheckedChange = onShowDayHeaderStatsChange
+        PreferenceChoiceRow(
+            title = R.string.settings_day_header_mode,
+            subtitle = R.string.settings_day_header_mode_subtitle,
+            options = remember {
+                listOf(
+                    R.string.settings_journal_animations_full to DayHeaderMode.FULL,
+                    R.string.settings_calendar_density_compact to DayHeaderMode.COMPACT,
+                    R.string.day_header_hidden to DayHeaderMode.HIDDEN
+                )
+            },
+            selected = effectiveHeaderMode,
+            onSelected = onDayHeaderModeChange,
+            optionPadding = 10.dp,
+            enabled = { it != DayHeaderMode.FULL || !smallDisplay }
         )
+
+        if (effectiveHeaderMode == DayHeaderMode.FULL) {
+            PreferencesSwitchRow(
+                title = stringResource(R.string.settings_journal_day_header_counts_title),
+                subtitle = stringResource(R.string.settings_journal_day_header_counts_subtitle),
+                checked = showDayHeaderStats,
+                onCheckedChange = onShowDayHeaderStatsChange
+            )
+        }
 
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
@@ -410,84 +294,19 @@ fun JournalExperienceSection(
 
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_journal_first_day_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
+        PreferenceChoiceRow(
+            title = R.string.settings_journal_first_day_title,
+            subtitle = R.string.settings_journal_first_day_subtitle,
+            options = remember {
+                listOf(
+                    R.string.settings_journal_day_sun to DayOfWeek.SUNDAY,
+                    R.string.settings_journal_day_mon to DayOfWeek.MONDAY
                 )
-                Text(
-                    text = stringResource(R.string.settings_journal_first_day_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .background(
-                            if (firstDayOfWeek == DayOfWeek.SUNDAY) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                Color.Transparent
-                            },
-                            shape = MaterialTheme.shapes.small
-                        )
-                        .clickable { onFirstDayOfWeekChange(DayOfWeek.SUNDAY) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.settings_journal_day_sun),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (firstDayOfWeek == DayOfWeek.SUNDAY) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        }
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .background(
-                            if (firstDayOfWeek == DayOfWeek.MONDAY) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                Color.Transparent
-                            },
-                            shape = MaterialTheme.shapes.small
-                        )
-                        .clickable { onFirstDayOfWeekChange(DayOfWeek.MONDAY) }
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                ) {
-                    Text(
-                        stringResource(R.string.settings_journal_day_mon),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (firstDayOfWeek == DayOfWeek.MONDAY) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        }
-                    )
-                }
-            }
-        }
+            },
+            selected = firstDayOfWeek,
+            onSelected = onFirstDayOfWeekChange,
+            optionPadding = 14.dp
+        )
 
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
@@ -498,111 +317,63 @@ fun JournalExperienceSection(
             modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
         )
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_journal_date_order_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_journal_date_order_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        PreferenceChoiceRow(
+            title = R.string.settings_journal_date_order_title,
+            subtitle = R.string.settings_journal_date_order_subtitle,
+            options = remember {
                 listOf(
-                    stringResource(R.string.settings_journal_date_order_auto) to DateOrderPreference.AUTO,
-                    stringResource(R.string.settings_journal_date_order_dmy) to DateOrderPreference.DMY,
-                    stringResource(R.string.settings_journal_date_order_mdy) to DateOrderPreference.MDY
-                ).forEach { (label, pref) ->
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (dateOrderPreference == pref) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    Color.Transparent
-                                },
-                                shape = MaterialTheme.shapes.small
-                            )
-                            .clickable { onDateOrderChange(pref) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (dateOrderPreference == pref) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-        }
+                    R.string.settings_journal_date_order_auto to DateOrderPreference.AUTO,
+                    R.string.settings_journal_date_order_dmy to DateOrderPreference.DMY,
+                    R.string.settings_journal_date_order_mdy to DateOrderPreference.MDY
+                )
+            },
+            selected = dateOrderPreference,
+            onSelected = onDateOrderChange,
+            optionPadding = 12.dp
+        )
 
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_journal_date_keywords_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium
-                )
-                Text(
-                    text = stringResource(R.string.settings_journal_date_keywords_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (customDateKeywords.isNotEmpty()) {
-                    androidx.compose.material3.TextButton(
-                        onClick = { showKeywordsListDialog = true }
-                    ) {
-                        Text(
-                            text = stringResource(R.string.settings_journal_view_keywords, customDateKeywords.size),
-                            style = MaterialTheme.typography.labelMedium
+        ResponsivePreferenceRow(
+            label = {
+                Column {
+                    Text(
+                        text = stringResource(R.string.settings_journal_date_keywords_title),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_journal_date_keywords_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+            choices = {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (customDateKeywords.isNotEmpty()) {
+                        androidx.compose.material3.TextButton(
+                            onClick = { showKeywordsListDialog = true }
+                        ) {
+                            Text(
+                                text = stringResource(R.string.settings_journal_view_keywords, customDateKeywords.size),
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        }
+                    }
+                    IconButton(onClick = { showAddKeywordDialog = true }) {
+                        Icon(
+                            Icons.Rounded.Add,
+                            contentDescription = stringResource(R.string.settings_journal_add_keyword_cd),
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
-                IconButton(onClick = { showAddKeywordDialog = true }) {
-                    Icon(
-                        Icons.Rounded.Add,
-                        contentDescription = stringResource(R.string.settings_journal_add_keyword_cd),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
             }
-        }
+        )
 
         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
@@ -613,66 +384,20 @@ fun JournalExperienceSection(
             modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
         )
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_journal_animations_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_journal_animations_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        PreferenceChoiceRow(
+            title = R.string.settings_journal_animations_title,
+            subtitle = R.string.settings_journal_animations_subtitle,
+            options = remember {
                 listOf(
-                    stringResource(R.string.settings_journal_animations_full) to AnimationPreference.FULL,
-                    stringResource(R.string.settings_journal_animations_reduced) to AnimationPreference.REDUCED,
-                    stringResource(R.string.settings_journal_animations_off) to AnimationPreference.OFF
-                ).forEach { (label, preference) ->
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (animationPreference == preference) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    Color.Transparent
-                                },
-                                shape = MaterialTheme.shapes.small
-                            )
-                            .clickable { onAnimationPreferenceChange(preference) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (animationPreference == preference) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-        }
+                    R.string.settings_journal_animations_full to AnimationPreference.FULL,
+                    R.string.settings_journal_animations_reduced to AnimationPreference.REDUCED,
+                    R.string.settings_journal_animations_off to AnimationPreference.OFF
+                )
+            },
+            selected = animationPreference,
+            onSelected = onAnimationPreferenceChange,
+            optionPadding = 12.dp
+        )
     }
 
     if (showKeywordsListDialog) {

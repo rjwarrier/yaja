@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Deslizar para navegar entre fechas</string>
     <string name="settings_swipe_navigate_subtitle">Desliza de derecha a izquierda para avanzar una fecha, y de izquierda a derecha para retroceder.</string>
     <string name="settings_drag_reorder_title">Activar arrastrar para reordenar</string>
-    <string name="settings_drag_reorder_subtitle">Mantén pulsadas las entradas para reordenarlas</string>
+    <string name="settings_drag_reorder_subtitle">Arrastra el control para reordenar las entradas</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Datos y recuperación</string>
@@ -1652,4 +1652,10 @@ Evento</string>
     <string name="shortcodes_code_hint">Texto que activa la expansión, p. ej. @today</string>
     <string name="shortcodes_expansion_hint">En qué se expande al escribirlo</string>
     <string name="shortcodes_help_format_codes_title">Códigos de formato</string>
+    <string name="settings_day_header_mode">Encabezado del día</string>
+    <string name="day_header_hidden">Oculto</string>
+    <string name="entry_drag_handle">Arrastra el control para reordenar las entradas</string>
+    <string name="settings_day_header_mode_subtitle">Elige el diseño del encabezado del día.</string>
+    <string name="settings_small_display">Pantalla pequeña</string>
+    <string name="settings_small_display_subtitle">Usa diseños compactos sin reducir el texto.</string>
 </resources>

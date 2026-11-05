@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Glisser pour naviguer entre les dates</string>
     <string name="settings_swipe_navigate_subtitle">Glissez de droite à gauche pour avancer d\'une date, et de gauche à droite pour revenir en arrière.</string>
     <string name="settings_drag_reorder_title">Activer le glisser-déposer pour réorganiser</string>
-    <string name="settings_drag_reorder_subtitle">Appuyez longuement sur les entrées pour les réorganiser</string>
+    <string name="settings_drag_reorder_subtitle">Faites glisser la poignée pour réorganiser les entrées</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Données et récupération</string>
@@ -1654,4 +1654,10 @@
     <string name="shortcodes_code_hint">Texte qui déclenche l\'expansion, par ex. @today</string>
     <string name="shortcodes_expansion_hint">Ce en quoi il se transforme à la saisie</string>
     <string name="shortcodes_help_format_codes_title">Codes de format</string>
+    <string name="settings_day_header_mode">En-tête du jour</string>
+    <string name="day_header_hidden">Masqué</string>
+    <string name="entry_drag_handle">Faites glisser la poignée pour réorganiser les entrées</string>
+    <string name="settings_day_header_mode_subtitle">Choisissez la disposition de l’en-tête du jour.</string>
+    <string name="settings_small_display">Petit écran</string>
+    <string name="settings_small_display_subtitle">Utilisez des dispositions compactes sans réduire le texte.</string>
 </resources>

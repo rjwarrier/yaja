@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Σύρετε για να πλοηγηθείτε στις ημερομηνίες</string>
     <string name="settings_swipe_navigate_subtitle">Σύρετε από δεξιά προς τα αριστερά για να μετακινηθείτε προς τα εμπρός μία ημερομηνία και από αριστερά προς τα δεξιά για να μετακινηθείτε προς τα πίσω.</string>
     <string name="settings_drag_reorder_title">Ενεργοποίηση μεταφοράς για αναδιάταξη</string>
-    <string name="settings_drag_reorder_subtitle">Πατήστε παρατεταμένα τις καταχωρήσεις για να τις αναδιατάξετε</string>
+    <string name="settings_drag_reorder_subtitle">Σύρετε τη λαβή για αναδιάταξη καταχωρίσεων</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Δεδομένα &amp; Ανάκτηση</string>
@@ -1663,4 +1663,10 @@
     <string name="shortcodes_code_hint">Κείμενο που ενεργοποιεί την επέκταση, π.χ. @today</string>
     <string name="shortcodes_expansion_hint">Σε τι επεκτείνεται όταν πληκτρολογείται</string>
     <string name="shortcodes_help_format_codes_title">Κωδικοί μορφής</string>
+    <string name="settings_day_header_mode">Κεφαλίδα ημέρας</string>
+    <string name="day_header_hidden">Κρυφή</string>
+    <string name="entry_drag_handle">Σύρετε τη λαβή για αναδιάταξη καταχωρίσεων</string>
+    <string name="settings_day_header_mode_subtitle">Επιλέξτε τη διάταξη της κεφαλίδας ημέρας.</string>
+    <string name="settings_small_display">Μικρή οθόνη</string>
+    <string name="settings_small_display_subtitle">Χρησιμοποιήστε συμπαγείς διατάξεις χωρίς μικρότερο κείμενο.</string>
 </resources>

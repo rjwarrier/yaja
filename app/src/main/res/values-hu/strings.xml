@@ -516,7 +516,7 @@
     <string name="settings_swipe_navigate_title">Csúsztassa az ujját a Navigálás dátumok lehetőséghez</string>
     <string name="settings_swipe_navigate_subtitle">Csúsztassa jobbról balra egy dátummal előre, balról jobbra pedig a visszalépéshez.</string>
     <string name="settings_drag_reorder_title">Engedélyezze a Drag-to-Reorder</string>
-    <string name="settings_drag_reorder_subtitle">Nyomja meg hosszan a bejegyzéseket az átrendezésükhöz</string>
+    <string name="settings_drag_reorder_subtitle">A bejegyzések átrendezéséhez húzza a fogantyút</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Adatok és helyreállítás</string>
@@ -1653,4 +1653,10 @@ Csak</string>
     <string name="shortcodes_code_hint">A kibontást kiváltó szöveg, pl. @today</string>
     <string name="shortcodes_expansion_hint">Mivé bővül gépeléskor</string>
     <string name="shortcodes_help_format_codes_title">Formátumkódok</string>
+    <string name="settings_day_header_mode">Nap fejléce</string>
+    <string name="day_header_hidden">Rejtett</string>
+    <string name="entry_drag_handle">A bejegyzések átrendezéséhez húzza a fogantyút</string>
+    <string name="settings_day_header_mode_subtitle">Válassza ki a nap fejlécének elrendezését.</string>
+    <string name="settings_small_display">Kis kijelző</string>
+    <string name="settings_small_display_subtitle">Használjon tömörebb elrendezést a szöveg kicsinyítése nélkül.</string>
 </resources>

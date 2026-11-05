@@ -503,7 +503,7 @@
     <string name="settings_swipe_navigate_title">Deslizar para navegar entre datas</string>
     <string name="settings_swipe_navigate_subtitle">Deslize da direita para a esquerda para avançar uma data e da esquerda para a direita para voltar.</string>
     <string name="settings_drag_reorder_title">Ativar arrastar para reordenar</string>
-    <string name="settings_drag_reorder_subtitle">Mantenha pressionadas as entradas para reordená-las</string>
+    <string name="settings_drag_reorder_subtitle">Arraste a alça para reordenar as entradas</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">Dados e recuperação</string>
@@ -1694,4 +1694,10 @@ Evento</string>
     <string name="shortcodes_code_hint">Texto que aciona a expansão, ex. @today</string>
     <string name="shortcodes_expansion_hint">No que se expande ao ser digitado</string>
     <string name="shortcodes_help_format_codes_title">Códigos de formato</string>
+    <string name="settings_day_header_mode">Cabeçalho do dia</string>
+    <string name="day_header_hidden">Oculto</string>
+    <string name="entry_drag_handle">Arraste a alça para reordenar as entradas</string>
+    <string name="settings_day_header_mode_subtitle">Escolha o layout do cabeçalho do dia.</string>
+    <string name="settings_small_display">Tela pequena</string>
+    <string name="settings_small_display_subtitle">Use layouts compactos sem reduzir o texto.</string>
 </resources>

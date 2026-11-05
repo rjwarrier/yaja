@@ -516,7 +516,7 @@
     <string name="settings_swipe_navigate_title">તારીખો નેવિગેટ કરવા માટે સ્વાઇપ કરો</string>
     <string name="settings_swipe_navigate_subtitle">એક તારીખ આગળ જવા માટે જમણે-થી-ડાબે અને પાછળ જવા માટે ડાબે-થી-જમણે સ્વાઇપ કરો.</string>
     <string name="settings_drag_reorder_title">પુનઃક્રમાંકિત કરવા માટે ખેંચો સક્ષમ કરો</string>
-    <string name="settings_drag_reorder_subtitle">એન્ટ્રીઓને ફરીથી ગોઠવવા માટે લાંબા સમય સુધી દબાવો</string>
+    <string name="settings_drag_reorder_subtitle">નોંધોનો ક્રમ બદલવા હેન્ડલ ખેંચો</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ડેટા અને પુનઃપ્રાપ્તિ</string>
@@ -1657,4 +1657,10 @@ ZXQPH1ZXQ નું</string>
     <string name="shortcodes_code_hint">વિસ્તરણ શરૂ કરતું લખાણ, દા.ત. @today</string>
     <string name="shortcodes_expansion_hint">ટાઇપ કરતાં તે શેમાં વિસ્તરે છે</string>
     <string name="shortcodes_help_format_codes_title">ફોર્મેટ કોડ</string>
+    <string name="settings_day_header_mode">દિવસનું મથાળું</string>
+    <string name="day_header_hidden">છુપાયેલું</string>
+    <string name="entry_drag_handle">નોંધોનો ક્રમ બદલવા હેન્ડલ ખેંચો</string>
+    <string name="settings_day_header_mode_subtitle">જર્નલમાં દિવસના મથાળાની ગોઠવણી પસંદ કરો.</string>
+    <string name="settings_small_display">નાનું ડિસ્પ્લે</string>
+    <string name="settings_small_display_subtitle">લખાણ નાનું કર્યા વિના સંક્ષિપ્ત ગોઠવણી વાપરો.</string>
 </resources>

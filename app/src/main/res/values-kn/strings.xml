@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">ದಿನಾಂಕಗಳನ್ನು ಬದಲಾಯಿಸಲು ಸ್ವೈಪ್ ಮಾಡಿ</string>
     <string name="settings_swipe_navigate_subtitle">ಮುಂದಿನ ದಿನಾಂಕಕ್ಕೆ ಹೋಗಲು ಬಲದಿಂದ ಎಡಕ್ಕೆ ಮತ್ತು ಹಿಂದಿನ ದಿನಾಂಕಕ್ಕೆ ಹೋಗಲು ಎಡದಿಂದ ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ.</string>
     <string name="settings_drag_reorder_title">ಎಳೆಯುವ ಮೂಲಕ ಮರುಕ್ರಮಗೊಳಿಸುವುದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
-    <string name="settings_drag_reorder_subtitle">ಪ್ರವೇಶಗಳನ್ನು ಮರುಕ್ರಮಗೊಳಿಸಲು ಅವುಗಳ ಮೇಲೆ ಒತ್ತಿ ಹಿಡಿದು ಎಳೆಯಿರಿ</string>
+    <string name="settings_drag_reorder_subtitle">ನಮೂದುಗಳ ಕ್ರಮ ಬದಲಿಸಲು ಹಿಡಿಕೆಯನ್ನು ಎಳೆಯಿರಿ</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">ಡೇಟಾ ಮತ್ತು ಮರುಪಡೆಯುವಿಕೆ</string>
@@ -1659,4 +1659,10 @@ ZXQPH1ZXQ ನ</string>
     <string name="shortcodes_code_hint">ವಿಸ್ತರಣೆಯನ್ನು ಪ್ರಚೋದಿಸುವ ಪಠ್ಯ, ಉದಾ. @today</string>
     <string name="shortcodes_expansion_hint">ಟೈಪ್ ಮಾಡಿದಾಗ ಅದು ಏನಾಗಿ ವಿಸ್ತರಿಸುತ್ತದೆ</string>
     <string name="shortcodes_help_format_codes_title">ಫಾರ್ಮ್ಯಾಟ್ ಕೋಡ್‌ಗಳು</string>
+    <string name="settings_day_header_mode">ದಿನದ ಶೀರ್ಷಿಕೆ</string>
+    <string name="day_header_hidden">ಮರೆಮಾಡಲಾಗಿದೆ</string>
+    <string name="entry_drag_handle">ನಮೂದುಗಳ ಕ್ರಮ ಬದಲಿಸಲು ಹಿಡಿಕೆಯನ್ನು ಎಳೆಯಿರಿ</string>
+    <string name="settings_day_header_mode_subtitle">ದಿನಚರಿಯ ದಿನದ ಶೀರ್ಷಿಕೆಯ ವಿನ್ಯಾಸವನ್ನು ಆರಿಸಿ.</string>
+    <string name="settings_small_display">ಸಣ್ಣ ಪರದೆ</string>
+    <string name="settings_small_display_subtitle">ಪಠ್ಯವನ್ನು ಚಿಕ್ಕದಾಗಿಸದೆ ಸಾಂದ್ರ ವಿನ್ಯಾಸಗಳನ್ನು ಬಳಸಿ.</string>
 </resources>

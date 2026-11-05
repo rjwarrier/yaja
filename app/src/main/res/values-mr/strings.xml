@@ -419,7 +419,7 @@
     <string name="settings_swipe_navigate_title">तारखांवर नेव्हिगेट करण्यासाठी स्वाइप करा</string>
     <string name="settings_swipe_navigate_subtitle">एक तारीख पुढे जाण्यासाठी उजवीकडून डावीकडे स्वाइप करा, आणि एक तारीख मागे जाण्यासाठी डावीकडून उजवीकडे स्वाइप करा.</string>
     <string name="settings_drag_reorder_title">ड्रॅग-टू-रीऑर्डर सक्षम करा</string>
-    <string name="settings_drag_reorder_subtitle">एंट्रीजची क्रमवारी बदलण्यासाठी त्यांना दीर्घकाळ दाबा</string>
+    <string name="settings_drag_reorder_subtitle">नोंदींचा क्रम बदलण्यासाठी हँडल ओढा</string>
 
     <!-- Settings: Data & Recovery -->
     <string name="settings_data_recovery_title">डेटा आणि रिकव्हरी</string>
@@ -1655,4 +1655,10 @@
     <string name="shortcodes_code_hint">विस्तार सुरू करणारा मजकूर, उदा. @today</string>
     <string name="shortcodes_expansion_hint">टाइप केल्यावर ते कशात बदलते</string>
     <string name="shortcodes_help_format_codes_title">फॉरमॅट कोड</string>
+    <string name="settings_day_header_mode">दिवसाचे शीर्षक</string>
+    <string name="day_header_hidden">लपवलेले</string>
+    <string name="entry_drag_handle">नोंदींचा क्रम बदलण्यासाठी हँडल ओढा</string>
+    <string name="settings_day_header_mode_subtitle">जर्नलमधील दिवसाच्या शीर्षकाची मांडणी निवडा.</string>
+    <string name="settings_small_display">लहान डिस्प्ले</string>
+    <string name="settings_small_display_subtitle">मजकूर लहान न करता संक्षिप्त मांडणी वापरा.</string>
 </resources>
