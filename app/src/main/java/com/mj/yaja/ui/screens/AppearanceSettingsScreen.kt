@@ -12,7 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,6 +47,7 @@ fun AppearanceSettingsScreen(
         onNavigateBack: () -> Unit
 ) {
         val context = LocalContext.current
+        val journalUiState by viewModel.journalExperienceSettingsUiState.collectAsStateWithLifecycle()
 
         val uiState by viewModel.appearanceSettingsUiState.collectAsStateWithLifecycle()
         var selectedAppIcon by remember { mutableStateOf(AppIconManager.getSelectedIcon(context)) }
@@ -60,17 +61,10 @@ fun AppearanceSettingsScreen(
 
         val scrollState = rememberScrollState()
 
-        LaunchedEffect(uiState.followUiFontScale) {
-                if (!uiState.followUiFontScale) {
-                        // Wait for AnimatedVisibility to start expanding, then scroll to the bottom
-                        kotlinx.coroutines.delay(200)
-                        scrollState.animateScrollTo(scrollState.maxValue)
-                }
-        }
 
         Scaffold(
                 topBar = {
-                        CenterAlignedTopAppBar(
+                        TopAppBar(
                                 title = { Text(stringResource(R.string.settings_appearance), color = MaterialTheme.colorScheme.primary) },
                                 navigationIcon = {
                                         IconButton(onClick = onNavigateBack) {
@@ -80,7 +74,7 @@ fun AppearanceSettingsScreen(
                                                 )
                                         }
                                 },
-                                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                                colors = TopAppBarDefaults.topAppBarColors(
                                         containerColor = MaterialTheme.colorScheme.background
                                 )
                         )
@@ -92,7 +86,7 @@ fun AppearanceSettingsScreen(
                                 modifier = Modifier
                                         .fillMaxSize()
                                         .padding(paddingValues)
-                                        .padding(horizontal = 20.dp)
+                                        .padding(horizontal = 12.dp)
                                         .verticalScroll(scrollState)
                         ) {
                                 androidx.compose.material3.ElevatedCard(
@@ -173,6 +167,11 @@ fun AppearanceSettingsScreen(
                                         selectedAppIcon = selectedAppIcon,
                                         onAppIconSelected = { icon -> pendingAppIcon = icon }
                                 )
+                                MotionSettingsSection(
+                                        animationPreference = journalUiState.animationPreference,
+                                        onAnimationPreferenceChange = viewModel::setAnimationPreference
+                                )
+                                androidx.compose.foundation.layout.Spacer(Modifier.size(32.dp))
                         }
                 }
         }

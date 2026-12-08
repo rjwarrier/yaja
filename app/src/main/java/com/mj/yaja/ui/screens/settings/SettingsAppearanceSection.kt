@@ -166,170 +166,154 @@ fun AppearanceSection(
 
     SectionLabel(stringResource(R.string.settings_theme))
 
-    androidx.compose.foundation.layout.FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = if (LocalSmallDisplay.current) 2 else 4
-    ) {
-        listOf(
-            ThemePreference.SYSTEM to stringResource(R.string.settings_theme_system),
-            ThemePreference.LIGHT to stringResource(R.string.settings_theme_light),
-            ThemePreference.DARK to stringResource(R.string.settings_theme_dark),
-            ThemePreference.AMOLED to stringResource(R.string.settings_theme_amoled)
-        ).forEach { (theme, label) ->
-            ThemeModeCard(
-                modifier = Modifier.weight(1f),
-                label = label,
-                themePreference = theme,
-                isSelected = themePreference == theme,
-                panelColors = panelColors,
-                onClick = { onThemeSelected(theme) }
-            )
-        }
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(
+            title = R.string.settings_theme, subtitle = R.string.settings_theme,
+            options = listOf(R.string.settings_theme_system to ThemePreference.SYSTEM,
+                R.string.settings_theme_light to ThemePreference.LIGHT,
+                R.string.settings_theme_dark to ThemePreference.DARK,
+                R.string.settings_theme_amoled to ThemePreference.AMOLED),
+            selected = themePreference, onSelected = onThemeSelected
+        )
     }
-
     Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_colors_label))
-    SourceToggleRow(
-        selected = colorSource,
-        panelColors = panelColors,
-        onSelected = onColorSourceSelected
-    )
-
     val animationPreference = LocalAnimationPreference.current
-
-    AnimatedVisibility(
-        visible = true,
-        enter = animationPreference.enterOrNone(
-            expandVertically(animationSpec = animationPreference.tweenSpec(400)) + 
-            fadeIn(animationSpec = animationPreference.tweenSpec(300))
-        ),
-        exit = animationPreference.exitOrNone(
-            shrinkVertically(animationSpec = animationPreference.tweenSpec(350)) + 
-            fadeOut(animationSpec = animationPreference.tweenSpec(250))
-        )
-    ) {
-        Column {
-            AnimatedVisibility(
-                visible = colorSource == ColorSource.CUSTOM,
-                enter = animationPreference.enterOrNone(
-                    expandVertically(animationSpec = animationPreference.tweenSpec(320)) +
-                        fadeIn(animationSpec = animationPreference.tweenSpec(240))
-                ),
-                exit = animationPreference.exitOrNone(
-                    shrinkVertically(animationSpec = animationPreference.tweenSpec(260)) +
-                        fadeOut(animationSpec = animationPreference.tweenSpec(180))
-                )
-            ) {
-                Column {
-                    Spacer(modifier = Modifier.height(16.dp))
-                    PaletteGrid(
-                        selected = customPalette,
-                        panelColors = panelColors,
-                        onSelect = onCustomPaletteSelected
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 12.dp else 20.dp))
-            val intensityLabels = ThemeColorIntensity.entries.map { it.label() }
-            LabeledDiscreteSlider(
-                title = stringResource(R.string.settings_color_intensity_title),
-                selectedLabel = themeColorIntensity.label(),
-                options = ThemeColorIntensity.entries,
-                selectedIndex = ThemeColorIntensity.entries.indexOf(themeColorIntensity),
+    SettingsConnectedGroup {
+        SettingsConfigurationRow(
+            title = stringResource(R.string.settings_colors_label),
+            summary = stringResource(if (colorSource == ColorSource.CUSTOM) R.string.settings_font_custom else R.string.settings_theme_system)
+        ) {
+            SourceToggleRow(
+                selected = colorSource,
                 panelColors = panelColors,
-                onSelectIndex = { onThemeColorIntensitySelected(ThemeColorIntensity.entries[it]) },
-                optionLabel = { intensityLabels[ThemeColorIntensity.entries.indexOf(it)] }
+                onSelected = onColorSourceSelected
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
-            val tintLabels = BackgroundTintLevel.entries.map { it.label() }
-            LabeledDiscreteSlider(
-                title = stringResource(R.string.settings_background_tint_title),
-                selectedLabel = backgroundTintLevel.label(),
-                options = BackgroundTintLevel.entries,
-                selectedIndex = BackgroundTintLevel.entries.indexOf(backgroundTintLevel),
-                panelColors = panelColors,
-                onSelectIndex = { onBackgroundTintLevelSelected(BackgroundTintLevel.entries[it]) },
-                optionLabel = { tintLabels[BackgroundTintLevel.entries.indexOf(it)] }
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-            AnimatedVisibility(
-                visible = colorSource == ColorSource.CUSTOM,
-                enter = animationPreference.enterOrNone(
-                    expandVertically(animationSpec = animationPreference.tweenSpec(320)) +
-                        fadeIn(animationSpec = animationPreference.tweenSpec(240))
-                ),
-                exit = animationPreference.exitOrNone(
-                    shrinkVertically(animationSpec = animationPreference.tweenSpec(260)) +
-                        fadeOut(animationSpec = animationPreference.tweenSpec(180))
-                )
-            ) {
-                Column {
-                    ThemePreviewCard(
-                        palette = customPalette,
-                        themeColorIntensity = themeColorIntensity,
-                        personalThemeSlot = activePersonalThemeSlot,
-                        panelColors = panelColors
-                    )
-                }
-            }
 
             AnimatedVisibility(
-                visible = colorSource == ColorSource.CUSTOM && customPalette == CustomPalette.PERSONAL,
+                visible = true,
                 enter = animationPreference.enterOrNone(
-                    expandVertically(animationSpec = animationPreference.tweenSpec(400)) + 
+                    expandVertically(animationSpec = animationPreference.tweenSpec(400)) +
                     fadeIn(animationSpec = animationPreference.tweenSpec(300))
                 ),
                 exit = animationPreference.exitOrNone(
-                    shrinkVertically(animationSpec = animationPreference.tweenSpec(350)) + 
+                    shrinkVertically(animationSpec = animationPreference.tweenSpec(350)) +
                     fadeOut(animationSpec = animationPreference.tweenSpec(250))
                 )
             ) {
                 Column {
-                    Spacer(modifier = Modifier.height(16.dp))
-                    PersonalThemesEditor(
-                        slots = personalThemeSlots,
-                        activeSlotId = activePersonalThemeSlotId,
+                    AnimatedVisibility(
+                        visible = colorSource == ColorSource.CUSTOM,
+                        enter = animationPreference.enterOrNone(
+                            expandVertically(animationSpec = animationPreference.tweenSpec(320)) +
+                                fadeIn(animationSpec = animationPreference.tweenSpec(240))
+                        ),
+                        exit = animationPreference.exitOrNone(
+                            shrinkVertically(animationSpec = animationPreference.tweenSpec(260)) +
+                                fadeOut(animationSpec = animationPreference.tweenSpec(180))
+                        )
+                    ) {
+                        Column {
+                            Spacer(modifier = Modifier.height(16.dp))
+                            PaletteGrid(
+                                selected = customPalette,
+                                panelColors = panelColors,
+                                onSelect = onCustomPaletteSelected
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 12.dp else 20.dp))
+                    val intensityLabels = ThemeColorIntensity.entries.map { it.label() }
+                    LabeledDiscreteSlider(
+                        title = stringResource(R.string.settings_color_intensity_title),
+                        selectedLabel = themeColorIntensity.label(),
+                        options = ThemeColorIntensity.entries,
+                        selectedIndex = ThemeColorIntensity.entries.indexOf(themeColorIntensity),
                         panelColors = panelColors,
-                        onSelectSlot = onActivePersonalThemeSlotSelected,
-                        onRenameSlot = onRenamePersonalThemeSlot,
-                        onHueChange = onPersonalThemeHueChange,
-                        onSaturationChange = onPersonalThemeSaturationChange,
-                        onBrightnessChange = onPersonalThemeBrightnessChange,
-                        onAccentStyleSelected = onPersonalThemeAccentStyleSelected
+                        onSelectIndex = { onThemeColorIntensitySelected(ThemeColorIntensity.entries[it]) },
+                        optionLabel = { intensityLabels[ThemeColorIntensity.entries.indexOf(it)] }
                     )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                    val tintLabels = BackgroundTintLevel.entries.map { it.label() }
+                    LabeledDiscreteSlider(
+                        title = stringResource(R.string.settings_background_tint_title),
+                        selectedLabel = backgroundTintLevel.label(),
+                        options = BackgroundTintLevel.entries,
+                        selectedIndex = BackgroundTintLevel.entries.indexOf(backgroundTintLevel),
+                        panelColors = panelColors,
+                        onSelectIndex = { onBackgroundTintLevelSelected(BackgroundTintLevel.entries[it]) },
+                        optionLabel = { tintLabels[BackgroundTintLevel.entries.indexOf(it)] }
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                    AnimatedVisibility(
+                        visible = colorSource == ColorSource.CUSTOM,
+                        enter = animationPreference.enterOrNone(
+                            expandVertically(animationSpec = animationPreference.tweenSpec(320)) +
+                                fadeIn(animationSpec = animationPreference.tweenSpec(240))
+                        ),
+                        exit = animationPreference.exitOrNone(
+                            shrinkVertically(animationSpec = animationPreference.tweenSpec(260)) +
+                                fadeOut(animationSpec = animationPreference.tweenSpec(180))
+                        )
+                    ) {
+                        Column {
+                            ThemePreviewCard(
+                                palette = customPalette,
+                                themeColorIntensity = themeColorIntensity,
+                                personalThemeSlot = activePersonalThemeSlot,
+                                panelColors = panelColors
+                            )
+                        }
+                    }
+
+                    AnimatedVisibility(
+                        visible = colorSource == ColorSource.CUSTOM && customPalette == CustomPalette.PERSONAL,
+                        enter = animationPreference.enterOrNone(
+                            expandVertically(animationSpec = animationPreference.tweenSpec(400)) +
+                            fadeIn(animationSpec = animationPreference.tweenSpec(300))
+                        ),
+                        exit = animationPreference.exitOrNone(
+                            shrinkVertically(animationSpec = animationPreference.tweenSpec(350)) +
+                            fadeOut(animationSpec = animationPreference.tweenSpec(250))
+                        )
+                    ) {
+                        Column {
+                            Spacer(modifier = Modifier.height(16.dp))
+                            PersonalThemesEditor(
+                                slots = personalThemeSlots,
+                                activeSlotId = activePersonalThemeSlotId,
+                                panelColors = panelColors,
+                                onSelectSlot = onActivePersonalThemeSlotSelected,
+                                onRenameSlot = onRenamePersonalThemeSlot,
+                                onHueChange = onPersonalThemeHueChange,
+                                onSaturationChange = onPersonalThemeSaturationChange,
+                                onBrightnessChange = onPersonalThemeBrightnessChange,
+                                onAccentStyleSelected = onPersonalThemeAccentStyleSelected
+                            )
+                        }
+                    }
                 }
             }
+
         }
     }
 
     Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_font))
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        val customFamily = remember(customFontPath) { customFontFamily(customFontPath) }
-        listOf(
-            AppFontFamily.SANS_SERIF to stringResource(R.string.settings_font_sans),
-            AppFontFamily.SERIF to stringResource(R.string.settings_font_serif),
-            AppFontFamily.MONO to stringResource(R.string.settings_font_mono),
-            AppFontFamily.CUSTOM to stringResource(R.string.settings_font_custom)
-        ).forEach { (font, label) ->
-            FontSelectionCard(
-                modifier = Modifier.weight(1f),
-                label = label,
-                isSelected = appFontFamily == font,
-                onClick = { onFontFamilySelected(font) },
-                fontFamily = font,
-                customFamily = customFamily
-            )
-        }
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(
+            title = R.string.settings_font, subtitle = R.string.settings_font,
+            options = listOf(R.string.settings_font_sans to AppFontFamily.SANS_SERIF,
+                R.string.settings_font_serif to AppFontFamily.SERIF,
+                R.string.settings_font_mono to AppFontFamily.MONO,
+                R.string.settings_font_custom to AppFontFamily.CUSTOM),
+            selected = appFontFamily, onSelected = onFontFamilySelected
+        )
     }
 
     AnimatedVisibility(
@@ -377,19 +361,23 @@ fun AppearanceSection(
 
     Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_ui_size_label))
-    UiScaleCard(
-        uiScalePreference = uiScalePreference,
-        panelColors = panelColors,
-        onUiScaleSelected = onUiScaleSelected
-    )
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(title = R.string.settings_ui_size_label, subtitle = R.string.settings_ui_size_label,
+            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small,
+                R.string.settings_size_default, R.string.settings_size_large, R.string.settings_size_larger)
+                .zip(UiScalePreference.entries),
+            selected = uiScalePreference, onSelected = onUiScaleSelected)
+    }
 
     Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
     SectionLabel(stringResource(R.string.settings_ui_font_size_label))
-    FontScaleCard(
-        fontScalePreference = fontScalePreference,
-        panelColors = panelColors,
-        onFontScaleSelected = onFontScaleSelected
-    )
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(title = R.string.settings_ui_font_size_label, subtitle = R.string.settings_ui_font_size_label,
+            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small,
+                R.string.settings_size_default, R.string.settings_size_large, R.string.settings_size_larger)
+                .zip(FontScalePreference.entries),
+            selected = fontScalePreference, onSelected = onFontScaleSelected)
+    }
 
     Spacer(modifier = Modifier.height(16.dp))
     Row(
@@ -451,24 +439,11 @@ fun AppearanceSection(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
     )
-    com.mj.yaja.ui.theme.AppIcon.entries.chunked(4).forEach { rowOptions ->
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            rowOptions.forEach { icon ->
-                AppIconCard(
-                    modifier = Modifier.weight(1f),
-                    iconRes = icon.foregroundRes,
-                    label = stringResource(icon.labelRes),
-                    isSelected = selectedAppIcon == icon,
-                    panelColors = panelColors,
-                    onClick = { onAppIconSelected(icon) }
-                )
-            }
-            repeat(4 - rowOptions.size) { Spacer(modifier = Modifier.weight(1f)) }
-        }
-        Spacer(modifier = Modifier.height(10.dp))
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(title = R.string.settings_app_icon_label,
+            subtitle = R.string.settings_app_icon_desc,
+            options = com.mj.yaja.ui.theme.AppIcon.entries.map { it.labelRes to it },
+            selected = selectedAppIcon, onSelected = onAppIconSelected)
     }
 
     Spacer(modifier = Modifier.height(46.dp))
@@ -521,7 +496,7 @@ private fun SectionLabel(text: String) {
         text = text,
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 6.dp, bottom = 8.dp)
+        modifier = Modifier.settingsSearchAnchor(text).padding(start = 6.dp, bottom = 8.dp)
     )
 }
 
@@ -680,7 +655,7 @@ private fun SourceToggleChip(
     val interactionSource = remember { MutableInteractionSource() }
     val selectedText = MaterialTheme.colorScheme.onPrimary
     val animationPreference = LocalAnimationPreference.current
-    
+
     val textColor by animateColorAsState(
         targetValue = if (selected) selectedText else panelColors.primaryText,
         animationSpec = animationPreference.tweenSpec(250),

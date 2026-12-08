@@ -71,88 +71,17 @@ fun LanguageSection(
     appLanguage: AppLanguage,
     onLanguageSelected: (AppLanguage) -> Unit
 ) {
-    var showPicker by remember { mutableStateOf(false) }
+    var showPicker by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val systemDefaultLabel = stringResource(R.string.settings_language_system_default)
     val currentLanguageLabel = appLanguage.displayLabel(systemDefaultLabel)
     val currentLanguageMeta = appLanguage.displayMeta(systemDefaultLabel)
-    val interactionSource = remember { MutableInteractionSource() }
-
-    ElevatedCard(
-        onClick = { showPicker = true },
-        interactionSource = interactionSource,
-        modifier = Modifier
-            .fillMaxWidth()
-            .expressivePressMotion(interactionSource, pressedScale = 0.96f),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Language,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_language_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                ) {
-                    Text(
-                        text = currentLanguageLabel,
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                Text(
-                    text = stringResource(R.string.settings_language_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = currentLanguageMeta,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+    SettingsConnectedGroup {
+        SettingsActionRow(
+            title = stringResource(R.string.settings_language),
+            summary = currentLanguageLabel + " - " + currentLanguageMeta,
+            onClick = { showPicker = true }
+        )
     }
-    Spacer(modifier = Modifier.height(32.dp))
 
     if (showPicker) {
         LanguagePickerSheet(
@@ -174,7 +103,7 @@ fun LanguagePickerScreenContent(
     modifier: Modifier = Modifier
 ) {
     val systemDefaultLabel = stringResource(R.string.settings_language_system_default)
-    var query by remember { mutableStateOf("") }
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     val filteredLanguages =
         remember(query, systemDefaultLabel) {
             filterLanguages(
@@ -258,7 +187,7 @@ private fun LanguagePickerSheet(
     onLanguageSelected: (AppLanguage) -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var query by remember { mutableStateOf("") }
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     val filteredLanguages =
         remember(query, systemDefaultLabel) {
             filterLanguages(

@@ -96,7 +96,7 @@
     <string name="settings_appearance">Appearance</string>
     <string name="settings_appearance_subtitle">Theme, colors, fonts and personal styles</string>
     <string name="settings_data_recovery_subtitle">Storage, backups, restore, imports and cache tools</string>
-    <string name="settings_journal_experience_subtitle">Entry display, calendar behavior, date keywords and motion</string>
+    <string name="settings_journal_experience_subtitle">Entry display, home, calendar and writing preferences</string>
     <string name="settings_navigation_gestures_subtitle">Bottom navigation, optional tabs, swipes and drag controls</string>
     <string name="settings_privacy_security_subtitle">PIN lock, biometric unlock, auto-lock and hide-text mode</string>
     <string name="settings_theme">Theme</string>
@@ -1669,4 +1669,28 @@
     <string name="settings_day_header_mode_subtitle">Choose the journal day header layout.</string>
     <string name="settings_small_display">Small Display</string>
     <string name="settings_small_display_subtitle">Use compact layouts without shrinking text.</string>
+    <string name="settings_purpose_journaling">Journaling</string>
+    <string name="settings_purpose_personalization">Personalization</string>
+    <string name="settings_purpose_data_privacy">Data &amp; privacy</string>
+    <string name="settings_purpose_help">Help &amp; app</string>
+    <string name="settings_language_region">Language &amp; region</string>
+    <string name="settings_language_region_summary">App language, dates and first day of the week</string>
+    <string name="settings_appearance_summary">Theme, colors, fonts, display size and motion</string>
+    <string name="settings_privacy_summary">App lock, biometrics and text privacy</string>
+    <string name="settings_data_summary">Storage, backups, import and recovery</string>
+    <string name="settings_help_about">Help &amp; about Yaja</string>
+    <string name="settings_group_home_calendar">Home &amp; calendar</string>
+    <string name="settings_group_entries">Entry display</string>
+    <string name="settings_group_writing">Writing &amp; tasks</string>
+    <string name="settings_group_entry_appearance">Entry appearance</string>
+    <string name="settings_group_dates_calendar">Dates &amp; calendar</string>
+    <string name="settings_size_smaller">Smaller</string>
+    <string name="settings_size_small">Small</string>
+    <string name="settings_size_default">Default</string>
+    <string name="settings_size_large">Large</string>
+    <string name="settings_size_larger">Larger</string>
+    <string name="settings_group_lock">App lock</string>
+    <string name="settings_group_text_privacy">Text privacy &amp; transparency</string>
+    <string name="settings_group_maintenance">Maintenance &amp; recovery</string>
+    <string name="settings_review_insights_summary">Post-write review, people, places and keyword matching</string>
 </resources>

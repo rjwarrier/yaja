@@ -2,6 +2,7 @@ package com.mj.yaja.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,91 +58,6 @@ fun NavigationSection(
 
     Spacer(modifier = Modifier.height(12.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Text(
-            text = stringResource(R.string.settings_bottom_nav_style_label),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_navigation_mode_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_navigation_mode_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .background(
-                        MaterialTheme.colorScheme.surfaceVariant,
-                        MaterialTheme.shapes.small
-                    )
-                    .padding(3.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                listOf(
-                    stringResource(R.string.settings_nav_mode_floating) to NavigationChromeMode.FLOATING_BAR,
-                    stringResource(R.string.settings_nav_mode_panel) to NavigationChromeMode.EXPRESSIVE_PANEL
-                ).forEach { (label, mode) ->
-                    Box(
-                        modifier = Modifier
-                            .background(
-                                if (navigationChromeMode == mode) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    Color.Transparent
-                                },
-                                shape = MaterialTheme.shapes.small
-                            )
-                            .clickable { onNavigationChromeModeChange(mode) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (navigationChromeMode == mode) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
-        }
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        PreferencesSwitchRow(
-            title = stringResource(R.string.settings_adaptive_bottom_nav_title),
-            subtitle = stringResource(R.string.settings_adaptive_bottom_nav_subtitle),
-            checked = adaptiveBottomNav,
-            onCheckedChange = onAdaptiveBottomNavChange
-        )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
         val maxOptionalItems =
             if (navigationChromeMode == NavigationChromeMode.FLOATING_BAR) 2 else 3
         val selectedOptionalItems =
@@ -158,13 +74,24 @@ fun NavigationSection(
                 stringResource(R.string.settings_nav_summary_panel, selectedOptionalItems, maxOptionalItems)
             }
 
-        Text(
-            text = stringResource(R.string.settings_navigation_screens_label),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 6.dp)
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(
+            title = R.string.settings_navigation_mode_title,
+            subtitle = R.string.settings_navigation_mode_subtitle,
+            options = listOf(R.string.settings_nav_mode_floating to NavigationChromeMode.FLOATING_BAR,
+                R.string.settings_nav_mode_panel to NavigationChromeMode.EXPRESSIVE_PANEL),
+            selected = navigationChromeMode, onSelected = onNavigationChromeModeChange
+        )
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_adaptive_bottom_nav_title),
+            subtitle = stringResource(R.string.settings_adaptive_bottom_nav_subtitle),
+            checked = adaptiveBottomNav,
+            onCheckedChange = onAdaptiveBottomNavChange
         )
 
+    }
+    SettingsGroupHeading(stringResource(R.string.settings_navigation_screens_label))
+    SettingsConnectedGroup {
         Text(
             text = navigationScreensSummary,
             style = MaterialTheme.typography.bodySmall,
@@ -180,8 +107,6 @@ fun NavigationSection(
             onCheckedChange = onShowLookbackChange
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_review_people_places),
             subtitle = stringResource(R.string.settings_nav_people_places_subtitle),
@@ -190,8 +115,6 @@ fun NavigationSection(
             onCheckedChange = onShowKeywordsChange
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_nav_todos_title),
             subtitle = stringResource(R.string.settings_nav_todos_subtitle),
@@ -199,8 +122,6 @@ fun NavigationSection(
             enabled = showTodosInNavBar || selectedOptionalItems < maxOptionalItems,
             onCheckedChange = onShowTodosChange
         )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_nav_statistics_title),
@@ -215,7 +136,7 @@ fun NavigationSection(
         )
 
         if (navigationChromeMode == NavigationChromeMode.EXPRESSIVE_PANEL) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+
             PreferencesSwitchRow(
                 title = stringResource(R.string.settings_show_labels_bottom_panel_title),
                 subtitle = stringResource(R.string.settings_show_labels_bottom_panel_subtitle),
@@ -239,6 +160,8 @@ fun PreferencesSwitchRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchAnchor(title)
+            .toggleable(value = checked, enabled = enabled, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onCheckedChange)
             .padding(horizontal = 16.dp, vertical = if (com.mj.yaja.ui.theme.LocalSmallDisplay.current) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -266,7 +189,7 @@ fun PreferencesSwitchRow(
         Switch(
             checked = checked,
             enabled = enabled,
-            onCheckedChange = onCheckedChange
+            onCheckedChange = null
         )
     }
 }
@@ -287,14 +210,7 @@ fun GesturesSection(
 
     Spacer(modifier = Modifier.height(12.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsConnectedGroup {
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_entry_delete_title),
             subtitle = stringResource(R.string.settings_entry_delete_subtitle),
@@ -302,16 +218,12 @@ fun GesturesSection(
             onCheckedChange = onEntryDeleteSelectionEnabledChange
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_swipe_navigate_title),
             subtitle = stringResource(R.string.settings_swipe_navigate_subtitle),
             checked = swipeToNavigateDatesEnabled,
             onCheckedChange = onSwipeToNavigateDatesEnabledChange
         )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_drag_reorder_title),

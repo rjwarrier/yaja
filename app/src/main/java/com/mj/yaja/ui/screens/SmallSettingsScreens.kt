@@ -7,7 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,7 +34,7 @@ private fun SmallSettingsScreenScaffold(
 ) {
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = { Text(title, color = MaterialTheme.colorScheme.primary) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
@@ -44,7 +44,7 @@ private fun SmallSettingsScreenScaffold(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
             )
@@ -56,7 +56,7 @@ private fun SmallSettingsScreenScaffold(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(horizontal = 20.dp)
+                    .padding(horizontal = 12.dp)
                     .verticalScroll(rememberScrollState())
             ) {
                 content()
@@ -72,13 +72,14 @@ fun LanguageSettingsScreen(
     onNavigateBack: () -> Unit
 ) {
     val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
+    val region by viewModel.journalExperienceSettingsUiState.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.settings_language),
+                        text = stringResource(R.string.settings_language_region),
                         color = MaterialTheme.colorScheme.primary
                     )
                 },
@@ -90,7 +91,7 @@ fun LanguageSettingsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
             )
@@ -98,15 +99,19 @@ fun LanguageSettingsScreen(
         containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         AppScreenReveal(visible = true, modifier = Modifier.fillMaxSize()) {
-            LanguagePickerScreenContent(
-                selectedLanguage = appLanguage,
-                onLanguageSelected = { viewModel.setAppLanguage(it) },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 20.dp)
-                    .padding(top = 8.dp)
-            )
+            Column(Modifier.fillMaxSize().padding(paddingValues).padding(horizontal = 12.dp)
+                .verticalScroll(rememberScrollState())) {
+                SettingsGroupHeading(stringResource(R.string.settings_language))
+                LanguageSection(appLanguage = appLanguage, onLanguageSelected = viewModel::setAppLanguage)
+                LanguageRegionSection(
+                    firstDayOfWeek = region.firstDayOfWeek,
+                    onFirstDayOfWeekChange = viewModel::setFirstDayOfWeek,
+                    dateOrderPreference = region.dateOrderPreference,
+                    onDateOrderChange = viewModel::setDateOrderPreference,
+                    customDateKeywords = region.customDateKeywords,
+                    onSetCustomDateKeywords = viewModel::setCustomDateKeywords
+                )
+            }
         }
     }
 }

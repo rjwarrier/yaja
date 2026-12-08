@@ -73,14 +73,6 @@ fun JournalExperienceSection(
     onDefaultScreenPreferenceChange: (DefaultScreenPreference) -> Unit,
     calendarDensityPreference: CalendarDensityPreference,
     onCalendarDensityPreferenceChange: (CalendarDensityPreference) -> Unit,
-    dateOrderPreference: DateOrderPreference,
-    onDateOrderChange: (DateOrderPreference) -> Unit,
-    animationPreference: AnimationPreference,
-    onAnimationPreferenceChange: (AnimationPreference) -> Unit,
-    customDateKeywords: List<DateKeywordEntry>,
-    onSetCustomDateKeywords: (List<DateKeywordEntry>) -> Unit,
-    fuzzyThreshold: Float,
-    onFuzzyThresholdChange: (Float) -> Unit,
     showTimestamps: Boolean,
     onShowTimestampsChange: (Boolean) -> Unit,
     allowFutureEntries: Boolean,
@@ -88,23 +80,14 @@ fun JournalExperienceSection(
     isPreviewLimitEnabled: Boolean,
     onIsPreviewLimitEnabledChange: (Boolean) -> Unit,
     previewLimitLength: Int,
-    onPreviewLimitLengthChange: (Int) -> Unit,
-    firstDayOfWeek: DayOfWeek,
-    onFirstDayOfWeekChange: (DayOfWeek) -> Unit
+    onPreviewLimitLengthChange: (Int) -> Unit
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val smallDisplay = com.mj.yaja.ui.theme.LocalSmallDisplay.current
     val effectiveHeaderMode = com.mj.yaja.ui.theme.effectiveDayHeaderMode(dayHeaderMode, smallDisplay)
-    var showAddKeywordDialog by remember { mutableStateOf(false) }
-    var showKeywordsListDialog by remember { mutableStateOf(false) }
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsGroupHeading(stringResource(R.string.settings_group_entry_appearance))
+    SettingsConnectedGroup {
         PreferenceChoiceRow(
             title = R.string.settings_journal_entry_style_title,
             subtitle = R.string.settings_journal_entry_style_subtitle,
@@ -118,8 +101,10 @@ fun JournalExperienceSection(
             onSelected = onEntryStyleSelected,
             optionPadding = 12.dp
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
+    }
+    SettingsGroupHeading(stringResource(R.string.settings_group_home_calendar))
+    SettingsConnectedGroup {
         PreferenceChoiceRow(
             title = R.string.settings_default_screen_title,
             subtitle = R.string.settings_default_screen_subtitle,
@@ -133,7 +118,6 @@ fun JournalExperienceSection(
             onSelected = onDefaultScreenPreferenceChange,
             optionPadding = 12.dp
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
         PreferenceChoiceRow(
             title = R.string.settings_calendar_density_title,
@@ -150,15 +134,15 @@ fun JournalExperienceSection(
             optionPadding = 10.dp
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
+    }
+    SettingsGroupHeading(stringResource(R.string.settings_group_entries))
+    SettingsConnectedGroup {
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_journal_render_checkboxes_title),
             subtitle = stringResource(R.string.settings_journal_render_checkboxes_subtitle),
             checked = renderCheckboxesAsText,
             onCheckedChange = onRenderCheckboxesAsTextChange
         )
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
         PreferenceChoiceRow(
             title = R.string.settings_day_header_mode,
@@ -185,8 +169,6 @@ fun JournalExperienceSection(
             )
         }
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_journal_show_timestamps_title),
             subtitle = stringResource(R.string.settings_journal_show_timestamps_subtitle),
@@ -194,8 +176,9 @@ fun JournalExperienceSection(
             onCheckedChange = onShowTimestampsChange
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
+    }
+    SettingsGroupHeading(stringResource(R.string.settings_group_writing))
+    SettingsConnectedGroup {
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_journal_allow_future_title),
             subtitle = stringResource(R.string.settings_journal_allow_future_subtitle),
@@ -203,16 +186,12 @@ fun JournalExperienceSection(
             onCheckedChange = onAllowFutureEntriesChange
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_journal_carry_forward_title),
             subtitle = stringResource(R.string.settings_journal_carry_forward_subtitle),
             checked = carryForwardTodosEnabled,
             onCheckedChange = onCarryForwardTodosEnabledChange
         )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
         PreferencesSwitchRow(
             title = stringResource(R.string.settings_journal_truncate_title),
@@ -231,69 +210,79 @@ fun JournalExperienceSection(
                 fadeOut(preference.floatTween(100)) + shrinkVertically(preference.tweenSpec(180))
             )
         ) {
-            Column {
-                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
-                    Text(
-                        text = stringResource(R.string.settings_journal_char_limit_title),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_journal_char_limit_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    var _sliderValue by remember(previewLimitLength) {
-                        mutableStateOf(previewLimitLength.toFloat())
-                    }
-
-                    Slider(
-                        value = _sliderValue,
-                        onValueChange = { _sliderValue = it },
-                        onValueChangeFinished = {
-                            onPreviewLimitLengthChange(_sliderValue.toInt())
-                        },
-                        valueRange = 50f..200f,
-                        steps = 14,
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = SliderDefaults.colors(
-                            thumbColor = MaterialTheme.colorScheme.primary,
-                            activeTrackColor = MaterialTheme.colorScheme.primary,
-                            inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant
-                        )
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            stringResource(R.string.settings_journal_char_limit_min),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            stringResource(R.string.settings_journal_char_count, _sliderValue.toInt()),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            stringResource(R.string.settings_journal_char_limit_max),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
+            SettingsSliderRow(
+                title = stringResource(R.string.settings_journal_char_limit_title),
+                summary = stringResource(R.string.settings_journal_char_limit_subtitle),
+                value = previewLimitLength.toFloat(), range = 50f..200f, steps = 14,
+                onSave = { onPreviewLimitLengthChange(it.roundToInt()) },
+                format = { context.getString(R.string.settings_journal_char_count, it.roundToInt()) }
+            )
         }
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+    }
+    Spacer(modifier = Modifier.size(32.dp))
+}
 
+@Composable
+fun JournalExperienceEntrySection(onNavigateToJournalExperience: () -> Unit) {
+    SettingsDestinationEntry(
+        icon = Icons.Rounded.Settings,
+        title = stringResource(R.string.settings_section_journal_experience),
+        subtitle = stringResource(R.string.settings_journal_experience_subtitle),
+        onClick = onNavigateToJournalExperience
+    )
+}
+
+@Composable
+fun ReviewAndInsightsSection(
+    entryReviewEnabled: Boolean,
+    onEntryReviewEnabledChange: (Boolean) -> Unit,
+    keywordHighlightingEnabled: Boolean,
+    onKeywordHighlightingEnabledChange: (Boolean) -> Unit,
+    fuzzyThreshold: Float,
+    onFuzzyThresholdChange: (Float) -> Unit
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    SettingsGroupHeading(stringResource(R.string.settings_review_post_save))
+    SettingsConnectedGroup {
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_review_post_write_title),
+            subtitle = stringResource(R.string.settings_review_post_write_subtitle),
+            checked = entryReviewEnabled, onCheckedChange = onEntryReviewEnabledChange
+        )
+    }
+    SettingsGroupHeading(stringResource(R.string.settings_review_people_places))
+    SettingsConnectedGroup {
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_review_highlighting_title),
+            subtitle = stringResource(R.string.settings_review_highlighting_subtitle),
+            checked = keywordHighlightingEnabled, onCheckedChange = onKeywordHighlightingEnabledChange
+        )
+        if (keywordHighlightingEnabled) SettingsSliderRow(
+            title = stringResource(R.string.settings_review_match_sensitivity_title),
+            summary = stringResource(R.string.settings_review_match_sensitivity_subtitle),
+            value = fuzzyThreshold, range = 0.70f..1f, steps = 5,
+            onSave = onFuzzyThresholdChange,
+            format = { context.getString(R.string.settings_review_match_sensitivity_percent, (it * 100).roundToInt()) }
+        )
+    }
+
+    Spacer(modifier = Modifier.size(32.dp))
+}
+
+@Composable
+internal fun LanguageRegionSection(
+    firstDayOfWeek: DayOfWeek,
+    onFirstDayOfWeekChange: (DayOfWeek) -> Unit,
+    dateOrderPreference: DateOrderPreference,
+    onDateOrderChange: (DateOrderPreference) -> Unit,
+    customDateKeywords: List<DateKeywordEntry>,
+    onSetCustomDateKeywords: (List<DateKeywordEntry>) -> Unit
+) {
+    var showAddKeywordDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showKeywordsListDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    SettingsGroupHeading(stringResource(R.string.settings_group_dates_calendar))
+    SettingsConnectedGroup {
         PreferenceChoiceRow(
             title = R.string.settings_journal_first_day_title,
             subtitle = R.string.settings_journal_first_day_subtitle,
@@ -306,15 +295,6 @@ fun JournalExperienceSection(
             selected = firstDayOfWeek,
             onSelected = onFirstDayOfWeekChange,
             optionPadding = 14.dp
-        )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        Text(
-            text = stringResource(R.string.settings_journal_date_recognition),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
         )
 
         PreferenceChoiceRow(
@@ -331,8 +311,6 @@ fun JournalExperienceSection(
             onSelected = onDateOrderChange,
             optionPadding = 12.dp
         )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
 
         ResponsivePreferenceRow(
             label = {
@@ -375,29 +353,6 @@ fun JournalExperienceSection(
             }
         )
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        Text(
-            text = stringResource(R.string.settings_journal_motion),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
-        )
-
-        PreferenceChoiceRow(
-            title = R.string.settings_journal_animations_title,
-            subtitle = R.string.settings_journal_animations_subtitle,
-            options = remember {
-                listOf(
-                    R.string.settings_journal_animations_full to AnimationPreference.FULL,
-                    R.string.settings_journal_animations_reduced to AnimationPreference.REDUCED,
-                    R.string.settings_journal_animations_off to AnimationPreference.OFF
-                )
-            },
-            selected = animationPreference,
-            onSelected = onAnimationPreferenceChange,
-            optionPadding = 12.dp
-        )
     }
 
     if (showKeywordsListDialog) {
@@ -422,140 +377,29 @@ fun JournalExperienceSection(
         )
     }
 
-    Spacer(modifier = Modifier.size(32.dp))
+    Spacer(Modifier.height(32.dp))
 }
 
 @Composable
-fun JournalExperienceEntrySection(onNavigateToJournalExperience: () -> Unit) {
-    SettingsDestinationEntry(
-        icon = Icons.Rounded.Settings,
-        title = stringResource(R.string.settings_section_journal_experience),
-        subtitle = stringResource(R.string.settings_journal_experience_subtitle),
-        onClick = onNavigateToJournalExperience
-    )
-}
-
-@Composable
-fun ReviewAndInsightsSection(
-    entryReviewEnabled: Boolean,
-    onEntryReviewEnabledChange: (Boolean) -> Unit,
-    keywordHighlightingEnabled: Boolean,
-    onKeywordHighlightingEnabledChange: (Boolean) -> Unit,
-    fuzzyThreshold: Float,
-    onFuzzyThresholdChange: (Float) -> Unit
+internal fun MotionSettingsSection(
+    animationPreference: AnimationPreference,
+    onAnimationPreferenceChange: (AnimationPreference) -> Unit
 ) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Text(
-            text = stringResource(R.string.settings_review_post_save),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
+    SettingsGroupHeading(stringResource(R.string.settings_journal_motion))
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(
+            title = R.string.settings_journal_animations_title,
+            subtitle = R.string.settings_journal_animations_subtitle,
+            options = remember {
+                listOf(
+                    R.string.settings_journal_animations_full to AnimationPreference.FULL,
+                    R.string.settings_journal_animations_reduced to AnimationPreference.REDUCED,
+                    R.string.settings_journal_animations_off to AnimationPreference.OFF
+                )
+            },
+            selected = animationPreference,
+            onSelected = onAnimationPreferenceChange,
+            optionPadding = 12.dp
         )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_review_post_write_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_review_post_write_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Switch(
-                checked = entryReviewEnabled,
-                onCheckedChange = onEntryReviewEnabledChange
-            )
-        }
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        Text(
-            text = stringResource(R.string.settings_review_people_places),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 10.dp)
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_review_highlighting_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_review_highlighting_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Switch(
-                checked = keywordHighlightingEnabled,
-                onCheckedChange = onKeywordHighlightingEnabledChange
-            )
-        }
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_review_match_sensitivity_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_review_match_sensitivity_percent, (fuzzyThreshold * 100).roundToInt()),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            Text(
-                text = stringResource(R.string.settings_review_match_sensitivity_subtitle),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Slider(
-                value = fuzzyThreshold,
-                onValueChange = onFuzzyThresholdChange,
-                valueRange = 0.70f..1.00f,
-                steps = 5,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
     }
-
-    Spacer(modifier = Modifier.size(32.dp))
 }

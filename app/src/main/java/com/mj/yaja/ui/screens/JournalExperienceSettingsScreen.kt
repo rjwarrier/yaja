@@ -7,7 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,7 +35,7 @@ fun JournalExperienceSettingsScreen(
 
         Scaffold(
                 topBar = {
-                        CenterAlignedTopAppBar(
+                        TopAppBar(
                                 title = {
                                         Text(
                                                 stringResource(
@@ -55,7 +55,7 @@ fun JournalExperienceSettingsScreen(
                                         }
                                 },
                                 colors =
-                                        TopAppBarDefaults.centerAlignedTopAppBarColors(
+                                        TopAppBarDefaults.topAppBarColors(
                                                 containerColor =
                                                         MaterialTheme.colorScheme.background
                                         )
@@ -69,7 +69,7 @@ fun JournalExperienceSettingsScreen(
                                         Modifier
                                                 .fillMaxSize()
                                                 .padding(paddingValues)
-                                                .padding(horizontal = 20.dp)
+                                                .padding(horizontal = 12.dp)
                                                 .verticalScroll(rememberScrollState())
                         ) {
                                 JournalExperienceSection(
@@ -97,22 +97,6 @@ fun JournalExperienceSettingsScreen(
                                         onCalendarDensityPreferenceChange = {
                                                 viewModel.setCalendarDensityPreference(it)
                                         },
-                                        dateOrderPreference = uiState.dateOrderPreference,
-                                        onDateOrderChange = {
-                                                viewModel.setDateOrderPreference(it)
-                                        },
-                                        animationPreference = uiState.animationPreference,
-                                        onAnimationPreferenceChange = {
-                                                viewModel.setAnimationPreference(it)
-                                        },
-                                        customDateKeywords = uiState.customDateKeywords,
-                                        onSetCustomDateKeywords = {
-                                                viewModel.setCustomDateKeywords(it)
-                                        },
-                                        fuzzyThreshold = uiState.fuzzyThreshold,
-                                        onFuzzyThresholdChange = {
-                                                viewModel.setKeywordFuzzyThreshold(it)
-                                        },
                                         showTimestamps = uiState.showTimestamps,
                                         onShowTimestampsChange = {
                                                 viewModel.setShowTimestamps(it)
@@ -129,10 +113,6 @@ fun JournalExperienceSettingsScreen(
                                         onPreviewLimitLengthChange = {
                                                 viewModel.setPreviewLimitLength(it)
                                         },
-                                        firstDayOfWeek = uiState.firstDayOfWeek,
-                                        onFirstDayOfWeekChange = {
-                                                viewModel.setFirstDayOfWeek(it)
-                                        }
                                 )
                         }
                 }

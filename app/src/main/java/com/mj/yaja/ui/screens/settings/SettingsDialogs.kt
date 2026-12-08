@@ -74,8 +74,8 @@ fun AddDateKeywordDialog(
     onDismiss: () -> Unit,
     onAdd: (keyword: String, meaning: String) -> Unit
 ) {
-    var keyword by remember { mutableStateOf("") }
-    var selectedMeaning by remember { mutableStateOf(DateKeywordMeanings.first()) }
+    var keyword by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var selectedMeaning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(DateKeywordMeanings.first()) }
     var dropdownExpanded by remember { mutableStateOf(false) }
     val isValid = keyword.isNotBlank()
 

@@ -84,6 +84,7 @@ fun DataAndStorageSection(
     onCancelImport: () -> Unit,
     onResetImportState: () -> Unit
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     SettingsSectionHeader(
         icon = Icons.Rounded.Storage,
         title = stringResource(R.string.settings_data_recovery_title)
@@ -91,106 +92,11 @@ fun DataAndStorageSection(
 
     Spacer(modifier = Modifier.height(12.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_swipe_rebuild_index),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-            Switch(
-                checked = swipeToSyncEnabled,
-                onCheckedChange = onSwipeToSyncEnabledChange
-            )
-        }
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        PreferencesSwitchRow(
-            title = stringResource(R.string.settings_large_journal_safe_mode_title),
-            subtitle = stringResource(R.string.settings_large_journal_safe_mode_subtitle),
-            checked = largeJournalSafeMode,
-            onCheckedChange = onLargeJournalSafeModeChange
-        )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        PreferencesSwitchRow(
-            title = stringResource(R.string.settings_onboarding_next_launch_title),
-            subtitle = stringResource(R.string.settings_onboarding_next_launch_subtitle),
-            checked = showOnboardingNextLaunch,
-            onCheckedChange = onShowOnboardingNextLaunchChange
-        )
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onNavigateToVersionHistory)
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_version_history_title),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_version_history_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Text(
-                text = ">",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 8.dp)
-            )
-            Switch(
-                checked = versionHistoryEnabled,
-                onCheckedChange = onVersionHistoryEnabledChange
-            )
-        }
-    }
-
-    Spacer(modifier = Modifier.height(24.dp))
-
-    Text(
-        text = stringResource(R.string.settings_storage_location_label),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
-    )
+    SettingsGroupHeading(stringResource(R.string.settings_storage_location_label))
 
     Spacer(modifier = Modifier.height(6.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsConnectedGroup {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text(
                 text = storageLocationText,
@@ -222,23 +128,11 @@ fun DataAndStorageSection(
 
     Spacer(modifier = Modifier.height(24.dp))
 
-    Text(
-        text = stringResource(R.string.settings_backup),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
-    )
+    SettingsGroupHeading(stringResource(R.string.settings_backup))
 
     Spacer(modifier = Modifier.height(6.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsConnectedGroup {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text(
                 text = stringResource(R.string.settings_backup_description),
@@ -259,44 +153,14 @@ fun DataAndStorageSection(
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
                 )
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_backup_reminder_age_label),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = if (backupReminderDays == 0) {
-                            stringResource(R.string.settings_backup_reminder_disabled)
-                        } else {
-                            stringResource(R.string.settings_backup_reminder_desc, backupReminderDays)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Slider(
-                        value = backupReminderDays.toFloat(),
-                        onValueChange = { onBackupReminderDaysChange(it.toInt()) },
-                        valueRange = 0f..60f,
-                        steps = 59,
-                        colors = SliderDefaults.colors(
-                            thumbColor = MaterialTheme.colorScheme.primary,
-                            activeTrackColor = MaterialTheme.colorScheme.primary
-                        )
-                    )
-                    Text(
-                        text = if (backupReminderDays == 0) {
-                            stringResource(R.string.settings_backup_reminder_days_disabled)
-                        } else {
-                            stringResource(R.string.settings_backup_reminder_days, backupReminderDays)
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                SettingsSliderRow(
+                    title = stringResource(R.string.settings_backup_reminder_age_label),
+                    summary = stringResource(R.string.settings_backup_description),
+                    value = backupReminderDays.toFloat(), range = 0f..60f, steps = 59,
+                    onSave = { onBackupReminderDaysChange(it.toInt()) },
+                    format = { if (it.toInt() == 0) context.getString(R.string.settings_backup_reminder_days_disabled)
+                        else context.getString(R.string.settings_backup_reminder_days, it.toInt()) }
+                )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End)
@@ -316,23 +180,11 @@ fun DataAndStorageSection(
 
     Spacer(modifier = Modifier.height(24.dp))
 
-    Text(
-        text = stringResource(R.string.settings_obsidian_export_title),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
-    )
+    SettingsGroupHeading(stringResource(R.string.settings_obsidian_export_title))
 
     Spacer(modifier = Modifier.height(6.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsConnectedGroup {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text(
                 text = stringResource(R.string.settings_obsidian_export_description),
@@ -355,23 +207,11 @@ fun DataAndStorageSection(
 
     Spacer(modifier = Modifier.height(24.dp))
 
-    Text(
-        text = stringResource(R.string.settings_db_index_management_label),
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
-    )
+    SettingsGroupHeading(stringResource(R.string.settings_db_index_management_label))
 
     Spacer(modifier = Modifier.height(6.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsConnectedGroup {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text(
                 text = stringResource(R.string.settings_db_index_management_desc),
@@ -462,14 +302,7 @@ fun DataAndStorageSection(
 
     Spacer(modifier = Modifier.height(6.dp))
 
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
+    SettingsConnectedGroup {
         Column {
             val preference = LocalAnimationPreference.current
             androidx.compose.animation.AnimatedVisibility(
@@ -562,7 +395,7 @@ fun DataAndStorageSection(
                             else -> Unit
                         }
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+
                 }
             }
 
@@ -572,14 +405,14 @@ fun DataAndStorageSection(
                 enabled = importState !is JournalViewModel.ImportState.Running,
                 onClick = onLaunchDayOneImport
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+
             ImportSourceRow(
                 title = stringResource(R.string.settings_import_source_journalistic),
                 subtitle = stringResource(R.string.settings_import_source_journalistic_subtitle),
                 enabled = importState !is JournalViewModel.ImportState.Running,
                 onClick = onLaunchJournalisticImport
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
+
             ImportSourceRow(
                 title = stringResource(R.string.settings_import_source_markdown_folder),
                 subtitle = stringResource(R.string.settings_import_source_markdown_folder_subtitle),
@@ -588,6 +421,63 @@ fun DataAndStorageSection(
             )
         }
     }
+
+    SettingsGroupHeading(stringResource(R.string.settings_group_maintenance))
+    SettingsConnectedGroup {
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_swipe_rebuild_index),
+            subtitle = stringResource(R.string.settings_swipe_rebuild_index),
+            checked = swipeToSyncEnabled, onCheckedChange = onSwipeToSyncEnabledChange
+        )
+
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_large_journal_safe_mode_title),
+            subtitle = stringResource(R.string.settings_large_journal_safe_mode_subtitle),
+            checked = largeJournalSafeMode,
+            onCheckedChange = onLargeJournalSafeModeChange
+        )
+
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_onboarding_next_launch_title),
+            subtitle = stringResource(R.string.settings_onboarding_next_launch_subtitle),
+            checked = showOnboardingNextLaunch,
+            onCheckedChange = onShowOnboardingNextLaunchChange
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onNavigateToVersionHistory)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.settings_version_history_title),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(R.string.settings_version_history_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Text(
+                text = ">",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 8.dp)
+            )
+            Switch(
+                checked = versionHistoryEnabled,
+                onCheckedChange = onVersionHistoryEnabledChange
+            )
+        }
+    }
+
+    Spacer(modifier = Modifier.height(24.dp))
 
     Spacer(modifier = Modifier.height(32.dp))
 }

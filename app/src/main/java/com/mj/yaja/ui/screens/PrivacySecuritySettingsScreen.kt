@@ -7,7 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,7 +38,7 @@ fun PrivacySecuritySettingsScreen(
 
         Scaffold(
                 topBar = {
-                        CenterAlignedTopAppBar(
+                        TopAppBar(
                                 title = {
                                         Text(
                                                 stringResource(
@@ -58,7 +58,7 @@ fun PrivacySecuritySettingsScreen(
                                         }
                                 },
                                 colors =
-                                        TopAppBarDefaults.centerAlignedTopAppBarColors(
+                                        TopAppBarDefaults.topAppBarColors(
                                                 containerColor =
                                                         MaterialTheme.colorScheme.background
                                         )
@@ -72,7 +72,7 @@ fun PrivacySecuritySettingsScreen(
                                         Modifier
                                                 .fillMaxSize()
                                                 .padding(paddingValues)
-                                                .padding(horizontal = 20.dp)
+                                                .padding(horizontal = 12.dp)
                                                 .verticalScroll(rememberScrollState())
                         ) {
                                 SecuritySection(

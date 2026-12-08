@@ -10,7 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -45,7 +45,8 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen(
+internal fun SettingsScreen(
+        onOpenSearchTarget: ((SettingsDestinationId, String) -> Unit)? = null,
         onOpenDrawer: () -> Unit,
         onNavigateBack: () -> Unit,
         onNavigateToPinSetup: () -> Unit = {},
@@ -115,22 +116,23 @@ fun SettingsScreen(
         }
 
         fun jumpToSettingsTarget(target: LocalizedSettingsSearchEntry) {
-                settingsSearchQuery = target.title
                 settingsSearchHistory =
                         listOf(target.id.name) +
                                 settingsSearchHistory.filterNot { it == target.id.name }.take(4)
                 showSettingsSuggestions = false
-                runSettingsSearchAction(target.action)
+                val destination = (target.action as SettingsSearchAction.OpenDestination).destination
+                if (onOpenSearchTarget != null) onOpenSearchTarget(destination, target.id.name)
+                else runSettingsSearchAction(target.action)
         }
         Scaffold(
                 topBar = {
-                        CenterAlignedTopAppBar(
+                        TopAppBar(
                                 title = {
                                         Text(
                                                 stringResource(R.string.settings_title),
                                                 style = MaterialTheme.typography.headlineSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
+                                                fontWeight = FontWeight.Normal,
+                                                color = MaterialTheme.colorScheme.onSurface
                                         )
                                 },
                                 navigationIcon = {
@@ -163,7 +165,7 @@ fun SettingsScreen(
                                 Column(
                                         modifier =
                                                 Modifier.fillMaxSize()
-                                                        .padding(horizontal = 20.dp)
+                                                        .padding(horizontal = 12.dp)
                                                         .verticalScroll(rememberScrollState())
                                 ) {
                                         Spacer(modifier = Modifier.height(16.dp))
@@ -186,41 +188,22 @@ fun SettingsScreen(
                                                         showSettingsSuggestions = false
                                                 }
                                         )
-                                        Spacer(modifier = Modifier.height(20.dp))
+                                        Spacer(modifier = Modifier.height(0.dp))
 
-                                        AppearanceEntrySection(onNavigateToAppearance = onNavigateToAppearance)
-
-                                        JournalExperienceEntrySection(
-                                                onNavigateToJournalExperience =
-                                                        onNavigateToJournalExperience
-                                        )
-
-                                        NavigationGesturesEntrySection(
-                                                onNavigateToNavigationGestures =
-                                                        onNavigateToNavigationGestures
-                                        )
-
-                                        PrivacySecurityEntrySection(
-                                                onNavigateToPrivacySecurity =
-                                                        onNavigateToPrivacySecurity
-                                        )
-
-                                        DataRecoveryEntrySection(
-                                                onNavigateToDataRecovery = onNavigateToDataRecovery
-                                        )
-
-                                        LanguageEntrySection(onNavigateToLanguage = onNavigateToLanguage)
-
-                                        ReviewInsightsEntrySection(
-                                                onNavigateToReviewInsights = onNavigateToReviewInsights
-                                        )
-
-                                        AdvancedIntegrationsEntrySection(
-                                                onNavigateToAdvancedIntegrations =
-                                                        onNavigateToAdvancedIntegrations
-                                        )
-
-                                        HelpAboutEntrySection(onNavigateToHelpAbout = onNavigateToHelpAbout)
+                                        SettingsStructure.purposes.forEachIndexed { groupIndex, purpose ->
+                                                SettingsGroupHeading(stringResource(purpose.title))
+                                                purpose.categories.forEachIndexed { index, category ->
+                                                        SettingsDestinationEntry(
+                                                                icon = category.icon,
+                                                                title = stringResource(category.title),
+                                                                subtitle = stringResource(category.summary),
+                                                                first = index == 0,
+                                                                last = index == purpose.categories.lastIndex,
+                                                                colorIndex = groupIndex,
+                                                                onClick = { runSettingsSearchAction(SettingsSearchAction.OpenDestination(category.destination)) }
+                                                        )
+                                                }
+                                        }
 
                                         Spacer(modifier = Modifier.height(32.dp))
                                 }
@@ -317,7 +300,7 @@ private fun SettingsSearchCard(
                                         Text(
                                                 text = stringResource(R.string.settings_search_recent),
                                                 style = MaterialTheme.typography.titleSmall,
-                                                color = MaterialTheme.colorScheme.primary
+                                                color = MaterialTheme.colorScheme.onSurface
                                         )
                                         FlowRow(
                                                 horizontalArrangement = Arrangement.spacedBy(8.dp),

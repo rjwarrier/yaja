@@ -25,6 +25,8 @@ import com.mj.yaja.ui.screens.PinMode
 import com.mj.yaja.ui.screens.PrivacySecuritySettingsScreen
 import com.mj.yaja.ui.screens.RebuildCacheScreen
 import com.mj.yaja.ui.screens.ReviewInsightsSettingsScreen
+import com.mj.yaja.ui.screens.SettingsSearchFocus
+import com.mj.yaja.ui.screens.SettingsDestinationId
 import com.mj.yaja.ui.screens.SettingsScreen
 import com.mj.yaja.ui.screens.ShortcodesScreen
 import com.mj.yaja.ui.screens.TaskerIntegrationScreen
@@ -101,6 +103,22 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
         }
         composable(Route.Settings.path) {
                 SettingsScreen(
+                        onOpenSearchTarget = { destination, target ->
+                                val route = when (destination) {
+                                        SettingsDestinationId.APPEARANCE -> Route.Appearance.path
+                                        SettingsDestinationId.JOURNAL_EXPERIENCE -> Route.JournalExperience.path
+                                        SettingsDestinationId.NAVIGATION_GESTURES -> Route.NavigationGestures.path
+                                        SettingsDestinationId.PRIVACY_SECURITY -> Route.PrivacySecurity.path
+                                        SettingsDestinationId.PRIVACY_DASHBOARD -> Route.DataPrivacyDashboard.path
+                                        SettingsDestinationId.DATA_RECOVERY -> Route.DataRecovery.path
+                                        SettingsDestinationId.LANGUAGE -> Route.LanguageSettings.path
+                                        SettingsDestinationId.REVIEW_INSIGHTS -> Route.ReviewInsightsSettings.path
+                                        SettingsDestinationId.ADVANCED_INTEGRATIONS -> Route.AdvancedIntegrationsSettings.path
+                                        SettingsDestinationId.HELP_ABOUT -> Route.HelpAboutSettings.path
+                                }
+                                navController.navigate(route)
+                                navController.currentBackStackEntry?.savedStateHandle?.set("settings_target", target)
+                        },
                         onOpenDrawer = onOpenDrawer,
                         onNavigateBack = { navController.popBackStack() },
                         onNavigateToPinSetup = { navController.navigate(Route.PinSetup.path) },
@@ -157,77 +175,95 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                         onNavigateToLookback = { navController.navigate(Route.Lookback.path) }
                 )
         }
-        composable(Route.Appearance.path) {
-                AppearanceSettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() }
-                )
+        composable(Route.Appearance.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        AppearanceSettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() }
+                        )
+                }
         }
-        composable(Route.JournalExperience.path) {
-                JournalExperienceSettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() }
-                )
+        composable(Route.JournalExperience.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        JournalExperienceSettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() }
+                        )
+                }
         }
-        composable(Route.NavigationGestures.path) {
-                NavigationGesturesSettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() }
-                )
+        composable(Route.NavigationGestures.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        NavigationGesturesSettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() }
+                        )
+                }
         }
-        composable(Route.PrivacySecurity.path) {
-                PrivacySecuritySettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() },
-                        onNavigateToPinSetup = { navController.navigate(Route.PinSetup.path) },
-                        onNavigateToPinDisable = { navController.navigate(Route.PinDisable.path) },
-                        onNavigateToPrivacyDashboard = {
-                                navController.navigate(Route.DataPrivacyDashboard.path)
-                        }
-                )
+        composable(Route.PrivacySecurity.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        PrivacySecuritySettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() },
+                                onNavigateToPinSetup = { navController.navigate(Route.PinSetup.path) },
+                                onNavigateToPinDisable = { navController.navigate(Route.PinDisable.path) },
+                                onNavigateToPrivacyDashboard = {
+                                        navController.navigate(Route.DataPrivacyDashboard.path)
+                                }
+                        )
+                }
         }
-        composable(Route.DataRecovery.path) {
-                DataRecoverySettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() },
-                        onNavigateToRebuildCache = {
-                                navController.navigate(Route.RebuildCache.path)
-                        },
-                        onNavigateToVersionHistory = {
-                                navController.navigate(Route.VersionHistory.path)
-                        }
-                )
+        composable(Route.DataRecovery.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        DataRecoverySettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() },
+                                onNavigateToRebuildCache = {
+                                        navController.navigate(Route.RebuildCache.path)
+                                },
+                                onNavigateToVersionHistory = {
+                                        navController.navigate(Route.VersionHistory.path)
+                                }
+                        )
+                }
         }
-        composable(Route.LanguageSettings.path) {
-                LanguageSettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() }
-                )
+        composable(Route.LanguageSettings.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        LanguageSettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() }
+                        )
+                }
         }
-        composable(Route.ReviewInsightsSettings.path) {
-                ReviewInsightsSettingsScreen(
-                        viewModel = viewModel,
-                        onNavigateBack = { navController.popBackStack() }
-                )
+        composable(Route.ReviewInsightsSettings.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        ReviewInsightsSettingsScreen(
+                                viewModel = viewModel,
+                                onNavigateBack = { navController.popBackStack() }
+                        )
+                }
         }
-        composable(Route.AdvancedIntegrationsSettings.path) {
-                AdvancedIntegrationsSettingsScreen(
-                        onNavigateBack = { navController.popBackStack() },
-                        onNavigateToTaskerIntegration = {
-                                navController.navigate(Route.TaskerIntegration.path)
-                        },
-                        onNavigateToShortcodes = {
-                                navController.navigate(Route.Shortcodes.path)
-                        }
-                )
+        composable(Route.AdvancedIntegrationsSettings.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        AdvancedIntegrationsSettingsScreen(
+                                onNavigateBack = { navController.popBackStack() },
+                                onNavigateToTaskerIntegration = {
+                                        navController.navigate(Route.TaskerIntegration.path)
+                                },
+                                onNavigateToShortcodes = {
+                                        navController.navigate(Route.Shortcodes.path)
+                                }
+                        )
+                }
         }
-        composable(Route.HelpAboutSettings.path) {
-                HelpAboutSettingsScreen(
-                        onNavigateBack = { navController.popBackStack() },
-                        onNavigateToHelp = { navController.navigate(Route.Help.path) },
-                        onNavigateToAppLog = { navController.navigate(Route.AppLog.path) },
-                        onNavigateToShare = { navController.navigate(Route.ShareApp.path) }
-                )
+        composable(Route.HelpAboutSettings.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        HelpAboutSettingsScreen(
+                                onNavigateBack = { navController.popBackStack() },
+                                onNavigateToHelp = { navController.navigate(Route.Help.path) },
+                                onNavigateToAppLog = { navController.navigate(Route.AppLog.path) },
+                                onNavigateToShare = { navController.navigate(Route.ShareApp.path) }
+                        )
+                }
         }
         composable(Route.ShareApp.path) {
                 ShareAppScreen(onNavigateBack = { navController.popBackStack() })

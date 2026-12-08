@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,9 @@ internal fun SettingsDestinationEntry(
     icon: ImageVector,
     title: String,
     subtitle: String,
+    first: Boolean = true,
+    last: Boolean = true,
+    colorIndex: Int = 0,
     onClick: () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -36,7 +40,10 @@ internal fun SettingsDestinationEntry(
         modifier = Modifier
             .fillMaxWidth()
             .expressivePressMotion(interactionSource, pressedScale = 0.96f),
-        shape = MaterialTheme.shapes.medium,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(
+            topStart = if (first) 20.dp else 3.dp, topEnd = if (first) 20.dp else 3.dp,
+            bottomStart = if (last) 20.dp else 3.dp, bottomEnd = if (last) 20.dp else 3.dp
+        ),
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         ),
@@ -49,12 +56,21 @@ internal fun SettingsDestinationEntry(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
+            val iconColors = when (colorIndex) {
+                0 -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
+                1 -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+                else -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
+            }
+            androidx.compose.foundation.layout.Box(
+                Modifier.size(40.dp).background(iconColors.first, androidx.compose.foundation.shape.CircleShape),
+                contentAlignment = Alignment.Center
+            ) { Icon(
                 imageVector = icon,
-                contentDescription = title,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(28.dp)
+                contentDescription = null,
+                tint = iconColors.second,
+                modifier = Modifier.size(22.dp)
             )
+            }
             Spacer(modifier = Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -71,5 +87,5 @@ internal fun SettingsDestinationEntry(
         }
     }
 
-    Spacer(modifier = Modifier.height(32.dp))
+    Spacer(modifier = Modifier.height(2.dp))
 }

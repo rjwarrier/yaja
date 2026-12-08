@@ -156,15 +156,10 @@ class SmallDisplayUiTest {
                                 entryStyle = EntryStyle.CARDS, onEntryStyleSelected = {},
                                 defaultScreenPreference = DefaultScreenPreference.TODAY, onDefaultScreenPreferenceChange = {},
                                 calendarDensityPreference = CalendarDensityPreference.COMPACT, onCalendarDensityPreferenceChange = {},
-                                dateOrderPreference = DateOrderPreference.AUTO, onDateOrderChange = {},
-                                animationPreference = AnimationPreference.OFF, onAnimationPreferenceChange = {},
-                                customDateKeywords = emptyList(), onSetCustomDateKeywords = {},
-                                fuzzyThreshold = 0.9f, onFuzzyThresholdChange = {},
                                 showTimestamps = true, onShowTimestampsChange = {},
                                 allowFutureEntries = false, onAllowFutureEntriesChange = {},
                                 isPreviewLimitEnabled = true, onIsPreviewLimitEnabledChange = {},
                                 previewLimitLength = 200, onPreviewLimitLengthChange = {},
-                                firstDayOfWeek = DayOfWeek.MONDAY, onFirstDayOfWeekChange = {}
                             )
                         }
                     }
@@ -175,9 +170,12 @@ class SmallDisplayUiTest {
         compose.onNodeWithTag("preview").performTouchInput { swipeUp(durationMillis = 1000) }
         compose.waitForIdle()
         savePreview("small-display-settings.png")
+        compose.onNodeWithText(context.getString(R.string.settings_day_header_mode)).performScrollTo().performClick()
         compose.onNodeWithText(context.getString(R.string.day_header_hidden)).assertIsDisplayed()
         compose.onAllNodesWithText(context.getString(R.string.settings_journal_animations_full))[0].assertIsNotEnabled()
-        compose.onNodeWithText(context.getString(R.string.day_header_hidden)).performClick().assertIsSelected()
+        compose.onNodeWithText(context.getString(R.string.day_header_hidden)).performClick()
+        compose.onNodeWithText(context.getString(R.string.action_save)).performClick()
+        compose.onNodeWithText(context.getString(R.string.day_header_hidden)).assertIsDisplayed()
     }
 
     private fun savePreview(name: String) {
