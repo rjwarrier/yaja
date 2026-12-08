@@ -73,3 +73,12 @@ Personal color sliders keep drag values locally and commit once when released. P
 Settings search reuses the localized registry until its context or language changes. Rows only allocate a bring-into-view requester and scrolling effect when they match the active search target.
 
 Validation: debug and instrumentation APKs built successfully; **146 JVM tests and 24 device checks passed**. Added checks cover unchanged-save counts, exact integer slider values, deferred color writes, and text-draft restoration and cancellation. The final build is installed on the connected phone.
+
+
+## App icon previews
+
+The App icon selector now uses an adaptive, scrollable grid of artwork previews with small labels and a highlighted draft selection. Each preview uses the existing launcher foreground and background. The closed Appearance row also previews the current icon.
+
+Save forwards a changed selection to the existing icon-change confirmation; Cancel leaves the icon unchanged, and saving the current icon causes no update. Grid entries use stable icon IDs and radio-selection semantics.
+
+Validation: debug and instrumentation builds and all 146 JVM tests passed. Two targeted phone checks passed, covering preview visibility, selected state, cancellation, scrolling to the final icon, saving, unchanged saves, and the surrounding Appearance controls. The picker screenshot was visually inspected, and the build is installed on the phone.

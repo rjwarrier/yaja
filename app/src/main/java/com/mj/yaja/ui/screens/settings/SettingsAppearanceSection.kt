@@ -255,9 +255,7 @@ fun AppearanceSection(
             }
 
         }
-        PreferenceChoiceRow(title = R.string.settings_app_icon_label, subtitle = R.string.settings_app_icon_desc,
-            options = com.mj.yaja.ui.theme.AppIcon.entries.map { it.labelRes to it },
-            selected = selectedAppIcon, onSelected = onAppIconSelected)
+        AppIconSettingRow(selected = selectedAppIcon, onSelected = onAppIconSelected)
     }
     SettingsGroupHeading(stringResource(R.string.settings_appearance_text_display_group))
     SettingsConnectedGroup {

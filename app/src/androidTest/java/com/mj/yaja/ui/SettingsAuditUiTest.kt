@@ -314,6 +314,29 @@ class SettingsAuditUiTest {
         compose.runOnIdle { assertEquals(1, events.count { it == "onPersonalThemeHueChange" }) }
     }
 
+    @Test fun appIconsShowPreviewsAndSaveOnlyAfterConfirmation() {
+        var writes = 0
+        show { AppIconSettingRow(selectedIcon) { selectedIcon = it; writes++ } }
+        tap(R.string.settings_app_icon_label)
+        compose.onNodeWithTag("app-icon-preview-classic", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("app-icon-preview-notebook", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("app-icon-option-notebook").performClick().assertIsSelected()
+        val bitmap = compose.onNodeWithTag("app-icon-options").captureToImage().asAndroidBitmap()
+        File(context.getExternalFilesDir(null), "settings-app-icon-previews.png").outputStream().use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+        compose.runOnIdle { assertEquals(0, writes) }
+        compose.onNodeWithText(context.getString(R.string.action_cancel)).performClick()
+        compose.runOnIdle { assertEquals(AppIcon.CLASSIC, selectedIcon) }
+        tap(R.string.settings_app_icon_label)
+        compose.onNodeWithTag("app-icon-options").performScrollToNode(hasText(context.getString(AppIcon.WORDMARK.labelRes)))
+        compose.onNodeWithTag("app-icon-preview-wordmark", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("app-icon-option-wordmark").performClick(); save()
+        compose.runOnIdle { assertEquals(AppIcon.WORDMARK, selectedIcon); assertEquals(1, writes) }
+        tap(R.string.settings_app_icon_label); save()
+        compose.runOnIdle { assertEquals(1, writes) }
+    }
+
     @Composable private fun JournalContent() {
         JournalExperienceSection(
             renderCheckboxesAsText = journal.renderCheckboxesAsText,
