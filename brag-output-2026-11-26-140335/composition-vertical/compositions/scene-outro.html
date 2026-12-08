@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #0b0b0c);
+          overflow: hidden;
+          font-family: var(--font-display, "Inter", system-ui, sans-serif);
+        }
+
+        #so-stage {
+          position: absolute;
+          inset: 0;
+        }
+
+        #so-glow {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 1300px;
+          height: 1300px;
+          transform: translate(-50%, -50%);
+          border-radius: 50%;
+          background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--color-accent, #007a72) 14%, transparent) 0%,
+            transparent 62%
+          );
+          opacity: 0.3;
+          pointer-events: none;
+        }
+
+        #so-center {
+          position: absolute;
+          inset: 0;
+          display: grid;
+          place-items: center;
+        }
+
+        /* Below y=840, TikTok's action rail narrows the safe band to
+           x 120-780 (center ~450), not 120-888: both land vertically
+           centered at y=960, so shift 90px left of true center (540). */
+        #so-punchline {
+          grid-column: 1;
+          grid-row: 1;
+          position: relative;
+          left: -90px;
+          width: 620px;
+          text-align: center;
+          color: var(--color-ink, #ededec);
+          font-size: 48px;
+          font-weight: 700;
+          letter-spacing: -0.01em;
+          opacity: 0;
+          filter: blur(8px);
+        }
+
+        #so-cta {
+          grid-column: 1;
+          grid-row: 1;
+          position: relative;
+          left: -90px;
+          width: 620px;
+          text-align: center;
+          opacity: 0;
+        }
+
+        #so-word {
+          display: block;
+          color: var(--color-ink, #ededec);
+          font-size: 76px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          margin-bottom: 28px;
+        }
+
+        #so-line {
+          display: block;
+          color: var(--color-muted, #8a8a88);
+          font-size: 34px;
+          font-weight: 500;
+        }
+
+        #so-line .bright {
+          color: var(--color-ink, #ededec);
+          font-weight: 700;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-outro" data-width="1080" data-height="1920">
+        <div id="so-stage" class="clip" data-start="0" data-duration="5.1" data-track-index="0">
+          <div id="so-glow"></div>
+          <div id="so-center" data-layout-allow-overlap>
+            <div id="so-punchline">Your words can just exist.</div>
+            <div id="so-cta">
+              <span id="so-word">yaja</span>
+              <span id="so-line"
+                ><span class="bright">Free forever.</span> Get it on Google Play.</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          // Glow breathes with the track's real measured RMS over this
+          // window (0.443 avg, the loudest window in the video) -- baked
+          // offline from the music file, see brag-plan.md.
+          tl.to("#so-glow", { opacity: 0.4, duration: 1.2, ease: "sine.inOut" }, 0);
+          tl.to("#so-glow", { opacity: 0.3, duration: 1.0, ease: "sine.inOut" }, 2.0);
+          tl.to("#so-glow", { opacity: 0.44, duration: 1.2, ease: "sine.inOut" }, 3.0);
+
+          tl.fromTo(
+            "#so-punchline",
+            { opacity: 0, filter: "blur(8px)" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" },
+            0.3,
+          );
+
+          // Crossfade punchline out, CTA in.
+          tl.to(
+            "#so-punchline",
+            { opacity: 0, y: -10, duration: 0.4, ease: "power1.in" },
+            2.7,
+          );
+          tl.fromTo(
+            "#so-cta",
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+            2.7,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene-outro"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>

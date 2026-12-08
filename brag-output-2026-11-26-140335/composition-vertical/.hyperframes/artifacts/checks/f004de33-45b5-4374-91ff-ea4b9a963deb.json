@@ -1,0 +1,312 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#sm-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-manifesto.html",
+        "bbox": {
+          "x": 144.44,
+          "y": 1060,
+          "width": 791.11,
+          "height": 90.3
+        },
+        "time": 6.042,
+        "rect": {
+          "left": 144.44,
+          "top": 1060,
+          "right": 935.55,
+          "bottom": 1150.3,
+          "width": 791.11,
+          "height": 90.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "No streaks, no reminders, no features fighting f",
+        "message": "<div> \"No streaks, no reminders, no features fighting f\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.042,
+        "lastSeen": 8.458,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.042,
+          8.458
+        ]
+      },
+      {
+        "selector": "#sc-caption",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-capture.html",
+        "bbox": {
+          "x": 314.52,
+          "y": 1538,
+          "width": 450.95,
+          "height": 188
+        },
+        "time": 10.875,
+        "rect": {
+          "left": 314.52,
+          "top": 1538,
+          "right": 765.47,
+          "bottom": 1726,
+          "width": 450.95,
+          "height": 188
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Markdown entries. Inline todos. Zero cloud.",
+        "message": "<div> \"Markdown entries. Inline todos. Zero cloud.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.875,
+        "lastSeen": 10.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.875
+        ]
+      },
+      {
+        "selector": "#ss-caption-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-stats.html",
+        "bbox": {
+          "x": 362.7,
+          "y": 1634,
+          "width": 354.58,
+          "height": 125
+        },
+        "time": 13.292,
+        "rect": {
+          "left": 362.7,
+          "top": 1634,
+          "right": 717.28,
+          "bottom": 1759,
+          "width": 354.58,
+          "height": 125
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "34-day streak.82,300 words.",
+        "message": "<div> \"34-day streak.82,300 words.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.292,
+        "lastSeen": 13.292,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.292
+        ]
+      },
+      {
+        "selector": "#ss-caption-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-stats.html",
+        "bbox": {
+          "x": 339.72,
+          "y": 1634,
+          "width": 400.56,
+          "height": 60
+        },
+        "time": 15.708,
+        "rect": {
+          "left": 339.72,
+          "top": 1634,
+          "right": 740.28,
+          "bottom": 1694,
+          "width": 400.56,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Malayalam. 82%",
+        "message": "<div> \"Malayalam. 82%\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.708,
+        "lastSeen": 15.708,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.708
+        ]
+      },
+      {
+        "selector": "#so-punchline",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-outro.html",
+        "bbox": {
+          "x": 208.36,
+          "y": 927.5,
+          "width": 663.28,
+          "height": 65
+        },
+        "time": 18.125,
+        "rect": {
+          "left": 208.36,
+          "top": 927.5,
+          "right": 871.64,
+          "bottom": 992.5,
+          "width": 663.28,
+          "height": 65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Your words can just exist.",
+        "message": "<div> \"Your words can just exist.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.125,
+        "lastSeen": 18.125,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.125
+        ]
+      },
+      {
+        "selector": "#so-line",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-outro.html",
+        "bbox": {
+          "x": 256.3,
+          "y": 999.5,
+          "width": 567.39,
+          "height": 41
+        },
+        "time": 20.542,
+        "rect": {
+          "left": 256.3,
+          "top": 999.5,
+          "right": 823.69,
+          "bottom": 1040.5,
+          "width": 567.39,
+          "height": 41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Get it on Google Play. Free forever.",
+        "message": "<span> \"Get it on Google Play. Free forever.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.542,
+        "lastSeen": 20.542,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.542
+        ]
+      }
+    ],
+    "duration": 21.75,
+    "samples": [
+      1.208,
+      3.625,
+      6.042,
+      8.458,
+      10.875,
+      13.292,
+      15.708,
+      18.125,
+      20.542
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.208,
+      6.042,
+      10.875,
+      15.708,
+      20.542
+    ],
+    "checked": 13,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 174
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

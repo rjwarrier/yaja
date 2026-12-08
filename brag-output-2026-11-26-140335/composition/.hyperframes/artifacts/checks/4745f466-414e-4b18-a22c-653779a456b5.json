@@ -1,0 +1,353 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#so-glow\" for opacity between 3.00s and 3.40s.",
+        "selector": "#so-glow",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projects\\yaja\\brag-output-2026-11-26-140335\\composition\\compositions\\scene-outro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_css_transform_conflict",
+        "severity": "error",
+        "message": "\"#so-punchline\" has CSS `transform: translate(-50%, -50%)` and a GSAP tween animates y. GSAP will overwrite the full CSS transform, discarding any translateX(-50%) centering or CSS scale value.",
+        "selector": "#so-punchline",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Projects\\yaja\\brag-output-2026-11-26-140335\\composition\\compositions\\scene-outro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove `transform: translate(-50%, -50%)` from CSS and replace with GSAP properties: xPercent: -50, yPercent: -50. Example: tl.fromTo('#so-punchline', { xPercent: -50, yPercent: -50 }, { xPercent: -50, yPercent: -50, ...yourAnimation }). tl.fromTo is exempt from this rule."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-headline-land\" is 0.01s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "21.75",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-whip-cut\" is 0.19s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "21.75",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-stat1-pop\" is 0.01s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "21.75",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-outro\" is 0.13s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.13s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "21.75",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 19.5,
+        "selector": "#so-punchline",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 566.94,
+          "top": 500.09,
+          "right": 1353.06,
+          "bottom": 577.09,
+          "width": 786.12,
+          "height": 77
+        },
+        "containerSelector": "#so-word",
+        "text": "Your words can just exist.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-outro.html",
+        "bbox": {
+          "x": 566.94,
+          "y": 500.09,
+          "width": 786.12,
+          "height": 77
+        },
+        "firstSeen": 19.5,
+        "lastSeen": 19.625,
+        "occurrences": 2,
+        "heldMs": 125,
+        "times": [
+          19.5,
+          19.625
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 14.125,
+        "selector": "#ss-caption-1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1228.8,
+          "top": 542,
+          "right": 1555.02,
+          "bottom": 658.72,
+          "width": 326.22,
+          "height": 116.72
+        },
+        "containerSelector": "#ss-caption-2",
+        "text": "34-day streak. 82,300 words.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-stats.html",
+        "bbox": {
+          "x": 1228.8,
+          "y": 542,
+          "width": 326.22,
+          "height": 116.72
+        },
+        "firstSeen": 14.125,
+        "lastSeen": 14.125,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.125
+        ]
+      }
+    ],
+    "duration": 21.75,
+    "samples": [
+      1.208,
+      3.625,
+      6.042,
+      8.458,
+      10.875,
+      13.292,
+      15.708,
+      18.125,
+      20.542
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.208,
+      6.042,
+      10.875,
+      15.708,
+      20.542
+    ],
+    "checked": 13,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"YAJA · V3.1 · ANDROID\" renders at 20 px for 8.13 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "YAJA · V3.1 · ANDROID",
+        "selector": "#sm-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-manifesto.html",
+        "bbox": {
+          "x": 791.98,
+          "y": 313.19,
+          "width": 336.04,
+          "height": 24
+        },
+        "time": 0.625,
+        "times": [
+          0.625
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 8.125,
+        "elements": [
+          {
+            "selector": "#sm-label",
+            "text": "YAJA · V3.1 · ANDROID",
+            "fontPx": 20,
+            "time": 0.625,
+            "seconds": 8.125
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.13 s (5.00–8.13 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 5,
+        "seconds": 3.125,
+        "floorSeconds": 3,
+        "until": 8.125
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 174
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

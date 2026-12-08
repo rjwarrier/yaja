@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #0b0b0c);
+          overflow: hidden;
+          font-family: var(--font-display, "Inter", system-ui, sans-serif);
+        }
+
+        #sm-stage {
+          position: absolute;
+          inset: 0;
+          will-change: transform, filter;
+        }
+
+        /* subtle hero glow, breathing with the music's real measured RMS per window (build-time, not runtime fetch) */
+        #sm-glow {
+          position: absolute;
+          left: 50%;
+          top: 46%;
+          width: 1400px;
+          height: 1400px;
+          transform: translate(-50%, -50%);
+          border-radius: 50%;
+          background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--color-accent, #007a72) 16%, transparent) 0%,
+            transparent 62%
+          );
+          opacity: 0.3;
+          pointer-events: none;
+        }
+
+        #sm-label {
+          position: absolute;
+          left: 50%;
+          top: 28%;
+          transform: translateX(-50%);
+          color: var(--color-muted, #8a8a88);
+          font-size: 28px;
+          font-weight: 600;
+          letter-spacing: 0.24em;
+          text-transform: uppercase;
+          opacity: 0;
+          filter: blur(6px);
+          white-space: nowrap;
+        }
+
+        #sm-headline {
+          position: absolute;
+          left: 50%;
+          top: 35.5%;
+          transform: translateX(-50%);
+          text-align: center;
+          width: 1400px;
+        }
+
+        #sm-line1,
+        #sm-line2 {
+          display: block;
+          font-size: 92px;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          line-height: 1.12;
+          opacity: 0;
+          filter: blur(10px);
+        }
+
+        #sm-line1 {
+          color: var(--color-ink, #ededec);
+        }
+
+        #sm-line2 {
+          color: var(--color-muted, #8a8a88);
+        }
+
+        #sm-sub {
+          position: absolute;
+          left: 50%;
+          top: 61%;
+          transform: translateX(-50%) translateY(14px);
+          width: 1080px;
+          text-align: center;
+          color: var(--color-ink, #ededec);
+          font-size: 32px;
+          font-weight: 400;
+          line-height: 1.45;
+          opacity: 0;
+        }
+      </style>
+
+      <div id="root" data-composition-id="scene-manifesto" data-width="1920" data-height="1080">
+        <div id="sm-stage" class="clip" data-start="0" data-duration="8.65" data-track-index="0">
+          <div id="sm-glow"></div>
+          <div id="sm-label" data-layout-allow-overflow>YAJA &middot; V3.1 &middot; ANDROID</div>
+          <div id="sm-headline">
+            <span id="sm-line1">A blank page</span>
+            <span id="sm-line2">when you need one.</span>
+          </div>
+          <div id="sm-sub">
+            No streaks, no reminders, no features fighting for your attention.
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          // Hero glow breathes gently with the track's real measured RMS per
+          // window (computed offline from assets/music/happy-beats...vol-9,
+          // see brag-plan.md) -- not a runtime fetch, just baked keyframes.
+          // Segments are back-to-back (no two overlap) and keep something
+          // moving through the whole subhead hold so the frame never sits
+          // dead for more than ~1s at a stretch.
+          tl.to("#sm-glow", { opacity: 0.22, duration: 1.0, ease: "sine.inOut" }, 0.0);
+          tl.to("#sm-glow", { opacity: 0.3, duration: 1.4, ease: "sine.inOut" }, 1.6); // headline hold, rms 0.288
+          tl.to("#sm-glow", { opacity: 0.4, duration: 1.4, ease: "sine.inOut" }, 4.1); // subhead hold, rms 0.351
+          tl.to("#sm-glow", { opacity: 0.36, duration: 2.3, ease: "sine.inOut" }, 5.5);
+          tl.to("#sm-glow", { opacity: 0.34, duration: 0.5, ease: "sine.inOut" }, 7.8);
+
+          tl.fromTo(
+            "#sm-label",
+            { opacity: 0, filter: "blur(6px)" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" },
+            0.45,
+          );
+
+          tl.fromTo(
+            "#sm-line1",
+            { opacity: 0, filter: "blur(10px)" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" },
+            0.85,
+          );
+          tl.fromTo(
+            "#sm-line2",
+            { opacity: 0, filter: "blur(10px)" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" },
+            1.2,
+          );
+
+          tl.fromTo(
+            "#sm-sub",
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+            4.1,
+          );
+
+          // Whip-out: scene whips off to the left with directional blur,
+          // mirrored by scene-capture's whip-in at its own t=0.
+          // beat-locked: 8.475s (cue 8.44s, strong_beat, within 0.04s)
+          tl.to(
+            "#sm-stage",
+            { x: -160, filter: "blur(16px)", duration: 0.35, ease: "power4.in" },
+            8.3,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["scene-manifesto"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </template>
+  </body>
+</html>
