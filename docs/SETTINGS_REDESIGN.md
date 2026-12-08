@@ -53,3 +53,12 @@ Connected-row paths are cached and tap feedback is clipped to each row's corners
 Validation: debug and instrumentation APK builds passed; **142 JVM tests and 21 device tests passed**. Device checks cover every primary settings category, secondary configuration controls, actual preference round trips in an isolated namespace, navigation limits, conditional controls, import busy states, complex search destinations, Save/Cancel, and saved-state restoration. Screenshots were inspected for Appearance, journaling, navigation, privacy, language, data, secondary controls, help and the color panel.
 
 The audit did not run import, restore, storage migration, biometric enrollment or external Tasker execution against the user's data. Those flows retain their existing implementations; action dispatch, dependencies, persistence, and the existing import/parser and backup codec tests were checked. Test PINs and preferences used a separate namespace and were removed after the run.
+
+
+## Appearance consolidation
+
+Appearance now has three connected groups instead of five: **Style** (theme, colors and app icon), **Text & display** (font, text scales, compact layout and interface size), and **Layout & motion** (capture-button placement and animations). App icon and motion no longer create standalone sections. Conditional font controls remain beside their parent setting.
+
+The Colors panel also places color source, intensity and background tint in one connected list. Intensity and tint use the existing Save/Cancel choice editor; palette previews and personal theme tools remain available. Preference keys, search identifiers and destinations are unchanged.
+
+Consolidation validation: debug and instrumentation builds passed, all 142 JVM tests passed, and both targeted Appearance device checks passed, including font sizing, capture-button placement, animation selection, color-panel search, and tint saving. The updated layout was visually inspected on the connected phone.

@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mj.yaja.R
-import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.data.CalendarDensityPreference
 import com.mj.yaja.data.DateKeywordEntry
 import com.mj.yaja.data.DateOrderPreference
@@ -324,28 +323,4 @@ internal fun LanguageRegionSection(
     }
 
     Spacer(Modifier.height(32.dp))
-}
-
-@Composable
-internal fun MotionSettingsSection(
-    animationPreference: AnimationPreference,
-    onAnimationPreferenceChange: (AnimationPreference) -> Unit
-) {
-    SettingsGroupHeading(stringResource(R.string.settings_journal_motion))
-    SettingsConnectedGroup {
-        PreferenceChoiceRow(
-            title = R.string.settings_journal_animations_title,
-            subtitle = R.string.settings_journal_animations_subtitle,
-            options = remember {
-                listOf(
-                    R.string.settings_journal_animations_full to AnimationPreference.FULL,
-                    R.string.settings_journal_animations_reduced to AnimationPreference.REDUCED,
-                    R.string.settings_journal_animations_off to AnimationPreference.OFF
-                )
-            },
-            selected = animationPreference,
-            onSelected = onAnimationPreferenceChange,
-
-        )
-    }
 }

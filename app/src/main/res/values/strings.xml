@@ -1693,4 +1693,7 @@
     <string name="settings_group_text_privacy">Text privacy &amp; transparency</string>
     <string name="settings_group_maintenance">Maintenance &amp; recovery</string>
     <string name="settings_review_insights_summary">Post-write review, people, places and keyword matching</string>
+    <string name="settings_appearance_style_group">Style</string>
+    <string name="settings_appearance_text_display_group">Text &amp; display</string>
+    <string name="settings_appearance_layout_motion_group">Layout &amp; motion</string>
 </resources>

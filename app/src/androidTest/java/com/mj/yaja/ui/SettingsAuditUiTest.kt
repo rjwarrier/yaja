@@ -93,6 +93,7 @@ class SettingsAuditUiTest {
 
     @Test fun appearanceControlsAndDependentFontSettings() {
         show { AppearanceContent() }
+        screenshot("appearance-top")
         // Font has a group label as well as a row title; select its clickable ancestor.
         compose.onAllNodesWithText(context.getString(R.string.settings_font)).onLast().performScrollTo().performClick()
         compose.onNodeWithText(context.getString(R.string.settings_font_mono)).performClick(); save()
@@ -102,7 +103,10 @@ class SettingsAuditUiTest {
         compose.onNodeWithText(context.getString(R.string.settings_size_larger)).performClick(); save()
         compose.onAllNodesWithText(context.getString(R.string.settings_layout_label)).onLast().performScrollTo().performClick()
         compose.onNodeWithText(context.getString(R.string.settings_fab_side_left_short)).performClick(); save()
+        tap(R.string.settings_journal_animations_title)
+        compose.onNodeWithText(context.getString(R.string.settings_journal_animations_reduced)).performClick(); save()
         compose.runOnIdle {
+            assertEquals(AnimationPreference.REDUCED, journal.animationPreference)
             assertEquals(AppFontFamily.MONO, appearance.appFontFamily)
             assertEquals(600, appearance.monoFontWeight)
             assertEquals(FontScalePreference.LARGER, appearance.dataFontScalePreference)
@@ -115,6 +119,9 @@ class SettingsAuditUiTest {
         show { SettingsSearchFocus(SettingsSearchEntryId.BACKGROUND_TINT.name) { AppearanceContent() } }
         compose.waitUntil(5000) { compose.onAllNodesWithText(context.getString(R.string.settings_background_tint_title)).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(context.getString(R.string.settings_background_tint_title)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.settings_background_tint_title)).performClick()
+        compose.onNodeWithText(context.getString(R.string.settings_background_tint_rich)).performClick(); save()
+        compose.runOnIdle { assertEquals(BackgroundTintLevel.RICH, appearance.backgroundTintLevel) }
         val bitmap = compose.onAllNodes(hasScrollAction()).onLast().captureToImage().asAndroidBitmap()
         File(context.getExternalFilesDir(null), "settings-audit-color-panel.png").outputStream().use {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
@@ -292,6 +299,8 @@ class SettingsAuditUiTest {
 
     @Composable private fun AppearanceContent() {
         AppearanceSection(
+            animationPreference = journal.animationPreference,
+            onAnimationPreferenceChange = { journal = journal.copy(animationPreference = it) },
             smallDisplay = appearance.smallDisplay,
             onSmallDisplayChange = { appearance = appearance.copy(smallDisplay = it) },
             themePreference = appearance.themePreference,

@@ -46,7 +46,7 @@ fun AppearanceSettingsScreen(
         onNavigateBack: () -> Unit
 ) {
         val context = LocalContext.current
-        val journalUiState by viewModel.journalExperienceSettingsUiState.collectAsStateWithLifecycle()
+        val animationPreference by viewModel.animationPreference.collectAsStateWithLifecycle()
 
         val uiState by viewModel.appearanceSettingsUiState.collectAsStateWithLifecycle()
         var selectedAppIcon by remember { mutableStateOf(AppIconManager.getSelectedIcon(context)) }
@@ -88,6 +88,8 @@ fun AppearanceSettingsScreen(
                                         .verticalScroll(scrollState)
                         ) {
                                 AppearanceSection(
+                                        animationPreference = animationPreference,
+                                        onAnimationPreferenceChange = viewModel::setAnimationPreference,
                                         smallDisplay = uiState.smallDisplay,
                                         onSmallDisplayChange = viewModel::setSmallDisplay,
                                         themePreference = uiState.themePreference,
@@ -152,10 +154,6 @@ fun AppearanceSettingsScreen(
                                         onFollowUiFontScaleChanged = { viewModel.setFollowUiFontScale(it) },
                                         selectedAppIcon = selectedAppIcon,
                                         onAppIconSelected = { icon -> pendingAppIcon = icon }
-                                )
-                                MotionSettingsSection(
-                                        animationPreference = journalUiState.animationPreference,
-                                        onAnimationPreferenceChange = viewModel::setAnimationPreference
                                 )
                                 androidx.compose.foundation.layout.Spacer(Modifier.size(32.dp))
                         }
