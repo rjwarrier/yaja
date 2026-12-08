@@ -16,12 +16,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Restore
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -29,8 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -81,7 +77,7 @@ fun VersionHistorySettingsScreen(
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
                         stringResource(R.string.version_history_title),
@@ -96,7 +92,7 @@ fun VersionHistorySettingsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
             )
@@ -108,78 +104,13 @@ fun VersionHistorySettingsScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 12.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            ElevatedCard(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.elevatedCardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-                shape = MaterialTheme.shapes.large
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Security,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(30.dp)
-                    )
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.version_history_keep_copies_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.version_history_keep_copies_subtitle),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = enabled,
-                        onCheckedChange = { viewModel.setVersionHistoryEnabled(it) }
-                    )
-                }
-            }
-
-            HistorySliderCard(
-                icon = Icons.Rounded.History,
-                title = stringResource(R.string.version_history_versions_kept_title),
-                subtitle = pluralStringResource(
-                    R.plurals.version_history_versions_kept_subtitle,
-                    maxVersions,
-                    maxVersions
-                ),
-                value = maxVersions.toFloat(),
-                valueRange = 1f..10f,
-                steps = 8,
-                valueLabel = "$maxVersions",
-                onValueChange = { viewModel.setVersionHistoryMaxVersions(it.roundToInt()) }
-            )
-
-            HistorySliderCard(
-                icon = Icons.Rounded.Storage,
-                title = stringResource(R.string.version_history_retention_title),
-                subtitle = pluralStringResource(
-                    R.plurals.version_history_retention_subtitle,
-                    retentionDays,
-                    retentionDays
-                ),
-                value = retentionDays.toFloat(),
-                valueRange = 2f..30f,
-                steps = 27,
-                valueLabel = "$retentionDays days",
-                onValueChange = { viewModel.setVersionHistoryRetentionDays(it.roundToInt()) }
+            VersionHistoryPreferences(
+                enabled = enabled, onEnabledChange = viewModel::setVersionHistoryEnabled,
+                maxVersions = maxVersions, onMaxVersionsChange = viewModel::setVersionHistoryMaxVersions,
+                retentionDays = retentionDays, onRetentionDaysChange = viewModel::setVersionHistoryRetentionDays
             )
 
             Text(
@@ -216,61 +147,27 @@ fun VersionHistorySettingsScreen(
 }
 
 @Composable
-private fun HistorySliderCard(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    title: String,
-    subtitle: String,
-    value: Float,
-    valueRange: ClosedFloatingPointRange<Float>,
-    steps: Int,
-    valueLabel: String,
-    onValueChange: (Float) -> Unit
+internal fun VersionHistoryPreferences(
+    enabled: Boolean, onEnabledChange: (Boolean) -> Unit,
+    maxVersions: Int, onMaxVersionsChange: (Int) -> Unit,
+    retentionDays: Int, onRetentionDaysChange: (Int) -> Unit
 ) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.large
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(28.dp)
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Text(
-                    text = valueLabel,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            Slider(
-                value = value,
-                onValueChange = onValueChange,
-                valueRange = valueRange,
-                steps = steps
-            )
+    val context = androidx.compose.ui.platform.LocalContext.current
+    SettingsGroupHeading(stringResource(R.string.version_history_title))
+    SettingsConnectedGroup {
+        PreferencesSwitchRow(title = stringResource(R.string.version_history_keep_copies_title),
+            subtitle = stringResource(R.string.version_history_keep_copies_subtitle),
+            checked = enabled, onCheckedChange = onEnabledChange)
+        if (enabled) {
+            SettingsSliderRow(title = stringResource(R.string.version_history_versions_kept_title),
+                summary = pluralStringResource(R.plurals.version_history_versions_kept_subtitle, maxVersions, maxVersions),
+                value = maxVersions.toFloat(), range = 1f..10f, steps = 8,
+                onSave = { onMaxVersionsChange(it.roundToInt()) }, format = { it.roundToInt().toString() })
+            SettingsSliderRow(title = stringResource(R.string.version_history_retention_title),
+                summary = pluralStringResource(R.plurals.version_history_retention_subtitle, retentionDays, retentionDays),
+                value = retentionDays.toFloat(), range = 2f..30f, steps = 27,
+                onSave = { onRetentionDaysChange(it.roundToInt()) },
+                format = { context.resources.getQuantityString(R.plurals.version_history_retention_subtitle, it.roundToInt(), it.roundToInt()) })
         }
     }
 }

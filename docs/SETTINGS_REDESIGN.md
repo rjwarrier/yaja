@@ -18,7 +18,7 @@ Settings home explicitly orders purposes in `SettingsStructure`: Journaling, Per
 | Personalization / Appearance | Theme | System, Light, Dark, Amoled | Choice / selected theme | Existing preference retained |
 | Personalization / Appearance | Colors | System/custom source; palette; intensity; background tint; preview; personal theme slots, names, hue, saturation, brightness and accent style | Dedicated panel with live previews | Custom palette, preview and personal editor keep their existing visibility rules; edits keep existing live-save behavior |
 | Personalization / Appearance | Font | Family; mono weight; custom font import, replace and clear | Choice / selected family; existing font editors | Mono and custom controls appear only for the selected family; clear retains existing behavior |
-| Personalization / Appearance | Display & text | Small display; UI size; UI font size; follow UI font scale; journal text size | Switches, choices and existing text preview editor | Separate journal text scale appears only when not following UI; saved scale enums unchanged |
+| Personalization / Appearance | Display & text | Small display; UI size; UI font size; follow UI font scale; journal text size | Switches, choices and focused text-size editor | Separate journal text scale appears only when not following UI; saved scale enums unchanged |
 | Personalization / Appearance | Layout | Capture button side | Existing placement control / selected side | Existing preference retained |
 | Personalization / Appearance | App icon | Icon choice | Choice / selected icon followed by existing confirmation | Cancel does not change the icon; existing launcher update behavior preserved |
 | Personalization / Appearance | Motion | Animation level | Choice / Full, Reduced or Off | Moved from Journal experience; same preference key |
@@ -31,7 +31,7 @@ Settings home explicitly orders purposes in `SettingsStructure`: Journaling, Per
 | Data & privacy / Data & recovery | Export | Export Obsidian vault | Existing export action | Existing export behavior retained |
 | Data & privacy / Data & recovery | Index | Rebuild tools | Existing dedicated maintenance page | Existing rebuild behavior retained |
 | Data & privacy / Data & recovery | Import | Day One; Journalistic; Markdown folder; import information | Source rows / existing progress, cancel, result and error states | Existing import launchers, cancellation and storage target retained |
-| Data & privacy / Data & recovery | Maintenance & recovery | Swipe to rebuild index; large journal safe mode; show onboarding next launch; version history and history enable switch | Existing toggles and history page | Moved below ordinary storage and backup tasks; existing state and callbacks retained |
+| Data & privacy / Data & recovery | Maintenance & recovery | Swipe to rebuild index; large journal safe mode; show onboarding next launch; version-history configuration page | Existing toggles and history navigation | Moved below ordinary storage and backup tasks; existing state and callbacks retained |
 | Data & privacy / Advanced & integrations | Integrations | Tasker; shortcodes | Dedicated configuration pages | Existing access permissions and shortcodes retained |
 | Help & app / Help & about Yaja | Support & app information | Help, guides, app log, app version, other apps, GitHub and sharing | Existing links and actions | Existing destinations and actions retained |
 
@@ -40,3 +40,16 @@ The redesign adds no global or category reset action. Existing reset/clear actio
 Visual contract: 12 dp page inset, 20 dp outer row corners, 3 dp inner corners, 2 dp row gaps, 24 dp between group headings, category-only colored icon circles, text-only section headings, current values below choice titles, and full-row switch semantics.
 
 Validation: debug APK and instrumentation APK built successfully; all 141 JVM unit tests passed; four device UI checks passed (choice Save/Cancel, whole-row switch semantics, category reachability, and 320 dp layout with 1.3× text scale). Synthetic previews avoid reading or changing personal journal content.
+
+
+## Full settings audit — 8 December 2026
+
+The follow-up audit fixes missing search coverage and directs version-history, Tasker, app-log and shortcode searches to their configuration pages. Appearance now groups related controls together; redundant layouts were removed. Version-history, Tasker and app-log controls use the same accessible switches and focused numeric editors. History settings have a single primary home.
+
+Pending storage and app-icon confirmations, shortcode edits and keyword drafts survive recreation. Hidden dependent values are retained. Numeric editors constrain draft values to their supported range and save only on confirmation. Storage-changing actions and new imports are disabled during an active import or storage migration. Storage labels and backup timestamps follow the app language and locale.
+
+Connected-row paths are cached and tap feedback is clipped to each row's corners. Large text and narrow layouts were checked in synthetic 320 dp pages at 1.3× font scale. Help and Shortcodes show Back when opened from settings, while retaining drawer navigation when opened as primary destinations.
+
+Validation: debug and instrumentation APK builds passed; **142 JVM tests and 21 device tests passed**. Device checks cover every primary settings category, secondary configuration controls, actual preference round trips in an isolated namespace, navigation limits, conditional controls, import busy states, complex search destinations, Save/Cancel, and saved-state restoration. Screenshots were inspected for Appearance, journaling, navigation, privacy, language, data, secondary controls, help and the color panel.
+
+The audit did not run import, restore, storage migration, biometric enrollment or external Tasker execution against the user's data. Those flows retain their existing implementations; action dispatch, dependencies, persistence, and the existing import/parser and backup codec tests were checked. Test PINs and preferences used a separate namespace and were removed after the run.

@@ -52,7 +52,31 @@ internal enum class SettingsSearchEntryId {
     TASKER,
     SHORTCODES,
     HELP_ABOUT,
-    APP_LOG
+    APP_LOG,
+    DEFAULT_SCREEN,
+    CALENDAR_DENSITY,
+    HEADER_STATS,
+    PREVIEW_LENGTH,
+    ADAPTIVE_NAVIGATION,
+    PANEL_LABELS,
+    DATA_FONT_SIZE,
+    FOLLOW_UI_FONT_SIZE,
+    MONO_WEIGHT,
+    CUSTOM_FONT,
+    APP_ICON,
+    CAPTURE_SIDE,
+    COLOR_INTENSITY,
+    BACKGROUND_TINT,
+    BACKUP_REMINDER,
+    OBSIDIAN_EXPORT,
+    SWIPE_REBUILD,
+    SAFE_MODE,
+    ONBOARDING,
+    VERSIONS_KEPT,
+    VERSION_RETENTION,
+    TASKER_ACCESS,
+    TASKER_EVENTS,
+    TASKER_TEXT,
 }
 
 internal enum class SettingsDestinationId {
@@ -65,7 +89,12 @@ internal enum class SettingsDestinationId {
     NAVIGATION_GESTURES,
     PRIVACY_SECURITY,
     PRIVACY_DASHBOARD,
-    DATA_RECOVERY
+    DATA_RECOVERY,
+    VERSION_HISTORY,
+    TASKER_CONFIGURATION,
+    REBUILD_TOOLS,
+    APP_LOG_CONFIGURATION,
+    SHORTCODES_CONFIGURATION
 }
 
 internal sealed interface SettingsSearchAction {
@@ -90,6 +119,30 @@ internal data class LocalizedSettingsSearchEntry(
 
 internal object SettingsSearchRegistry {
     val entries: List<SettingsSearchEntry> = listOf(
+        entry(SettingsSearchEntryId.DEFAULT_SCREEN, R.string.settings_default_screen_title, R.string.settings_section_journal_experience, "home today startup", destination = SettingsDestinationId.JOURNAL_EXPERIENCE),
+        entry(SettingsSearchEntryId.CALENDAR_DENSITY, R.string.settings_calendar_density_title, R.string.settings_section_journal_experience, "compact dense grid", destination = SettingsDestinationId.JOURNAL_EXPERIENCE),
+        entry(SettingsSearchEntryId.HEADER_STATS, R.string.settings_journal_day_header_counts_title, R.string.settings_section_journal_experience, "day header statistics counts", destination = SettingsDestinationId.JOURNAL_EXPERIENCE),
+        entry(SettingsSearchEntryId.PREVIEW_LENGTH, R.string.settings_journal_char_limit_title, R.string.settings_section_journal_experience, "preview truncate character limit", destination = SettingsDestinationId.JOURNAL_EXPERIENCE),
+        entry(SettingsSearchEntryId.ADAPTIVE_NAVIGATION, R.string.settings_adaptive_bottom_nav_title, R.string.settings_section_navigation_gestures, "adaptive navigation", destination = SettingsDestinationId.NAVIGATION_GESTURES),
+        entry(SettingsSearchEntryId.PANEL_LABELS, R.string.settings_show_labels_bottom_panel_title, R.string.settings_section_navigation_gestures, "panel labels", destination = SettingsDestinationId.NAVIGATION_GESTURES),
+        entry(SettingsSearchEntryId.DATA_FONT_SIZE, R.string.settings_data_font_size_label, R.string.settings_appearance, "journal content text size", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.FOLLOW_UI_FONT_SIZE, R.string.settings_follow_ui_font_scale_label, R.string.settings_appearance, "follow same text scale", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.MONO_WEIGHT, R.string.settings_mono_weight_title, R.string.settings_appearance, "mono font weight bold", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.CUSTOM_FONT, R.string.settings_choose_font_file, R.string.settings_appearance, "import ttf otf custom font", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.APP_ICON, R.string.settings_app_icon_label, R.string.settings_appearance, "launcher app icon", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.CAPTURE_SIDE, R.string.settings_layout_label, R.string.settings_appearance, "capture fab left right", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.COLOR_INTENSITY, R.string.settings_color_intensity_title, R.string.settings_appearance, "vivid muted colors intensity", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.BACKGROUND_TINT, R.string.settings_background_tint_title, R.string.settings_appearance, "background tint clean soft rich", destination = SettingsDestinationId.APPEARANCE),
+        entry(SettingsSearchEntryId.BACKUP_REMINDER, R.string.settings_backup_reminder_age_label, R.string.settings_data_recovery_title, "backup reminder days interval", destination = SettingsDestinationId.DATA_RECOVERY),
+        entry(SettingsSearchEntryId.OBSIDIAN_EXPORT, R.string.settings_obsidian_export_title, R.string.settings_data_recovery_title, "obsidian export vault", destination = SettingsDestinationId.DATA_RECOVERY),
+        entry(SettingsSearchEntryId.SWIPE_REBUILD, R.string.settings_swipe_rebuild_index, R.string.settings_data_recovery_title, "swipe rebuild index sync", destination = SettingsDestinationId.DATA_RECOVERY),
+        entry(SettingsSearchEntryId.SAFE_MODE, R.string.settings_large_journal_safe_mode_title, R.string.settings_data_recovery_title, "large journal safe mode", destination = SettingsDestinationId.DATA_RECOVERY),
+        entry(SettingsSearchEntryId.ONBOARDING, R.string.settings_onboarding_next_launch_title, R.string.settings_data_recovery_title, "onboarding tutorial next launch", destination = SettingsDestinationId.DATA_RECOVERY),
+        entry(SettingsSearchEntryId.VERSIONS_KEPT, R.string.version_history_versions_kept_title, R.string.version_history_title, "history versions kept copies", destination = SettingsDestinationId.VERSION_HISTORY),
+        entry(SettingsSearchEntryId.VERSION_RETENTION, R.string.version_history_retention_title, R.string.version_history_title, "history retention days", destination = SettingsDestinationId.VERSION_HISTORY),
+        entry(SettingsSearchEntryId.TASKER_ACCESS, R.string.tasker_screen_allow_add_entry_title, R.string.settings_tasker_integration_title, "tasker entry access", destination = SettingsDestinationId.TASKER_CONFIGURATION),
+        entry(SettingsSearchEntryId.TASKER_EVENTS, R.string.tasker_screen_allow_events_title, R.string.settings_tasker_integration_title, "tasker events automation", destination = SettingsDestinationId.TASKER_CONFIGURATION),
+        entry(SettingsSearchEntryId.TASKER_TEXT, R.string.tasker_screen_include_text_title, R.string.settings_tasker_integration_title, "tasker share text privacy", destination = SettingsDestinationId.TASKER_CONFIGURATION),
         entry(SettingsSearchEntryId.THEME, R.string.settings_theme, R.string.settings_appearance, "light", "dark", "amoled", "system", destination = SettingsDestinationId.APPEARANCE),
         entry(SettingsSearchEntryId.COLORS, R.string.settings_colors_label, R.string.settings_appearance, "material you", "custom", "palette", destination = SettingsDestinationId.APPEARANCE),
         entry(SettingsSearchEntryId.PERSONAL_THEMES, R.string.settings_personal_themes_title, R.string.settings_appearance, "personal", "theme slots", "generated accents", destination = SettingsDestinationId.APPEARANCE),
@@ -131,13 +184,15 @@ internal object SettingsSearchRegistry {
         entry(SettingsSearchEntryId.BACKUP, R.string.settings_backup, R.string.settings_data_recovery_title, "backup now", "backup reminder", destination = SettingsDestinationId.DATA_RECOVERY),
         entry(SettingsSearchEntryId.RESTORE_BACKUP, R.string.settings_restore_button, R.string.settings_data_recovery_title, "restore zip", destination = SettingsDestinationId.DATA_RECOVERY),
         entry(SettingsSearchEntryId.IMPORT, R.string.settings_import_label, R.string.settings_data_recovery_title, "day one", "journalistic", destination = SettingsDestinationId.DATA_RECOVERY),
-        entry(SettingsSearchEntryId.REBUILD_CACHE, R.string.rebuild_tools_title, R.string.settings_data_recovery_title, "refresh cache", "rebuild", destination = SettingsDestinationId.DATA_RECOVERY),
-        entry(SettingsSearchEntryId.VERSION_HISTORY, R.string.settings_version_history_title, R.string.settings_data_recovery_title, "snapshots", "history", destination = SettingsDestinationId.DATA_RECOVERY),
-        entry(SettingsSearchEntryId.TASKER, R.string.settings_tasker_integration_title, R.string.settings_advanced_integrations_title, "tasker integration", "automation", destination = SettingsDestinationId.ADVANCED_INTEGRATIONS),
-        entry(SettingsSearchEntryId.SHORTCODES, R.string.shortcodes_title, R.string.settings_advanced_integrations_title, "snippets", "text expansion", destination = SettingsDestinationId.ADVANCED_INTEGRATIONS),
+        entry(SettingsSearchEntryId.REBUILD_CACHE, R.string.rebuild_tools_title, R.string.settings_data_recovery_title, "refresh cache", "rebuild", destination = SettingsDestinationId.REBUILD_TOOLS),
+        entry(SettingsSearchEntryId.VERSION_HISTORY, R.string.settings_version_history_title, R.string.settings_data_recovery_title, "snapshots", "history", destination = SettingsDestinationId.VERSION_HISTORY),
+        entry(SettingsSearchEntryId.TASKER, R.string.settings_tasker_integration_title, R.string.settings_advanced_integrations_title, "tasker integration", "automation", destination = SettingsDestinationId.TASKER_CONFIGURATION),
+        entry(SettingsSearchEntryId.SHORTCODES, R.string.shortcodes_title, R.string.settings_advanced_integrations_title, "snippets", "text expansion", destination = SettingsDestinationId.SHORTCODES_CONFIGURATION),
         entry(SettingsSearchEntryId.HELP_ABOUT, R.string.nav_help, R.string.nav_help, "help", "about", "faq", destination = SettingsDestinationId.HELP_ABOUT),
-        entry(SettingsSearchEntryId.APP_LOG, R.string.settings_app_log_title, R.string.nav_help, "logs", "crash", destination = SettingsDestinationId.HELP_ABOUT)
+        entry(SettingsSearchEntryId.APP_LOG, R.string.settings_app_log_title, R.string.nav_help, "logs", "crash", "retention", "days", "cleanup", destination = SettingsDestinationId.APP_LOG_CONFIGURATION)
     )
+
+    val entriesByName: Map<String, SettingsSearchEntry> = entries.associateBy { it.id.name }
 
     private fun entry(
         id: SettingsSearchEntryId,

@@ -5,7 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Rect
@@ -20,12 +20,13 @@ import androidx.compose.ui.unit.dp
 internal fun SettingsConnectedGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val color = MaterialTheme.colorScheme.surfaceContainerLow
     var bounds by remember { mutableStateOf(emptyList<Rect>()) }
-    Layout(content = content, modifier = modifier.fillMaxWidth().drawBehind {
-        bounds.forEachIndexed { index, rect ->
+    Layout(content = content, modifier = modifier.fillMaxWidth().drawWithCache {
+        val paths = bounds.mapIndexed { index, rect ->
             val top = CornerRadius(if (index == 0) 20.dp.toPx() else 3.dp.toPx())
             val bottom = CornerRadius(if (index == bounds.lastIndex) 20.dp.toPx() else 3.dp.toPx())
-            drawPath(Path().apply { addRoundRect(RoundRect(rect, top, top, bottom, bottom)) }, color)
+            Path().apply { addRoundRect(RoundRect(rect, top, top, bottom, bottom)) }
         }
+        onDrawBehind { paths.forEach { drawPath(it, color) } }
     }) { measurables, constraints ->
         val children = measurables.map { it.measure(constraints.copy(minHeight = 0)) }
         val gap = 2.dp.roundToPx()
@@ -39,9 +40,18 @@ internal fun SettingsConnectedGroup(modifier: Modifier = Modifier, content: @Com
         val height = (y - if (rows.isEmpty()) 0 else gap).coerceAtLeast(0)
         layout(constraints.maxWidth, height) {
             var top = 0
+            var rowIndex = 0
             children.forEach { child ->
-                child.placeRelative(0, top)
-                if (child.height > 0) top += child.height + gap
+                val topCorner = if (rowIndex == 0) 20.dp else 3.dp
+                val bottomCorner = if (rowIndex == rows.lastIndex) 20.dp else 3.dp
+                child.placeRelativeWithLayer(0, top) {
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(topCorner, topCorner, bottomCorner, bottomCorner)
+                    clip = true
+                }
+                if (child.height > 0) {
+                    top += child.height + gap
+                    rowIndex++
+                }
             }
         }
     }

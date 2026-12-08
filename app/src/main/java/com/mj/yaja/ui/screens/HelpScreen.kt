@@ -6,23 +6,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.EventRepeat
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Swipe
-import androidx.compose.material.icons.rounded.Timeline
-import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -48,10 +37,11 @@ import com.mj.yaja.ui.design.AppScreenReveal
 @Composable
 fun HelpScreen(
     onOpenDrawer: () -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    showBackButton: Boolean = false
 ) {
     val entranceTriggered = rememberAppEntrance()
-    var expandedSection by remember { mutableStateOf<String?>(null) }
+    var expandedSection by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     val helpSections = defaultHelpSections()
     val onboardingCards = defaultHelpOnboardingCards()
     val groupedHelpSections = remember(helpSections) {
@@ -73,10 +63,17 @@ fun HelpScreen(
                     )
                 },
                 navigationIcon = {
+                    if (showBackButton) {
+                        androidx.compose.material3.IconButton(onClick = onNavigateBack) {
+                            androidx.compose.material3.Icon(Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = stringResource(R.string.action_back))
+                        }
+                    } else {
                     com.mj.yaja.ui.components.AnimatedMenuButton(
                         onClick = onOpenDrawer,
                         modifier = Modifier.padding(start = 8.dp)
                     )
+                    }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,

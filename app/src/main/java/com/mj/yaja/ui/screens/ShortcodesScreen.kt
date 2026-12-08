@@ -56,12 +56,15 @@ import kotlinx.coroutines.launch
 fun ShortcodesScreen(
         viewModel: JournalViewModel,
         onOpenDrawer: () -> Unit,
-        onNavigateBack: () -> Unit
+        onNavigateBack: () -> Unit,
+        showBackButton: Boolean = false
 ) {
     val customShortcodes by viewModel.customShortcodes.collectAsStateWithLifecycle()
-    var showAddShortcodeDialog by remember { mutableStateOf(false) }
-    var editingShortcode by remember { mutableStateOf<Pair<String, String>?>(null) }
-    var showHelpDialog by remember { mutableStateOf(false) }
+    var showAddShortcodeDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var editingCode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var editingValue by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    val editingShortcode = editingCode?.let { it to editingValue }
+    var showHelpDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val fabPlacement by viewModel.fabPlacement.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -120,6 +123,7 @@ fun ShortcodesScreen(
             topBar = {
                 ShortcodesTopBar(
                         onOpenDrawer = onOpenDrawer,
+                        onNavigateBack = if (showBackButton) onNavigateBack else null,
                         onImport = {
                                 importLauncher.launch(
                                         arrayOf(
@@ -156,7 +160,7 @@ fun ShortcodesScreen(
                 customShortcodes = customShortcodes,
                 entranceTriggered = entranceTriggered,
                 paddingValues = paddingValues,
-                onEdit = { code, value -> editingShortcode = Pair(code, value) },
+                onEdit = { code, value -> editingCode = code; editingValue = value },
                 onDelete = { code -> viewModel.removeCustomShortcode(code) },
             )
         }
@@ -167,7 +171,7 @@ fun ShortcodesScreen(
                 showHelpDialog = showHelpDialog,
                 onDismissEdit = {
                         showAddShortcodeDialog = false
-                        editingShortcode = null
+                        editingCode = null
                 },
                 onConfirmEdit = { code, value ->
                         val originalCode = editingShortcode?.first
@@ -176,7 +180,7 @@ fun ShortcodesScreen(
                         }
                         viewModel.setCustomShortcode(code, value)
                         showAddShortcodeDialog = false
-                        editingShortcode = null
+                        editingCode = null
                 },
                 onDismissHelp = { showHelpDialog = false }
         )
@@ -320,11 +324,11 @@ fun ShortcodeEditDialog(
         onDismiss: () -> Unit,
         onConfirm: (String, String) -> Unit
 ) {
-    var code by remember(initialCode) { mutableStateOf(initialCode) }
-    var value by remember(initialValue) { mutableStateOf(TextFieldValue(initialValue)) }
+    var code by androidx.compose.runtime.saveable.rememberSaveable(initialCode) { mutableStateOf(initialCode) }
+    var value by androidx.compose.runtime.saveable.rememberSaveable(initialValue, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(initialValue)) }
     // While true the expansion is still the generated scaffold, so it keeps tracking the code.
     // The first hand edit hands ownership to the user and stops the regeneration for good.
-    var scaffolded by remember(initialValue) { mutableStateOf(initialValue.isEmpty()) }
+    var scaffolded by androidx.compose.runtime.saveable.rememberSaveable(initialValue) { mutableStateOf(initialValue.isEmpty()) }
     val expansionFocus = remember { FocusRequester() }
 
     AlertDialog(

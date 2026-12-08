@@ -25,7 +25,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -37,10 +36,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mj.yaja.R
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.ui.viewmodel.JournalViewModel
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,22 +48,15 @@ fun DataRecoverySettingsScreen(
         val context = LocalContext.current
         val uiState by viewModel.dataRecoverySettingsUiState.collectAsStateWithLifecycle()
 
-        val formattedBackupDate =
-                remember(uiState.lastBackupTimestamp) {
-                        if (uiState.lastBackupTimestamp == 0L) {
-                                "Never"
-                        } else {
-                                val instant = Instant.ofEpochMilli(uiState.lastBackupTimestamp)
-                                val dateTime =
-                                        LocalDateTime.ofInstant(instant, ZoneId.systemDefault())
-                                val formatter =
-                                        DateTimeFormatter.ofPattern("dd-MMM-yy HH:mm 'hrs'")
-                                dateTime.format(formatter)
-                        }
-                }
+        val formattedBackupDate = if (uiState.lastBackupTimestamp == 0L) {
+                stringResource(R.string.settings_backup_never)
+        } else {
+                java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+                        .format(java.util.Date(uiState.lastBackupTimestamp))
+        }
 
-        var pendingUriString by remember { mutableStateOf<String?>(null) }
-        var showDialog by remember { mutableStateOf(false) }
+        var pendingUriString by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+        var showDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
         val confirmLocationChange = { uriString: String? ->
                 pendingUriString = uriString
                 showDialog = true
@@ -189,16 +177,10 @@ fun DataRecoverySettingsScreen(
                                 DataAndStorageSection(
                                         storageLocationText =
                                                 if (uiState.storageUri == null) {
-                                                        "App Internal Storage (Default)"
+                                                        stringResource(R.string.settings_storage_internal_default)
                                                 } else {
-                                                        "Custom Folder:\n" +
-                                                                (
-                                                                        uiState.storageUri
-                                                                                ?.toUri()
-                                                                                ?.path
-                                                                                ?.substringAfterLast(":")
-                                                                                ?: ""
-                                                                )
+                                                        stringResource(R.string.settings_storage_custom_folder,
+                                                            uiState.storageUri?.toUri()?.path?.substringAfterLast(":").orEmpty())
                                                 },
                                         hasCustomStorage = uiState.storageUri != null,
                                         storageMigrationInProgress = uiState.storageMigrationInProgress,
@@ -231,10 +213,6 @@ fun DataRecoverySettingsScreen(
                                         onShowOnboardingNextLaunchChange = {
                                                 viewModel.setShowOnboardingNextLaunch(it)
                                         },
-                                        versionHistoryEnabled = uiState.versionHistoryEnabled,
-                                        onVersionHistoryEnabledChange = {
-                                                viewModel.setVersionHistoryEnabled(it)
-                                        },
                                         onNavigateToVersionHistory = onNavigateToVersionHistory,
                                         importState = uiState.importState,
                                         onLaunchDayOneImport = {
@@ -264,17 +242,17 @@ fun DataRecoverySettingsScreen(
         if (showDialog) {
                 val destName =
                         if (pendingUriString == null) {
-                                "App Internal Storage"
+                                stringResource(R.string.settings_storage_internal)
                         } else {
                                 pendingUriString?.toUri()?.path?.substringAfterLast(":")
-                                        ?: "the new folder"
+                                        ?: stringResource(R.string.settings_storage_new_folder_fallback)
                         }
                 val currentName =
                         if (uiState.storageUri == null) {
-                                "App Internal Storage"
+                                stringResource(R.string.settings_storage_internal)
                         } else {
                                 uiState.storageUri?.toUri()?.path?.substringAfterLast(":")
-                                        ?: "the current folder"
+                                        ?: stringResource(R.string.settings_storage_current_folder_fallback)
                         }
 
                 AlertDialog(

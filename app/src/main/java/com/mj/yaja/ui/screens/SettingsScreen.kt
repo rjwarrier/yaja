@@ -110,6 +110,11 @@ internal fun SettingsScreen(
                                         SettingsDestinationId.REVIEW_INSIGHTS -> onNavigateToReviewInsights()
                                         SettingsDestinationId.ADVANCED_INTEGRATIONS -> onNavigateToAdvancedIntegrations()
                                         SettingsDestinationId.HELP_ABOUT -> onNavigateToHelpAbout()
+                                        SettingsDestinationId.VERSION_HISTORY -> onNavigateToVersionHistory()
+                                        SettingsDestinationId.TASKER_CONFIGURATION -> onNavigateToTaskerIntegration()
+                                        SettingsDestinationId.REBUILD_TOOLS -> onNavigateToRebuildCache()
+                                        SettingsDestinationId.APP_LOG_CONFIGURATION -> onNavigateToAppLog()
+                                        SettingsDestinationId.SHORTCODES_CONFIGURATION -> onNavigateToShortcodes()
                                 }
                         }
                 }

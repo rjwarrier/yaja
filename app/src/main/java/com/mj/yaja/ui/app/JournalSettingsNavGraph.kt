@@ -1,6 +1,5 @@
 package com.mj.yaja.ui.app
 
-import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
@@ -115,6 +114,11 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                                         SettingsDestinationId.REVIEW_INSIGHTS -> Route.ReviewInsightsSettings.path
                                         SettingsDestinationId.ADVANCED_INTEGRATIONS -> Route.AdvancedIntegrationsSettings.path
                                         SettingsDestinationId.HELP_ABOUT -> Route.HelpAboutSettings.path
+                                        SettingsDestinationId.VERSION_HISTORY -> Route.VersionHistory.path
+                                        SettingsDestinationId.TASKER_CONFIGURATION -> Route.TaskerIntegration.path
+                                        SettingsDestinationId.REBUILD_TOOLS -> Route.RebuildCache.path
+                                        SettingsDestinationId.APP_LOG_CONFIGURATION -> Route.AppLog.path
+                                        SettingsDestinationId.SHORTCODES_CONFIGURATION -> Route.Shortcodes.path
                                 }
                                 navController.navigate(route)
                                 navController.currentBackStackEntry?.savedStateHandle?.set("settings_target", target)
@@ -330,17 +334,21 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                         onNavigateBack = { navController.popBackStack() }
                 )
         }
-        composable(Route.RebuildCache.path) {
-                RebuildCacheScreen(
+        composable(Route.RebuildCache.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        RebuildCacheScreen(
                         viewModel = viewModel,
                         onNavigateBack = { navController.popBackStack() }
-                )
+                        )
+                }
         }
-        composable(Route.VersionHistory.path) {
-                VersionHistorySettingsScreen(
+        composable(Route.VersionHistory.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        VersionHistorySettingsScreen(
                         viewModel = viewModel,
                         onNavigateBack = { navController.popBackStack() }
-                )
+                        )
+                }
         }
         composable(Route.VersionSnapshots.path) {
                 VersionSnapshotsScreen(
@@ -352,12 +360,16 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                 ShortcodesScreen(
                         viewModel = viewModel,
                         onOpenDrawer = onOpenDrawer,
+                        showBackButton = navController.previousBackStackEntry?.destination?.route in
+                            setOf(Route.Settings.path, Route.AdvancedIntegrationsSettings.path, Route.HelpAboutSettings.path),
                         onNavigateBack = { navController.popBackStack() }
                 )
         }
         composable(Route.Help.path) {
                 HelpScreen(
                         onOpenDrawer = onOpenDrawer,
+                        showBackButton = navController.previousBackStackEntry?.destination?.route in
+                            setOf(Route.Settings.path, Route.AdvancedIntegrationsSettings.path, Route.HelpAboutSettings.path),
                         onNavigateBack = { navController.popBackStack() }
                 )
         }
@@ -367,10 +379,12 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                         onNavigateBack = { navController.popBackStack() }
                 )
         }
-        composable(Route.TaskerIntegration.path) {
-                TaskerIntegrationScreen(
+        composable(Route.TaskerIntegration.path) { entry ->
+                SettingsSearchFocus(entry.savedStateHandle.get<String>("settings_target")) {
+                        TaskerIntegrationScreen(
                         viewModel = viewModel,
                         onNavigateBack = { navController.popBackStack() }
-                )
+                        )
+                }
         }
 }

@@ -22,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +50,7 @@ fun AppearanceSettingsScreen(
 
         val uiState by viewModel.appearanceSettingsUiState.collectAsStateWithLifecycle()
         var selectedAppIcon by remember { mutableStateOf(AppIconManager.getSelectedIcon(context)) }
-        var pendingAppIcon by remember { mutableStateOf<AppIcon?>(null) }
+        var pendingAppIcon by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<AppIcon?>(null) }
 
         // Font files come through with inconsistent MIME types across file managers,
         // so accept everything and validate the bytes after picking.
@@ -60,7 +59,6 @@ fun AppearanceSettingsScreen(
         ) { uri -> if (uri != null) viewModel.setCustomFontFromUri(uri, context) }
 
         val scrollState = rememberScrollState()
-
 
         Scaffold(
                 topBar = {
@@ -89,21 +87,9 @@ fun AppearanceSettingsScreen(
                                         .padding(horizontal = 12.dp)
                                         .verticalScroll(scrollState)
                         ) {
-                                androidx.compose.material3.ElevatedCard(
-                                        colors = androidx.compose.material3.CardDefaults.elevatedCardColors(
-                                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                                        ),
-                                        elevation = androidx.compose.material3.CardDefaults.elevatedCardElevation(defaultElevation = 0.dp)
-                                ) {
-                                        PreferencesSwitchRow(
-                                                title = stringResource(R.string.settings_small_display),
-                                                subtitle = stringResource(R.string.settings_small_display_subtitle),
-                                                checked = uiState.smallDisplay,
-                                                onCheckedChange = viewModel::setSmallDisplay
-                                        )
-                                }
-                                androidx.compose.foundation.layout.Spacer(Modifier.size(16.dp))
                                 AppearanceSection(
+                                        smallDisplay = uiState.smallDisplay,
+                                        onSmallDisplayChange = viewModel::setSmallDisplay,
                                         themePreference = uiState.themePreference,
                                         onThemeSelected = { viewModel.setThemePreference(it) },
                                         colorSource = uiState.colorSource,

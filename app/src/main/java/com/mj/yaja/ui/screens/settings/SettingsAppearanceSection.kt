@@ -1,69 +1,43 @@
 package com.mj.yaja.ui.screens
 
 import com.mj.yaja.ui.theme.LocalSmallDisplay
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mj.yaja.R
 import com.mj.yaja.data.AppFontFamily
 import com.mj.yaja.data.BackgroundTintLevel
@@ -77,7 +51,6 @@ import com.mj.yaja.data.PersonalThemeSlot
 import com.mj.yaja.data.ThemeColorIntensity
 import com.mj.yaja.data.ThemePreference
 import com.mj.yaja.ui.theme.YajaCustomPalettes
-import com.mj.yaja.ui.theme.customFontFamily
 import com.mj.yaja.ui.theme.customPaletteSpec
 import com.mj.yaja.ui.theme.hsvColor
 import com.mj.yaja.ui.theme.personalThemeSpec
@@ -95,12 +68,6 @@ import com.mj.yaja.ui.design.enterOrNone
 import com.mj.yaja.ui.design.exitOrNone
 import com.mj.yaja.ui.design.expressivePressMotion
 import com.mj.yaja.ui.design.tweenSpec
-import com.mj.yaja.ui.design.floatSpring
-import com.mj.yaja.ui.design.dpSpring
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 
 private val AppearanceCardColorDark = Color(0xFF141414)
 private val AppearanceCardColorAltDark = Color(0xFF171F27)
@@ -157,39 +124,35 @@ fun AppearanceSection(
     followUiFontScale: Boolean,
     onFollowUiFontScaleChanged: (Boolean) -> Unit,
     selectedAppIcon: com.mj.yaja.ui.theme.AppIcon,
-    onAppIconSelected: (com.mj.yaja.ui.theme.AppIcon) -> Unit
+    onAppIconSelected: (com.mj.yaja.ui.theme.AppIcon) -> Unit,
+    smallDisplay: Boolean = false,
+    onSmallDisplayChange: (Boolean) -> Unit = {}
 ) {
     val panelColors = appearancePanelColors()
     val activePersonalThemeSlot =
         personalThemeSlots.firstOrNull { it.slotId == activePersonalThemeSlotId }
             ?: personalThemeSlots.firstOrNull()
 
-    SectionLabel(stringResource(R.string.settings_theme))
-
+    val animationPreference = LocalAnimationPreference.current
+    SettingsGroupHeading(stringResource(R.string.settings_theme))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(
-            title = R.string.settings_theme, subtitle = R.string.settings_theme,
+        PreferenceChoiceRow(title = R.string.settings_theme, subtitle = R.string.settings_theme,
             options = listOf(R.string.settings_theme_system to ThemePreference.SYSTEM,
                 R.string.settings_theme_light to ThemePreference.LIGHT,
                 R.string.settings_theme_dark to ThemePreference.DARK,
                 R.string.settings_theme_amoled to ThemePreference.AMOLED),
-            selected = themePreference, onSelected = onThemeSelected
-        )
-    }
-    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
-    SectionLabel(stringResource(R.string.settings_colors_label))
-    val animationPreference = LocalAnimationPreference.current
-    SettingsConnectedGroup {
+            selected = themePreference, onSelected = onThemeSelected)
         SettingsConfigurationRow(
             title = stringResource(R.string.settings_colors_label),
-            summary = stringResource(if (colorSource == ColorSource.CUSTOM) R.string.settings_font_custom else R.string.settings_theme_system)
+            summary = stringResource(if (colorSource == ColorSource.CUSTOM) R.string.settings_font_custom else R.string.settings_color_source_material_you),
+            searchEntries = setOf(SettingsSearchEntryId.PERSONAL_THEMES, SettingsSearchEntryId.COLOR_INTENSITY, SettingsSearchEntryId.BACKGROUND_TINT)
         ) {
-            SourceToggleRow(
-                selected = colorSource,
-                panelColors = panelColors,
-                onSelected = onColorSourceSelected
-            )
-
+            SettingsConnectedGroup {
+                PreferenceChoiceRow(title = R.string.settings_colors_label, subtitle = R.string.settings_colors_label,
+                    options = listOf(R.string.settings_color_source_material_you to ColorSource.MATERIAL_YOU,
+                        R.string.settings_font_custom to ColorSource.CUSTOM),
+                    selected = colorSource, onSelected = onColorSourceSelected)
+            }
 
             AnimatedVisibility(
                 visible = true,
@@ -301,384 +264,57 @@ fun AppearanceSection(
 
         }
     }
-
-    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
-    SectionLabel(stringResource(R.string.settings_font))
-
+    SettingsGroupHeading(stringResource(R.string.settings_font))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(
-            title = R.string.settings_font, subtitle = R.string.settings_font,
+        PreferenceChoiceRow(title = R.string.settings_font, subtitle = R.string.settings_font,
             options = listOf(R.string.settings_font_sans to AppFontFamily.SANS_SERIF,
                 R.string.settings_font_serif to AppFontFamily.SERIF,
                 R.string.settings_font_mono to AppFontFamily.MONO,
                 R.string.settings_font_custom to AppFontFamily.CUSTOM),
-            selected = appFontFamily, onSelected = onFontFamilySelected
-        )
-    }
-
-    AnimatedVisibility(
-        visible = appFontFamily == AppFontFamily.MONO,
-        enter = animationPreference.enterOrNone(
-            expandVertically(animationSpec = animationPreference.tweenSpec(320)) +
-                fadeIn(animationSpec = animationPreference.tweenSpec(240))
-        ),
-        exit = animationPreference.exitOrNone(
-            shrinkVertically(animationSpec = animationPreference.tweenSpec(260)) +
-                fadeOut(animationSpec = animationPreference.tweenSpec(180))
-        )
-    ) {
-        Column {
-            Spacer(modifier = Modifier.height(16.dp))
-            MonoWeightCard(
-                monoFontWeight = monoFontWeight,
-                panelColors = panelColors,
-                onMonoFontWeightChange = onMonoFontWeightChange
-            )
+            selected = appFontFamily, onSelected = onFontFamilySelected)
+        if (appFontFamily == AppFontFamily.MONO) SettingsSliderRow(
+            title = stringResource(R.string.settings_mono_weight_title),
+            summary = stringResource(R.string.settings_mono_weight_title), value = monoFontWeight.toFloat(),
+            range = MONO_WEIGHT_SLIDER_MIN..MONO_WEIGHT_SLIDER_MAX, steps = 13,
+            onSave = { onMonoFontWeightChange((it / MONO_WEIGHT_SLIDER_STEP).roundToInt() * MONO_WEIGHT_SLIDER_STEP) },
+            format = { it.roundToInt().toString() })
+        if (appFontFamily == AppFontFamily.CUSTOM) {
+            SettingsActionRow(title = stringResource(R.string.settings_choose_font_file),
+                summary = customFontName ?: stringResource(R.string.settings_custom_font_desc), onClick = onPickCustomFont)
+            if (customFontName != null) SettingsActionRow(title = stringResource(R.string.action_remove), onClick = onClearCustomFont)
         }
-    }
-
-    AnimatedVisibility(
-        visible = appFontFamily == AppFontFamily.CUSTOM,
-        enter = animationPreference.enterOrNone(
-            expandVertically(animationSpec = animationPreference.tweenSpec(320)) +
-                fadeIn(animationSpec = animationPreference.tweenSpec(240))
-        ),
-        exit = animationPreference.exitOrNone(
-            shrinkVertically(animationSpec = animationPreference.tweenSpec(260)) +
-                fadeOut(animationSpec = animationPreference.tweenSpec(180))
-        )
-    ) {
-        Column {
-            Spacer(modifier = Modifier.height(16.dp))
-            CustomFontCard(
-                customFontName = customFontName,
-                panelColors = panelColors,
-                onPickCustomFont = onPickCustomFont,
-                onClearCustomFont = onClearCustomFont
-            )
-        }
-    }
-
-    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
-    SectionLabel(stringResource(R.string.settings_ui_size_label))
-    SettingsConnectedGroup {
-        PreferenceChoiceRow(title = R.string.settings_ui_size_label, subtitle = R.string.settings_ui_size_label,
-            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small,
-                R.string.settings_size_default, R.string.settings_size_large, R.string.settings_size_larger)
-                .zip(UiScalePreference.entries),
-            selected = uiScalePreference, onSelected = onUiScaleSelected)
-    }
-
-    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
-    SectionLabel(stringResource(R.string.settings_ui_font_size_label))
-    SettingsConnectedGroup {
         PreferenceChoiceRow(title = R.string.settings_ui_font_size_label, subtitle = R.string.settings_ui_font_size_label,
-            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small,
-                R.string.settings_size_default, R.string.settings_size_large, R.string.settings_size_larger)
-                .zip(FontScalePreference.entries),
+            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small, R.string.settings_size_default,
+                R.string.settings_size_large, R.string.settings_size_larger).zip(FontScalePreference.entries),
             selected = fontScalePreference, onSelected = onFontScaleSelected)
+        PreferencesSwitchRow(title = stringResource(R.string.settings_follow_ui_font_scale_label),
+            subtitle = stringResource(R.string.settings_data_font_size_label), checked = followUiFontScale,
+            onCheckedChange = onFollowUiFontScaleChanged)
+        if (!followUiFontScale) PreferenceChoiceRow(title = R.string.settings_data_font_size_label, subtitle = R.string.settings_data_font_size_label,
+            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small, R.string.settings_size_default,
+                R.string.settings_size_large, R.string.settings_size_larger).zip(FontScalePreference.entries),
+            selected = dataFontScalePreference, onSelected = onDataFontScaleSelected)
     }
-
-    Spacer(modifier = Modifier.height(16.dp))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onFollowUiFontScaleChanged(!followUiFontScale) }
-            .padding(vertical = 8.dp, horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(
-            text = stringResource(R.string.settings_follow_ui_font_scale_label),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f)
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Switch(
-            checked = followUiFontScale,
-            onCheckedChange = onFollowUiFontScaleChanged
-        )
-    }
-
-    AnimatedVisibility(
-        visible = !followUiFontScale,
-        enter = expandVertically() + fadeIn(),
-        exit = shrinkVertically() + fadeOut()
-    ) {
-        Column {
-            Spacer(modifier = Modifier.height(16.dp))
-            SectionLabel(stringResource(R.string.settings_data_font_size_label))
-            FontScaleCard(
-                fontScalePreference = dataFontScalePreference,
-                panelColors = panelColors,
-                onFontScaleSelected = onDataFontScaleSelected
-            )
-        }
-    }
-
-    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
-    SectionLabel(stringResource(R.string.settings_layout_label))
-    Text(
-        text = stringResource(R.string.settings_layout_desc),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
-    )
-    FabPlacementCard(
-        fabPlacement = fabPlacement,
-        panelColors = panelColors,
-        onFabPlacementSelected = onFabPlacementSelected
-    )
-
-    Spacer(modifier = Modifier.height(if (LocalSmallDisplay.current) 16.dp else 24.dp))
-    SectionLabel(stringResource(R.string.settings_app_icon_label))
-    Text(
-        text = stringResource(R.string.settings_app_icon_desc),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 6.dp, bottom = 10.dp)
-    )
+    SettingsGroupHeading(stringResource(R.string.settings_ui_size_label))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(title = R.string.settings_app_icon_label,
-            subtitle = R.string.settings_app_icon_desc,
+        PreferencesSwitchRow(title = stringResource(R.string.settings_small_display),
+            subtitle = stringResource(R.string.settings_small_display_subtitle),
+            checked = smallDisplay, onCheckedChange = onSmallDisplayChange)
+        PreferenceChoiceRow(title = R.string.settings_ui_size_label, subtitle = R.string.settings_ui_size_label,
+            options = listOf(R.string.settings_size_smaller, R.string.settings_size_small, R.string.settings_size_default,
+                R.string.settings_size_large, R.string.settings_size_larger).zip(UiScalePreference.entries),
+            selected = uiScalePreference, onSelected = onUiScaleSelected)
+        PreferenceChoiceRow(title = R.string.settings_layout_label, subtitle = R.string.settings_layout_desc,
+            options = listOf(R.string.settings_fab_side_left_short to FabPlacement.LEFT, R.string.settings_fab_side_right_short to FabPlacement.RIGHT),
+            selected = fabPlacement, onSelected = onFabPlacementSelected)
+    }
+    SettingsGroupHeading(stringResource(R.string.settings_app_icon_label))
+    SettingsConnectedGroup {
+        PreferenceChoiceRow(title = R.string.settings_app_icon_label, subtitle = R.string.settings_app_icon_desc,
             options = com.mj.yaja.ui.theme.AppIcon.entries.map { it.labelRes to it },
             selected = selectedAppIcon, onSelected = onAppIconSelected)
     }
-
-    Spacer(modifier = Modifier.height(46.dp))
-}
-
-@Composable
-private fun AppIconCard(
-    modifier: Modifier = Modifier,
-    iconRes: Int,
-    label: String,
-    isSelected: Boolean,
-    panelColors: AppearancePanelColors,
-    onClick: () -> Unit
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val cardColor =
-        if (isSelected) MaterialTheme.colorScheme.primaryContainer else panelColors.cardAlt
-
-    ElevatedCard(
-        onClick = onClick,
-        modifier = modifier.expressivePressMotion(interactionSource, pressedScale = 0.94f),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.elevatedCardColors(containerColor = cardColor),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        interactionSource = interactionSource
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(
-                painter = painterResource(id = iconRes),
-                contentDescription = label,
-                modifier = Modifier.size(48.dp),
-                colorFilter = if (isSelected) {
-                    ColorFilter.tint(MaterialTheme.colorScheme.onPrimaryContainer)
-                } else {
-                    null
-                }
-            )
-        }
-    }
-}
-
-@Composable
-private fun SectionLabel(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.settingsSearchAnchor(text).padding(start = 6.dp, bottom = 8.dp)
-    )
-}
-
-@Composable
-private fun ThemeModeCard(
-    modifier: Modifier = Modifier,
-    label: String,
-    themePreference: ThemePreference,
-    isSelected: Boolean,
-    panelColors: AppearancePanelColors,
-    onClick: () -> Unit
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val selectedContainer = MaterialTheme.colorScheme.primaryContainer
-    val selectedText = MaterialTheme.colorScheme.onPrimaryContainer
-    val cardColor =
-        if (isSelected) selectedContainer else panelColors.cardAlt
-    val circleBrush =
-        when (themePreference) {
-            ThemePreference.SYSTEM ->
-                Brush.linearGradient(listOf(Color(0xFFECECEC), Color(0xFF636363)))
-            ThemePreference.LIGHT ->
-                Brush.linearGradient(listOf(Color(0xFFF7F7F8), Color(0xFFEDEEF1)))
-            ThemePreference.DARK ->
-                Brush.linearGradient(listOf(Color(0xFF24272B), Color(0xFF1A1C1F)))
-            ThemePreference.AMOLED ->
-                Brush.linearGradient(listOf(Color(0xFF020202), Color(0xFF171717)))
-        }
-
-    ElevatedCard(
-        onClick = onClick,
-        modifier = modifier
-            .height(122.dp)
-            .expressivePressMotion(interactionSource, pressedScale = 0.94f),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.elevatedCardColors(containerColor = cardColor),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        interactionSource = interactionSource
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 14.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .size(48.dp)
-                    .background(circleBrush, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                if (isSelected) {
-                    Icon(
-                        imageVector = Icons.Rounded.Check,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                        tint =
-                            when (themePreference) {
-                                ThemePreference.LIGHT,
-                                ThemePreference.SYSTEM -> Color(0xFF101010)
-                                ThemePreference.DARK,
-                                ThemePreference.AMOLED -> Color.White
-                            }
-                    )
-                }
-            }
-            Text(
-                text = label,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = if (isSelected) selectedText else panelColors.primaryText,
-                modifier = Modifier.align(Alignment.BottomCenter)
-            )
-        }
-    }
-}
-
-@Composable
-private fun SourceToggleRow(
-    selected: ColorSource,
-    panelColors: AppearancePanelColors,
-    onSelected: (ColorSource) -> Unit
-) {
-    val animationPreference = LocalAnimationPreference.current
-
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(999.dp),
-        color = panelColors.cardAlt,
-        tonalElevation = 0.dp
-    ) {
-        BoxWithConstraints(modifier = Modifier.padding(4.dp)) {
-            val gap = 6.dp
-            val controlHeight = 44.dp
-            val slotWidth = (maxWidth - gap) / 2
-            val targetOffset = if (selected == ColorSource.MATERIAL_YOU) 0.dp else slotWidth + gap
-            val pillOffset by animateDpAsState(
-                targetValue = targetOffset,
-                animationSpec = animationPreference.dpSpring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMedium
-                ),
-                label = "toggle_pill_offset"
-            )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(controlHeight)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .offset(x = pillOffset)
-                        .width(slotWidth)
-                        .fillMaxHeight()
-                        .background(
-                            MaterialTheme.colorScheme.primary,
-                            RoundedCornerShape(999.dp)
-                        )
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalArrangement = Arrangement.spacedBy(gap)
-                ) {
-                    SourceToggleChip(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        label = stringResource(R.string.settings_color_source_material_you),
-                        selected = selected == ColorSource.MATERIAL_YOU,
-                        panelColors = panelColors,
-                        onClick = { onSelected(ColorSource.MATERIAL_YOU) }
-                    )
-                    SourceToggleChip(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        label = stringResource(R.string.settings_font_custom),
-                        selected = selected == ColorSource.CUSTOM,
-                        panelColors = panelColors,
-                        onClick = { onSelected(ColorSource.CUSTOM) }
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SourceToggleChip(
-    modifier: Modifier = Modifier,
-    label: String,
-    selected: Boolean,
-    panelColors: AppearancePanelColors,
-    onClick: () -> Unit
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val selectedText = MaterialTheme.colorScheme.onPrimary
-    val animationPreference = LocalAnimationPreference.current
-
-    val textColor by animateColorAsState(
-        targetValue = if (selected) selectedText else panelColors.primaryText,
-        animationSpec = animationPreference.tweenSpec(250),
-        label = "chip_text_color"
-    )
-
-    Box(
-        modifier = modifier
-            .clickable(
-                interactionSource = interactionSource,
-                indication = androidx.compose.foundation.LocalIndication.current,
-                onClick = onClick
-            )
-            .expressivePressMotion(interactionSource, pressedScale = 0.94f)
-            .padding(horizontal = 18.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleMedium,
-            color = textColor
-        )
-    }
+    Spacer(Modifier.height(24.dp))
 }
 
 @Composable
@@ -771,6 +407,7 @@ private fun PaletteCard(
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun <T> LabeledDiscreteSlider(
     title: String,
@@ -786,7 +423,7 @@ private fun <T> LabeledDiscreteSlider(
     val sliderActiveTick = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f)
     val sliderInactiveTick = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().settingsSearchAnchor(title),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.elevatedCardColors(
             containerColor = panelColors.cardAlt
@@ -796,11 +433,7 @@ private fun <T> LabeledDiscreteSlider(
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleLarge,
@@ -815,7 +448,10 @@ private fun <T> LabeledDiscreteSlider(
             Spacer(modifier = Modifier.height(12.dp))
             Slider(
                 value = selectedIndex.toFloat(),
-                onValueChange = { onSelectIndex(it.roundToInt().coerceIn(0, options.lastIndex)) },
+                onValueChange = {
+                    val index = it.roundToInt().coerceIn(0, options.lastIndex)
+                    if (index != selectedIndex) onSelectIndex(index)
+                },
                 valueRange = 0f..options.lastIndex.toFloat(),
                 steps = (options.size - 2).coerceAtLeast(0),
                 colors = SliderDefaults.colors(
@@ -826,9 +462,10 @@ private fun <T> LabeledDiscreteSlider(
                     inactiveTickColor = sliderInactiveTick
                 )
             )
-            Row(
+            androidx.compose.foundation.layout.FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 options.forEach { option ->
                     Text(
@@ -843,58 +480,7 @@ private fun <T> LabeledDiscreteSlider(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun FabPlacementCard(
-    fabPlacement: FabPlacement,
-    panelColors: AppearancePanelColors,
-    onFabPlacementSelected: (FabPlacement) -> Unit
-) {
-    val options = listOf(
-        FabPlacement.LEFT to stringResource(R.string.settings_fab_side_left_short),
-        FabPlacement.RIGHT to stringResource(R.string.settings_fab_side_right_short)
-    )
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, (placement, label) ->
-            val selected = fabPlacement == placement
-            val icon =
-                if (placement == FabPlacement.LEFT) {
-                    Icons.AutoMirrored.Rounded.KeyboardArrowLeft
-                } else {
-                    Icons.AutoMirrored.Rounded.KeyboardArrowRight
-                }
-            SegmentedButton(
-                selected = selected,
-                onClick = { onFabPlacementSelected(placement) },
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = index,
-                    count = options.size
-                ),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    inactiveContainerColor = panelColors.cardAlt,
-                    inactiveContentColor = panelColors.primaryText
-                ),
-                icon = {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                },
-                label = {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            )
-        }
-    }
-}
-
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun ThemePreviewCard(
     palette: CustomPalette,
@@ -957,7 +543,7 @@ private fun ThemePreviewCard(
                 }
             }
             Spacer(modifier = Modifier.height(18.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PreviewChip(stringResource(R.string.settings_preview_chip_chip), secondary)
                 PreviewChip(stringResource(R.string.settings_preview_chip_accent), tertiary)
                 PreviewChip(stringResource(R.string.settings_preview_chip_fab), accent, darkText = true)
@@ -972,6 +558,7 @@ private fun ThemePreviewCard(
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun PersonalThemesEditor(
     slots: List<PersonalThemeSlot>,
@@ -991,7 +578,7 @@ private fun PersonalThemesEditor(
     val mainColor = hsvColor(activeSlot.hue, activeSlot.saturation, activeSlot.brightness)
 
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().settingsSearchAnchor(stringResource(R.string.settings_personal_themes_title)),
         shape = RoundedCornerShape(30.dp),
         colors = CardDefaults.elevatedCardColors(containerColor = panelColors.cardAlt),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp)
@@ -1003,13 +590,13 @@ private fun PersonalThemesEditor(
                 color = panelColors.primaryText
             )
             Spacer(modifier = Modifier.height(14.dp))
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 slots.sortedBy { it.slotId }.forEach { slot ->
                     PersonalThemeSlotCard(
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                         slot = slot,
                         selected = slot.slotId == activeSlot.slotId,
                         panelColors = panelColors,
@@ -1118,7 +705,7 @@ private fun PersonalThemesEditor(
                 color = panelColors.secondaryText
             )
             Spacer(modifier = Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 spec.preview.forEachIndexed { index, color ->
                     PreviewChip(
                         label = when (index) {
@@ -1150,7 +737,7 @@ private fun PersonalThemeSlotCard(
     ElevatedCard(
         onClick = onClick,
         modifier = modifier
-            .height(80.dp)
+            .heightIn(min = 72.dp)
             .expressivePressMotion(interactionSource, pressedScale = 0.93f),
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.elevatedCardColors(
@@ -1160,7 +747,7 @@ private fun PersonalThemeSlotCard(
         interactionSource = interactionSource
     ) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -1171,6 +758,7 @@ private fun PersonalThemeSlotCard(
             )
             Text(
                 text = slot.name,
+                modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleSmall,
                 color = if (selected) selectedText else panelColors.primaryText
             )
@@ -1190,10 +778,7 @@ private fun PersonalColorSlider(
     val sliderInactive = MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)
     val sliderActiveTick = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f)
     val sliderInactiveTick = MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = label,
             style = MaterialTheme.typography.titleSmall,
@@ -1213,7 +798,7 @@ private fun PersonalColorSlider(
                 activeTickColor = sliderActiveTick,
                 inactiveTickColor = sliderInactiveTick
             ),
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
@@ -1275,341 +860,6 @@ private fun PreviewChip(
 private const val MONO_WEIGHT_SLIDER_MIN = 100f
 private const val MONO_WEIGHT_SLIDER_MAX = 800f
 private const val MONO_WEIGHT_SLIDER_STEP = 50
-
-@Composable
-private fun MonoWeightCard(
-    monoFontWeight: Int,
-    panelColors: AppearancePanelColors,
-    onMonoFontWeightChange: (Int) -> Unit
-) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = panelColors.cardAlt
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.settings_mono_weight_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(R.string.settings_mono_weight_value, monoWeightLabel(monoFontWeight), monoFontWeight),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-
-            Slider(
-                value = monoFontWeight.toFloat(),
-                onValueChange = { value ->
-                    val snapped =
-                        (value / MONO_WEIGHT_SLIDER_STEP).roundToInt() * MONO_WEIGHT_SLIDER_STEP
-                    if (snapped != monoFontWeight) onMonoFontWeightChange(snapped)
-                },
-                valueRange = MONO_WEIGHT_SLIDER_MIN..MONO_WEIGHT_SLIDER_MAX,
-                steps = ((MONO_WEIGHT_SLIDER_MAX - MONO_WEIGHT_SLIDER_MIN) / MONO_WEIGHT_SLIDER_STEP)
-                    .roundToInt() - 1,
-                colors = SliderDefaults.colors(
-                    thumbColor = MaterialTheme.colorScheme.primary,
-                    activeTrackColor = MaterialTheme.colorScheme.primary,
-                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.4f),
-                    inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                )
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Aa",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Thin,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "Aa",
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun CustomFontCard(
-    customFontName: String?,
-    panelColors: AppearancePanelColors,
-    onPickCustomFont: () -> Unit,
-    onClearCustomFont: () -> Unit
-) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = panelColors.cardAlt
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = Icons.Rounded.TextFields,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.width(14.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = customFontName ?: stringResource(R.string.settings_no_font_selected),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = if (customFontName != null) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        }
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_custom_font_desc),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                if (customFontName != null) {
-                    OutlinedButton(
-                        onClick = onClearCustomFont,
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(R.string.action_remove)) }
-                }
-                FilledTonalButton(
-                    onClick = onPickCustomFont,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(
-                        if (customFontName != null) {
-                            stringResource(R.string.settings_font_replace)
-                        } else {
-                            stringResource(R.string.settings_choose_font_file)
-                        }
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun monoWeightLabel(weight: Int): String =
-    when ((weight + 50) / 100 * 100) {
-        100 -> stringResource(R.string.settings_mono_weight_thin)
-        200 -> stringResource(R.string.settings_mono_weight_extra_light)
-        300 -> stringResource(R.string.settings_mono_weight_light)
-        400 -> stringResource(R.string.settings_mono_weight_regular)
-        500 -> stringResource(R.string.settings_mono_weight_medium)
-        600 -> stringResource(R.string.settings_mono_weight_semi_bold)
-        700 -> stringResource(R.string.settings_mono_weight_bold)
-        else -> stringResource(R.string.settings_mono_weight_extra_bold)
-    }
-
-@Composable
-private fun FontScaleCard(
-    fontScalePreference: FontScalePreference,
-    panelColors: AppearancePanelColors,
-    onFontScaleSelected: (FontScalePreference) -> Unit
-) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = panelColors.cardAlt
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            val sliderValue = when (fontScalePreference) {
-                FontScalePreference.SMALLER -> 0f
-                FontScalePreference.SMALL -> 1f
-                FontScalePreference.NORMAL -> 2f
-                FontScalePreference.LARGE -> 3f
-                FontScalePreference.LARGER -> 4f
-            }
-
-            Slider(
-                value = sliderValue,
-                onValueChange = { value ->
-                    val preference = when (value.roundToInt()) {
-                        0 -> FontScalePreference.SMALLER
-                        1 -> FontScalePreference.SMALL
-                        2 -> FontScalePreference.NORMAL
-                        3 -> FontScalePreference.LARGE
-                        else -> FontScalePreference.LARGER
-                    }
-                    onFontScaleSelected(preference)
-                },
-                valueRange = 0f..4f,
-                steps = 3,
-                colors = SliderDefaults.colors(
-                    thumbColor = MaterialTheme.colorScheme.primary,
-                    activeTrackColor = MaterialTheme.colorScheme.primary,
-                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.4f),
-                    inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                )
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                listOf(
-                    FontScalePreference.SMALLER,
-                    FontScalePreference.SMALL,
-                    FontScalePreference.NORMAL,
-                    FontScalePreference.LARGE,
-                    FontScalePreference.LARGER
-                ).forEach { pref ->
-                    val isSelected = fontScalePreference == pref
-                    Text(
-                        text = "A",
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = (12 + (pref.scale * 8)).sp
-                        ),
-                        color = if (isSelected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        }
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** Preview square size at the neutral step, and how far each step is amplified from it. */
-private const val UI_SCALE_PREVIEW_BASE = 20f
-private const val UI_SCALE_PREVIEW_GAIN = 60f
-
-@Composable
-private fun UiScaleCard(
-    uiScalePreference: UiScalePreference,
-    panelColors: AppearancePanelColors,
-    onUiScaleSelected: (UiScalePreference) -> Unit
-) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = panelColors.cardAlt
-        ),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-        shape = MaterialTheme.shapes.medium
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            val steps = UiScalePreference.entries
-            val sliderValue = steps.indexOf(uiScalePreference).coerceAtLeast(0).toFloat()
-
-            Slider(
-                value = sliderValue,
-                onValueChange = { value ->
-                    onUiScaleSelected(steps[value.roundToInt().coerceIn(0, steps.lastIndex)])
-                },
-                valueRange = 0f..(steps.lastIndex).toFloat(),
-                // Slider rejects a negative step count, which a one-entry enum would give.
-                steps = (steps.size - 2).coerceAtLeast(0),
-                colors = SliderDefaults.colors(
-                    thumbColor = MaterialTheme.colorScheme.primary,
-                    activeTrackColor = MaterialTheme.colorScheme.primary,
-                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                    activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.4f),
-                    inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                )
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // The preview scales a shape rather than a glyph, since this slider moves
-                // layout rather than type. The scale difference between steps is only a
-                // few percent, so it is amplified here to stay legible as a preview.
-                steps.forEach { pref ->
-                    val isSelected = uiScalePreference == pref
-                    val previewSize =
-                        UI_SCALE_PREVIEW_BASE +
-                            (pref.scale - UiScalePreference.NORMAL.scale) * UI_SCALE_PREVIEW_GAIN
-                    Box(
-                        modifier = Modifier
-                            .size(previewSize.dp)
-                            .background(
-                                if (isSelected) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-                                },
-                                RoundedCornerShape(4.dp)
-                            )
-                    )
-                }
-            }
-        }
-    }
-}
 
 @Composable
 private fun ThemeColorIntensity.label(): String =

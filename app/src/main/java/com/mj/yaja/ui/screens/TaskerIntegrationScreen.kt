@@ -15,15 +15,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -50,7 +48,7 @@ fun TaskerIntegrationScreen(
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
                         stringResource(R.string.settings_tasker_integration_title),
@@ -83,47 +81,16 @@ fun TaskerIntegrationScreen(
                 .navigationBarsPadding()
                 .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp),
+                .padding(horizontal = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Spacer(modifier = Modifier.height(8.dp))
 
-            ElevatedCard(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.elevatedCardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                ),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    TaskerToggleRow(
-                        title = stringResource(R.string.tasker_screen_allow_add_entry_title),
-                        subtitle = stringResource(R.string.tasker_screen_allow_add_entry_subtitle),
-                        checked = allowTaskerAccess,
-                        onCheckedChange = { viewModel.setAllowTaskerAccess(it) }
-                    )
-
-                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-                    TaskerToggleRow(
-                        title = stringResource(R.string.tasker_screen_allow_events_title),
-                        subtitle = stringResource(R.string.tasker_screen_allow_events_subtitle),
-                        checked = allowTaskerEvents,
-                        onCheckedChange = { viewModel.setAllowTaskerEvents(it) }
-                    )
-
-                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
-
-                    TaskerToggleRow(
-                        title = stringResource(R.string.tasker_screen_include_text_title),
-                        subtitle = stringResource(R.string.tasker_screen_include_text_subtitle),
-                        checked = includeEntryTextInTaskerEvents,
-                        enabled = allowTaskerEvents,
-                        onCheckedChange = { viewModel.setIncludeEntryTextInTaskerEvents(it) }
-                    )
-                }
-            }
+            TaskerAccessPreferences(
+                allowTaskerAccess = allowTaskerAccess, onAllowTaskerAccessChange = viewModel::setAllowTaskerAccess,
+                allowTaskerEvents = allowTaskerEvents, onAllowTaskerEventsChange = viewModel::setAllowTaskerEvents,
+                includeEntryText = includeEntryTextInTaskerEvents, onIncludeEntryTextChange = viewModel::setIncludeEntryTextInTaskerEvents
+            )
 
             ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -178,41 +145,21 @@ fun TaskerIntegrationScreen(
 }
 
 @Composable
-private fun TaskerToggleRow(
-    title: String,
-    subtitle: String,
-    checked: Boolean,
-    enabled: Boolean = true,
-    onCheckedChange: (Boolean) -> Unit
+internal fun TaskerAccessPreferences(
+    allowTaskerAccess: Boolean, onAllowTaskerAccessChange: (Boolean) -> Unit,
+    allowTaskerEvents: Boolean, onAllowTaskerEventsChange: (Boolean) -> Unit,
+    includeEntryText: Boolean, onIncludeEntryTextChange: (Boolean) -> Unit
 ) {
-    androidx.compose.foundation.layout.Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = if (enabled) {
-                    MaterialTheme.colorScheme.onSurface
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                }
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Switch(
-            checked = checked,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
+    SettingsConnectedGroup {
+        PreferencesSwitchRow(title = stringResource(R.string.tasker_screen_allow_add_entry_title),
+            subtitle = stringResource(R.string.tasker_screen_allow_add_entry_subtitle),
+            checked = allowTaskerAccess, onCheckedChange = onAllowTaskerAccessChange)
+        PreferencesSwitchRow(title = stringResource(R.string.tasker_screen_allow_events_title),
+            subtitle = stringResource(R.string.tasker_screen_allow_events_subtitle),
+            checked = allowTaskerEvents, onCheckedChange = onAllowTaskerEventsChange)
+        if (allowTaskerEvents) PreferencesSwitchRow(title = stringResource(R.string.tasker_screen_include_text_title),
+            subtitle = stringResource(R.string.tasker_screen_include_text_subtitle),
+            checked = includeEntryText, onCheckedChange = onIncludeEntryTextChange)
     }
 }
 

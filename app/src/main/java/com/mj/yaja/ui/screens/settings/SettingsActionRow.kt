@@ -11,11 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun SettingsActionRow(title: String, summary: String? = null, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().settingsSearchAnchor(title).clickable(onClick = onClick).padding(16.dp),
+internal fun SettingsActionRow(title: String, summary: String? = null, onClick: () -> Unit, enabled: Boolean = true) {
+    Row(Modifier.fillMaxWidth().settingsSearchAnchor(title).clickable(enabled = enabled, onClick = onClick).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(title, style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.38f))
             if (summary != null) Text(summary, style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

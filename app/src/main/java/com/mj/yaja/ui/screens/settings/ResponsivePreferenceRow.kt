@@ -1,8 +1,6 @@
 package com.mj.yaja.ui.screens
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -16,53 +14,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mj.yaja.ui.theme.LocalSmallDisplay
-import com.mj.yaja.ui.theme.stackSettingsChoices
-
-/** Only measure constraints when Small Display actually needs width-dependent layout. */
-@Composable
-internal fun ResponsivePreferenceRow(label: @Composable () -> Unit, choices: @Composable () -> Unit) {
-    val smallDisplay = LocalSmallDisplay.current
-    val modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (smallDisplay) 10.dp else 14.dp)
-    val largeText = LocalDensity.current.fontScale > 1.15f
-    if (!smallDisplay || largeText) {
-        PreferenceRowContent(stacked = smallDisplay, modifier = modifier, label = label, choices = choices)
-    } else {
-        BoxWithConstraints(modifier) {
-            PreferenceRowContent(
-                stacked = stackSettingsChoices(true, maxWidth.value, LocalDensity.current.fontScale),
-                label = label,
-                choices = choices
-            )
-        }
-    }
-}
-
-@Composable
-private fun PreferenceRowContent(
-    stacked: Boolean,
-    modifier: Modifier = Modifier,
-    label: @Composable () -> Unit,
-    choices: @Composable () -> Unit
-) {
-    if (stacked) {
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            label()
-            Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) { choices() }
-        }
-    } else {
-        Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f)) { label() }
-            choices()
-        }
-    }
-}
 
 /** A readable current-value row with a focused, cancellable choice editor. */
 @Composable
@@ -72,7 +26,6 @@ internal fun <T> PreferenceChoiceRow(
     options: List<Pair<Int, T>>,
     selected: T,
     onSelected: (T) -> Unit,
-    optionPadding: Dp = 12.dp,
     enabled: (T) -> Boolean = { true }
 ) {
     var open by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
@@ -112,7 +65,9 @@ internal fun <T> PreferenceChoiceRow(
                 }
             },
             confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
+                androidx.compose.material3.TextButton(
+                    enabled = options.getOrNull(draftIndex)?.second?.let(enabled) == true,
+                    onClick = {
                     options.getOrNull(draftIndex)?.second?.takeIf(enabled)?.let(onSelected)
                     open = false
                 }) { Text(stringResource(com.mj.yaja.R.string.action_save)) }

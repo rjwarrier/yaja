@@ -17,14 +17,13 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -61,7 +60,7 @@ fun AppLogScreen(
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = { Text(stringResource(R.string.settings_app_log_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
@@ -95,7 +94,7 @@ fun AppLogScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
                     titleContentColor = MaterialTheme.colorScheme.primary
                 )
@@ -107,7 +106,7 @@ fun AppLogScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 18.dp, vertical = 12.dp)
+                .padding(horizontal = 12.dp, vertical = 12.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -135,22 +134,12 @@ fun AppLogScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text(
-                        text = pluralStringResource(
-                            R.plurals.app_log_retention_days,
-                            appLogRetentionDays,
-                            appLogRetentionDays
-                        ),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Slider(
-                        value = appLogRetentionDays.toFloat(),
-                        onValueChange = { value ->
-                            viewModel.setAppLogRetentionDays(value.toInt().coerceIn(1, 30))
-                        },
-                        valueRange = 1f..30f,
-                        steps = 28
+                    SettingsSliderRow(
+                        title = pluralStringResource(R.plurals.app_log_retention_days, appLogRetentionDays, appLogRetentionDays),
+                        summary = stringResource(R.string.app_log_retention_description),
+                        value = appLogRetentionDays.toFloat(), range = 1f..30f, steps = 28,
+                        onSave = { viewModel.setAppLogRetentionDays(it.toInt()) },
+                        format = { context.resources.getQuantityString(R.plurals.app_log_retention_days, it.toInt(), it.toInt()) }
                     )
                     Text(
                         text = stringResource(R.string.app_log_retention_description),

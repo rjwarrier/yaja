@@ -57,7 +57,7 @@ data class NavigationGesturesSettingsUiState(
 data class JournalExperienceSettingsUiState(
     val animationPreference: AnimationPreference = AnimationPreference.FULL,
     val isPreviewLimitEnabled: Boolean = false,
-    val previewLimitLength: Int = 280,
+    val previewLimitLength: Int = 200,
     val showTimestamps: Boolean = true,
     val allowFutureEntries: Boolean = true,
     val firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,

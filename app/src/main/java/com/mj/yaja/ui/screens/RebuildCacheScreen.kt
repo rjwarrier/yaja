@@ -61,7 +61,7 @@ fun RebuildCacheScreen(
     viewModel: JournalViewModel,
     onNavigateBack: () -> Unit
 ) {
-    var showFullRebuildWarning by remember { mutableStateOf(false) }
+    var showFullRebuildWarning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val fileManager = viewModel.fileManager
@@ -241,7 +241,7 @@ private fun DatabaseCacheStatusCard(
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
-            
+
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatusRow(label = stringResource(R.string.rebuild_database_storage_engine), value = stringResource(R.string.rebuild_database_storage_engine_value))
                 StatusRow(label = stringResource(R.string.rebuild_database_indexed_days), value = stringResource(R.string.rebuild_database_indexed_days_value, cachedDays))
@@ -251,7 +251,6 @@ private fun DatabaseCacheStatusCard(
         }
     }
 }
-
 
 @Composable
 private fun StatusRow(label: String, value: String) {

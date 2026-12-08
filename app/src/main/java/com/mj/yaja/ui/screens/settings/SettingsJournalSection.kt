@@ -6,42 +6,19 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mj.yaja.R
 import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.data.CalendarDensityPreference
@@ -99,7 +76,7 @@ fun JournalExperienceSection(
             },
             selected = entryStyle,
             onSelected = onEntryStyleSelected,
-            optionPadding = 12.dp
+
         )
 
     }
@@ -116,7 +93,7 @@ fun JournalExperienceSection(
             },
             selected = defaultScreenPreference,
             onSelected = onDefaultScreenPreferenceChange,
-            optionPadding = 12.dp
+
         )
 
         PreferenceChoiceRow(
@@ -131,7 +108,7 @@ fun JournalExperienceSection(
             },
             selected = calendarDensityPreference,
             onSelected = onCalendarDensityPreferenceChange,
-            optionPadding = 10.dp
+
         )
 
     }
@@ -156,7 +133,7 @@ fun JournalExperienceSection(
             },
             selected = effectiveHeaderMode,
             onSelected = onDayHeaderModeChange,
-            optionPadding = 10.dp,
+
             enabled = { it != DayHeaderMode.FULL || !smallDisplay }
         )
 
@@ -294,7 +271,7 @@ internal fun LanguageRegionSection(
             },
             selected = firstDayOfWeek,
             onSelected = onFirstDayOfWeekChange,
-            optionPadding = 14.dp
+
         )
 
         PreferenceChoiceRow(
@@ -309,48 +286,17 @@ internal fun LanguageRegionSection(
             },
             selected = dateOrderPreference,
             onSelected = onDateOrderChange,
-            optionPadding = 12.dp
+
         )
 
-        ResponsivePreferenceRow(
-            label = {
-                Column {
-                    Text(
-                        text = stringResource(R.string.settings_journal_date_keywords_title),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_journal_date_keywords_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            },
-            choices = {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (customDateKeywords.isNotEmpty()) {
-                        androidx.compose.material3.TextButton(
-                            onClick = { showKeywordsListDialog = true }
-                        ) {
-                            Text(
-                                text = stringResource(R.string.settings_journal_view_keywords, customDateKeywords.size),
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        }
-                    }
-                    IconButton(onClick = { showAddKeywordDialog = true }) {
-                        Icon(
-                            Icons.Rounded.Add,
-                            contentDescription = stringResource(R.string.settings_journal_add_keyword_cd),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-            }
+        SettingsActionRow(
+            title = stringResource(R.string.settings_journal_date_keywords_title),
+            summary = stringResource(R.string.settings_journal_date_keywords_subtitle),
+            onClick = { if (customDateKeywords.isEmpty()) showAddKeywordDialog = true else showKeywordsListDialog = true }
+        )
+        if (customDateKeywords.isNotEmpty()) SettingsActionRow(
+            title = stringResource(R.string.settings_journal_add_keyword_cd),
+            onClick = { showAddKeywordDialog = true }
         )
 
     }
@@ -399,7 +345,7 @@ internal fun MotionSettingsSection(
             },
             selected = animationPreference,
             onSelected = onAnimationPreferenceChange,
-            optionPadding = 12.dp
+
         )
     }
 }
