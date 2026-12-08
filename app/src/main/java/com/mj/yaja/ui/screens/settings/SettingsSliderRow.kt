@@ -33,7 +33,14 @@ internal fun SettingsSliderRow(
             Text(format(draft), Modifier.padding(top = 16.dp), color = MaterialTheme.colorScheme.primary)
             Slider(value = draft.coerceIn(range), onValueChange = { draft = it }, valueRange = range, steps = steps)
         } },
-        confirmButton = { TextButton(onClick = { onSave(draft.coerceIn(range)); open = false }) { Text(stringResource(R.string.action_save)) } },
+        confirmButton = { TextButton(onClick = {
+            val clamped = draft.coerceIn(range)
+            if (kotlin.math.abs(clamped - value) > 0.0001f) {
+                val next = snapSettingsSliderValue(clamped, range, steps)
+                if (kotlin.math.abs(next - value) > 0.0001f) onSave(next)
+            }
+            open = false
+        }) { Text(stringResource(R.string.action_save)) } },
         dismissButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_cancel)) } }
     )
 }

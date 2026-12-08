@@ -16,7 +16,7 @@ Settings home explicitly orders purposes in `SettingsStructure`: Journaling, Per
 | Journaling / Review & insights | After saving | Post-write review | Whole-row switch | Existing preference retained |
 | Journaling / Review & insights | People & places | Highlighting; match sensitivity | Whole-row switch; focused percentage slider | Sensitivity appears while highlighting is enabled; hiding retains saved sensitivity |
 | Personalization / Appearance | Theme | System, Light, Dark, Amoled | Choice / selected theme | Existing preference retained |
-| Personalization / Appearance | Colors | System/custom source; palette; intensity; background tint; preview; personal theme slots, names, hue, saturation, brightness and accent style | Dedicated panel with live previews | Custom palette, preview and personal editor keep their existing visibility rules; edits keep existing live-save behavior |
+| Personalization / Appearance | Colors | System/custom source; palette; intensity; background tint; preview; personal theme slots, names, hue, saturation, brightness and accent style | Dedicated panel with live previews | Custom palette, preview and personal editor keep their existing visibility rules; selections and drag releases apply color changes; theme names use Save/Cancel |
 | Personalization / Appearance | Font | Family; mono weight; custom font import, replace and clear | Choice / selected family; existing font editors | Mono and custom controls appear only for the selected family; clear retains existing behavior |
 | Personalization / Appearance | Display & text | Small display; UI size; UI font size; follow UI font scale; journal text size | Switches, choices and focused text-size editor | Separate journal text scale appears only when not following UI; saved scale enums unchanged |
 | Personalization / Appearance | Layout | Capture button side | Existing placement control / selected side | Existing preference retained |
@@ -62,3 +62,14 @@ Appearance now has three connected groups instead of five: **Style** (theme, col
 The Colors panel also places color source, intensity and background tint in one connected list. Intensity and tint use the existing Save/Cancel choice editor; palette previews and personal theme tools remain available. Preference keys, search identifiers and destinations are unchanged.
 
 Consolidation validation: debug and instrumentation builds passed, all 142 JVM tests passed, and both targeted Appearance device checks passed, including font sizing, capture-button placement, animation selection, color-panel search, and tint saving. The updated layout was visually inspected on the connected phone.
+
+
+## Settings update optimization
+
+Choice, numeric and theme-name editors close without dispatching a write when their value is unchanged. Numeric saves snap to the declared step grid using double-precision arithmetic, preventing fractional rounding from truncating an integer setting to the previous value. Cancel still leaves the saved preference untouched.
+
+Personal color sliders keep drag values locally and commit once when released. Personal theme names use a saveable draft with Save/Cancel rather than writing on each keystroke. Each theme slot has its own editor identity.
+
+Settings search reuses the localized registry until its context or language changes. Rows only allocate a bring-into-view requester and scrolling effect when they match the active search target.
+
+Validation: debug and instrumentation APKs built successfully; **146 JVM tests and 24 device checks passed**. Added checks cover unchanged-save counts, exact integer slider values, deferred color writes, and text-draft restoration and cancellation. The final build is installed on the connected phone.

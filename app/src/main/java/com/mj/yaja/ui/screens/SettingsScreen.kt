@@ -75,16 +75,19 @@ internal fun SettingsScreen(
         var settingsSearchHistory by rememberSaveable { mutableStateOf(listOf<String>()) }
         var showSettingsSuggestions by remember { mutableStateOf(false) }
 
-        val settingsSearchTargets =
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val localeTags = androidx.compose.ui.platform.LocalConfiguration.current.locales.toLanguageTags()
+        val settingsSearchTargets = remember(context, localeTags) {
                 SettingsSearchRegistry.entries.map { entry ->
                         LocalizedSettingsSearchEntry(
                                 id = entry.id,
-                                title = stringResource(entry.titleRes),
-                                section = stringResource(entry.sectionRes),
+                                title = context.getString(entry.titleRes),
+                                section = context.getString(entry.sectionRes),
                                 keywords = entry.keywords,
                                 action = entry.action
                         )
                 }
+        }
         val settingsSearchTargetsById =
                 remember(settingsSearchTargets) { settingsSearchTargets.associateBy { it.id.name } }
         val settingsSearchHistoryTargets =

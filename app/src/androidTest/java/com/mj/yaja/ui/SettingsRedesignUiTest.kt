@@ -28,13 +28,14 @@ class SettingsRedesignUiTest {
 
     @Test fun choicesSaveOnlyAfterConfirmation() {
         var saved = 0
+        var writes = 0
         compose.setContent {
             var selection by remember { mutableIntStateOf(0) }
             JournalTheme(darkTheme = true) {
                 Surface { SettingsConnectedGroup {
                     PreferenceChoiceRow(title = R.string.settings_theme, subtitle = R.string.settings_theme,
                         options = listOf(R.string.settings_theme_system to 0, R.string.settings_theme_dark to 1),
-                        selected = selection, onSelected = { selection = it; saved = it })
+                        selected = selection, onSelected = { selection = it; saved = it; writes++ })
                 } }
             }
         }
@@ -48,6 +49,9 @@ class SettingsRedesignUiTest {
         compose.onNodeWithText(context.getString(R.string.action_save)).performClick()
         compose.runOnIdle { assertEquals(1, saved) }
         compose.onNodeWithText(context.getString(R.string.settings_theme_dark)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.settings_theme)).performClick()
+        compose.onNodeWithText(context.getString(R.string.action_save)).performClick()
+        compose.runOnIdle { assertEquals(1, writes) }
     }
 
     @Test fun switchCanBeToggledFromItsLabel() {

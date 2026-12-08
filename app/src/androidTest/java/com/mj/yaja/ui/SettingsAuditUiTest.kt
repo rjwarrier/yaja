@@ -270,6 +270,50 @@ class SettingsAuditUiTest {
         compose.runOnIdle { assertTrue(wentBack) }
     }
 
+    @Test fun unchangedNumericValuesDoNotWriteAgain() {
+        var value by mutableFloatStateOf(100f)
+        var writes = 0
+        show { SettingsSliderRow("Limit", "Limit", value, 50f..200f, 14,
+            { value = it; writes++ }, { it.toInt().toString() }) }
+        compose.onNodeWithText("Limit").performClick(); save()
+        compose.runOnIdle { assertEquals(0, writes) }
+        compose.onNodeWithText("Limit").performClick(); setSlider(150f); save()
+        compose.onNodeWithText("Limit").performClick(); save()
+        compose.runOnIdle { assertEquals(1, writes); assertEquals(150f, value, 0.0001f) }
+    }
+
+    @Test fun textDraftSurvivesRestoreAndOnlySavesChanges() {
+        var value by mutableStateOf("Original")
+        var writes = 0
+        val restore = StateRestorationTester(compose)
+        restore.setContent { Page { SettingsTextRow("Name", value, { value = it; writes++ }) } }
+        compose.onNodeWithText("Name").performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("A new name")
+        restore.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("A new name").assertIsDisplayed()
+        compose.runOnIdle { assertEquals(0, writes) }
+        compose.onNodeWithText(context.getString(R.string.action_cancel)).performClick()
+        compose.runOnIdle { assertEquals("Original", value) }
+        compose.onNodeWithText("Name").performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("A new name"); save()
+        compose.onNodeWithText("Name").performClick(); save()
+        compose.runOnIdle { assertEquals(1, writes); assertEquals("A new name", value) }
+    }
+
+    @Test fun personalColorDragSavesOnceOnRelease() {
+        appearance = appearance.copy(colorSource = ColorSource.CUSTOM, customPalette = CustomPalette.PERSONAL)
+        show { SettingsSearchFocus(SettingsSearchEntryId.PERSONAL_THEMES.name) { AppearanceContent() } }
+        val sliders = compose.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo))
+        sliders.onFirst().performScrollTo().performTouchInput {
+            down(center)
+            moveBy(androidx.compose.ui.geometry.Offset(20f, 0f))
+            moveBy(androidx.compose.ui.geometry.Offset(40f, 0f))
+        }
+        compose.runOnIdle { assertEquals(0, events.count { it == "onPersonalThemeHueChange" }) }
+        sliders.onFirst().performTouchInput { up() }
+        compose.runOnIdle { assertEquals(1, events.count { it == "onPersonalThemeHueChange" }) }
+    }
+
     @Composable private fun JournalContent() {
         JournalExperienceSection(
             renderCheckboxesAsText = journal.renderCheckboxesAsText,

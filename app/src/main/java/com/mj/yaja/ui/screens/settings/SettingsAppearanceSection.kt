@@ -22,12 +22,11 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,6 +63,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableFloatStateOf
 import com.mj.yaja.ui.design.LocalAnimationPreference
 import com.mj.yaja.ui.design.enterOrNone
 import com.mj.yaja.ui.design.exitOrNone
@@ -492,8 +493,6 @@ private fun PersonalThemesEditor(
     onBrightnessChange: (Int, Float) -> Unit,
     onAccentStyleSelected: (Int, PersonalAccentStyle) -> Unit
 ) {
-    val focusedBorder = MaterialTheme.colorScheme.primary.copy(alpha = 0.68f)
-    val unfocusedBorder = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
     val activeSlot = slots.firstOrNull { it.slotId == activeSlotId } ?: slots.firstOrNull() ?: return
     val spec = personalThemeSpec(activeSlot)
     val mainColor = hsvColor(activeSlot.hue, activeSlot.saturation, activeSlot.brightness)
@@ -527,23 +526,10 @@ private fun PersonalThemesEditor(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
-            OutlinedTextField(
-                value = activeSlot.name,
-                onValueChange = { onRenameSlot(activeSlot.slotId, it) },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.settings_theme_name_label)) },
-                shape = RoundedCornerShape(22.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = panelColors.cardBase,
-                    unfocusedContainerColor = panelColors.cardBase,
-                    focusedBorderColor = focusedBorder,
-                    unfocusedBorderColor = unfocusedBorder,
-                    focusedTextColor = panelColors.primaryText,
-                    unfocusedTextColor = panelColors.primaryText,
-                    focusedLabelColor = MaterialTheme.colorScheme.primary,
-                    unfocusedLabelColor = panelColors.secondaryText
-                )
-            )
+            key(activeSlot.slotId) {
+                SettingsTextRow(title = stringResource(R.string.settings_theme_name_label), value = activeSlot.name,
+                    onSave = { onRenameSlot(activeSlot.slotId, it) })
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
             Row(
@@ -695,6 +681,7 @@ private fun PersonalColorSlider(
     panelColors: AppearancePanelColors,
     onValueChange: (Float) -> Unit
 ) {
+    var draft by remember(value) { mutableFloatStateOf(value) }
     val sliderAccent = MaterialTheme.colorScheme.primary
     val sliderInactive = MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)
     val sliderActiveTick = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f)
@@ -709,8 +696,11 @@ private fun PersonalColorSlider(
             modifier = Modifier.widthIn(min = 58.dp)
         )
         Slider(
-            value = value,
-            onValueChange = onValueChange,
+            value = draft,
+            onValueChange = { draft = it },
+            onValueChangeFinished = {
+                if (kotlin.math.abs(draft - value) > 0.0001f) onValueChange(draft)
+            },
             valueRange = valueRange,
             colors = SliderDefaults.colors(
                 thumbColor = sliderAccent,

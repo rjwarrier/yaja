@@ -38,13 +38,12 @@ internal fun SettingsSearchFocus(targetId: String?, content: @Composable () -> U
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun Modifier.settingsSearchAnchor(title: String): Modifier {
+    // Ordinary navigation needs neither a requester nor a coroutine for each row.
+    if (LocalSettingsSearchTitle.current != title) return this
     val requester = remember { BringIntoViewRequester() }
-    val target = LocalSettingsSearchTitle.current
-    LaunchedEffect(target, title) {
-        if (target == title) {
-            kotlinx.coroutines.delay(350)
-            requester.bringIntoView()
-        }
+    LaunchedEffect(requester, title) {
+        kotlinx.coroutines.delay(350)
+        requester.bringIntoView()
     }
     return bringIntoViewRequester(requester)
 }

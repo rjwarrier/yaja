@@ -68,7 +68,7 @@ internal fun <T> PreferenceChoiceRow(
                 androidx.compose.material3.TextButton(
                     enabled = options.getOrNull(draftIndex)?.second?.let(enabled) == true,
                     onClick = {
-                    options.getOrNull(draftIndex)?.second?.takeIf(enabled)?.let(onSelected)
+                    options.getOrNull(draftIndex)?.second?.takeIf { enabled(it) && it != selected }?.let(onSelected)
                     open = false
                 }) { Text(stringResource(com.mj.yaja.R.string.action_save)) }
             },
