@@ -130,4 +130,6 @@ Validation: debug and instrumentation builds passed, along with **146 JVM tests 
 
 The Home dashboard has a Settings gear immediately after Search at the top right. Both actions have 48 dp touch targets; the title stays on one line on narrow screens. The gear opens the existing Settings destination and preserves Home in the back stack, so Back returns to Home.
 
+Search and Settings share one capsule matching Vayana's `VayanaTopBarActions`: a circular shape, `surfaceContainerLow` fill and a 1 dp `outlineVariant` border. The capsule retains separate button actions and accessibility labels.
+
 Validation: the debug build passed and is installed on the connected phone. The normal app currently requires its existing biometric unlock, so the shortcut was not tapped in the live app during this check.

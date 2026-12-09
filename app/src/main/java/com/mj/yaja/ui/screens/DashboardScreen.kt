@@ -1,6 +1,7 @@
 package com.mj.yaja.ui.screens
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -665,19 +666,28 @@ private fun DashboardTopBar(onOpenDrawer: () -> Unit, onSearch: () -> Unit, onSe
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f)
                                 )
-                                IconButton(onClick = onSearch, modifier = Modifier.size(48.dp)) {
-                                        Icon(
-                                                imageVector = Icons.Rounded.Search,
-                                                contentDescription = stringResource(R.string.home_cd_search),
-                                                tint = MaterialTheme.colorScheme.onSurface
-                                        )
-                                }
-                                IconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
-                                        Icon(
-                                                imageVector = Icons.Rounded.Settings,
-                                                contentDescription = stringResource(R.string.nav_settings),
-                                                tint = MaterialTheme.colorScheme.onSurface
-                                        )
+                                Surface(
+                                        shape = CircleShape,
+                                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                        contentColor = MaterialTheme.colorScheme.onSurface,
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                                ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                                IconButton(onClick = onSearch, modifier = Modifier.size(48.dp)) {
+                                                        Icon(
+                                                                imageVector = Icons.Rounded.Search,
+                                                                contentDescription = stringResource(R.string.home_cd_search),
+                                                                tint = MaterialTheme.colorScheme.onSurface
+                                                        )
+                                                }
+                                                IconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
+                                                        Icon(
+                                                                imageVector = Icons.Rounded.Settings,
+                                                                contentDescription = stringResource(R.string.nav_settings),
+                                                                tint = MaterialTheme.colorScheme.onSurface
+                                                        )
+                                                }
+                                        }
                                 }
                         }
                 }
