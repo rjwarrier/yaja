@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.RunningWithErrors
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Upcoming
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -114,7 +115,8 @@ fun DashboardScreen(
         onNavigateToTimeline: () -> Unit,
         onNavigateToStatistics: () -> Unit,
         onNavigateToBackup: () -> Unit,
-        onNavigateToTasks: () -> Unit
+        onNavigateToTasks: () -> Unit,
+        onNavigateToSettings: () -> Unit
 ) {
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val todos by viewModel.todos.collectAsStateWithLifecycle()
@@ -314,7 +316,8 @@ fun DashboardScreen(
                                         // landing on it alone left the tap looking like it did nothing.
                                         viewModel.requestSearchFocus()
                                         onOpenToday()
-                                }
+                                },
+                                onSettings = onNavigateToSettings
                         )
                 },
                 floatingActionButton = {
@@ -625,7 +628,7 @@ private data class DashboardRecentDetail(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DashboardTopBar(onOpenDrawer: () -> Unit, onSearch: () -> Unit) {
+private fun DashboardTopBar(onOpenDrawer: () -> Unit, onSearch: () -> Unit, onSettings: () -> Unit) {
         Surface(
                 color = MaterialTheme.colorScheme.background,
                 modifier = Modifier.fillMaxWidth()
@@ -658,12 +661,21 @@ private fun DashboardTopBar(onOpenDrawer: () -> Unit, onSearch: () -> Unit) {
                                         ),
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f)
                                 )
-                                IconButton(onClick = onSearch, modifier = Modifier.size(44.dp)) {
+                                IconButton(onClick = onSearch, modifier = Modifier.size(48.dp)) {
                                         Icon(
                                                 imageVector = Icons.Rounded.Search,
                                                 contentDescription = stringResource(R.string.home_cd_search),
+                                                tint = MaterialTheme.colorScheme.onSurface
+                                        )
+                                }
+                                IconButton(onClick = onSettings, modifier = Modifier.size(48.dp)) {
+                                        Icon(
+                                                imageVector = Icons.Rounded.Settings,
+                                                contentDescription = stringResource(R.string.nav_settings),
                                                 tint = MaterialTheme.colorScheme.onSurface
                                         )
                                 }

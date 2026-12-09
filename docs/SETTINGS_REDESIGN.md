@@ -125,3 +125,9 @@ Group headings now align with row text. Removed stacked section spacers around N
 Existing preferences, inline selection behavior, confirmation dialogs, search anchors, import busy states and dependent controls are preserved. This pass changes presentation and reuses shared components; it adds no preference migration or new settings.
 
 Validation: debug and instrumentation builds passed, along with **146 JVM tests and 27 device checks** across the settings categories and secondary controls. Reviewed screenshots of settings home, data controls, privacy and secondary preferences, including narrow layouts with enlarged text. The final build is installed on the connected phone. Checks use isolated test state and preference namespaces, avoiding changes to personal journal data; destructive import, restore and storage-migration flows were not executed.
+
+## Home shortcut
+
+The Home dashboard has a Settings gear immediately after Search at the top right. Both actions have 48 dp touch targets; the title stays on one line on narrow screens. The gear opens the existing Settings destination and preserves Home in the back stack, so Back returns to Home.
+
+Validation: the debug build passed and is installed on the connected phone. The normal app currently requires its existing biometric unlock, so the shortcut was not tapped in the live app during this check.

@@ -103,6 +103,9 @@ internal fun NavGraphBuilder.addCoreJournalRoutes(
                         },
                         onNavigateToTasks = {
                                 navController.navigate(Route.Todos.path) { popUpTo(Route.Home.path) }
+                        },
+                        onNavigateToSettings = {
+                                navController.navigate(Route.Settings.path) { launchSingleTop = true }
                         }
                 )
         }
