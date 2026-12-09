@@ -105,3 +105,11 @@ Validation: debug and instrumentation builds passed, and all six targeted device
 Navigation & gestures now uses the same inline pill selector for Navigation mode (Floating / Panel), applying changes on tap. Existing navigation limits, panel-label visibility, preference values and search targets are preserved.
 
 Validation: debug and instrumentation builds passed. Both targeted device checks passed, covering mode switching in both directions, panel-label visibility, navigation limits and preference persistence. The narrow-screen screenshot was visually inspected, and the build is installed on the connected phone.
+
+### Short choice lists throughout settings
+
+The remaining plain choice lists with two to four options now use the same inline pill selector: Calendar density (Comfortable / Compact / Dense), Day header (Full / Compact / Hidden), First day of week (Sunday / Monday), and Date order (Auto / DD/MM / MM/DD). Selection applies immediately and skips unchanged values. Existing search targets and stored values are preserved.
+
+The shared selector supports disabled options, including dimmed labels and disabled radio semantics. Full day headers remain unavailable in Small display mode, which continues to display the effective Compact selection without overwriting the saved preference. Lists with five size options retain focused choice dialogs. Theme slots and accent-style cards retain their existing visual previews; switches, numeric editors and action rows keep their current controls.
+
+Validation: debug and instrumentation builds passed, and all **27 device checks passed**. Checks cover the new selections, date-keyword draft restoration, journal dependencies, disabled day-header choices, narrow-screen layout, existing Appearance controls, search and persistence. Date and Small display screenshots were visually inspected. The updated build is installed on the connected phone.

@@ -92,9 +92,9 @@ class SettingsAuditUiTest {
             assertEquals(EntryStyle.CARDS, journal.entryStyle)
             assertEquals(DefaultScreenPreference.TODAY, journal.defaultScreenPreference)
         }
-        tap(R.string.settings_day_header_mode)
-        compose.onNodeWithText(context.getString(R.string.day_header_hidden)).performClick()
-        save()
+        chooseInline(R.string.settings_calendar_density_title, R.string.settings_calendar_density_dense)
+        compose.runOnIdle { assertEquals(CalendarDensityPreference.DENSE, journal.calendarDensityPreference) }
+        chooseInline(R.string.settings_day_header_mode, R.string.day_header_hidden)
         compose.onNodeWithText(context.getString(R.string.settings_journal_day_header_counts_title)).assertDoesNotExist()
         compose.runOnIdle { assertTrue(journal.showDayHeaderStats) }
         tap(R.string.settings_journal_truncate_title)
@@ -194,14 +194,24 @@ class SettingsAuditUiTest {
             journal.firstDayOfWeek, { journal = journal.copy(firstDayOfWeek = it) },
             journal.dateOrderPreference, { journal = journal.copy(dateOrderPreference = it) },
             journal.customDateKeywords, { journal = journal.copy(customDateKeywords = it) }) } }
-        tap(R.string.settings_journal_first_day_title)
-        compose.onNodeWithText(context.getString(R.string.settings_journal_day_sun)).performClick(); save()
+        chooseInline(R.string.settings_journal_first_day_title, R.string.settings_journal_day_sun)
+        chooseInline(R.string.settings_journal_first_day_title, R.string.settings_journal_day_mon)
+        chooseInline(R.string.settings_journal_first_day_title, R.string.settings_journal_day_sun)
+        chooseInline(R.string.settings_journal_date_order_title, R.string.settings_journal_date_order_dmy)
+        compose.runOnIdle { assertEquals(DateOrderPreference.DMY, journal.dateOrderPreference) }
+        chooseInline(R.string.settings_journal_date_order_title, R.string.settings_journal_date_order_mdy)
+        compose.runOnIdle { assertEquals(DateOrderPreference.MDY, journal.dateOrderPreference) }
+        chooseInline(R.string.settings_journal_date_order_title, R.string.settings_journal_date_order_auto)
         tap(R.string.settings_journal_date_keywords_title)
         compose.onNode(hasSetTextAction()).performTextInput("fixture-day")
         restore.emulateSavedInstanceStateRestore()
         compose.onNodeWithText("fixture-day").assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.settings_add_button)).performClick()
-        compose.runOnIdle { assertEquals(DayOfWeek.SUNDAY, journal.firstDayOfWeek); assertEquals("fixture-day", journal.customDateKeywords.single().keyword) }
+        compose.runOnIdle {
+            assertEquals(DayOfWeek.SUNDAY, journal.firstDayOfWeek)
+            assertEquals(DateOrderPreference.AUTO, journal.dateOrderPreference)
+            assertEquals("fixture-day", journal.customDateKeywords.single().keyword)
+        }
         screenshot("language")
     }
 

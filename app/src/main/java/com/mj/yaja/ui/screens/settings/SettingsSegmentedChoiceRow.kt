@@ -36,6 +36,7 @@ internal fun <T> SettingsSegmentedChoiceRow(
     options: List<Pair<Int, T>>,
     selected: T,
     onSelected: (T) -> Unit,
+    enabled: (T) -> Boolean = { true },
     labelStyle: @Composable (T) -> TextStyle = { MaterialTheme.typography.labelLarge }
 ) {
     require(options.isNotEmpty())
@@ -86,12 +87,14 @@ internal fun <T> SettingsSegmentedChoiceRow(
                     Row(Modifier.fillMaxSize()) {
                         options.forEachIndexed { i, (_, value) ->
                             key(value) {
+                                val isEnabled = enabled(value)
                                 Box(Modifier.width(slot).fillMaxHeight().clip(shape)
-                                    .selectable(selected = value == selected, role = Role.RadioButton,
-                                        onClick = { if (value != selected) onSelected(value) })
+                                    .selectable(selected = value == selected, enabled = isEnabled, role = Role.RadioButton,
+                                        onClick = { if (isEnabled && value != selected) onSelected(value) })
                                     .padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
                                     Text(labels[i], style = styles[i], maxLines = 1,
-                                        color = if (value == selected) MaterialTheme.colorScheme.onSurface
+                                        color = if (!isEnabled) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                            else if (value == selected) MaterialTheme.colorScheme.onSurface
                                             else MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }

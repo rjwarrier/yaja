@@ -170,12 +170,11 @@ class SmallDisplayUiTest {
         compose.onNodeWithTag("preview").performTouchInput { swipeUp(durationMillis = 1000) }
         compose.waitForIdle()
         savePreview("small-display-settings.png")
-        compose.onNodeWithText(context.getString(R.string.settings_day_header_mode)).performScrollTo().performClick()
+        compose.onNodeWithTag("settings-segment-row-${R.string.settings_day_header_mode}").performScrollTo()
         compose.onNodeWithText(context.getString(R.string.day_header_hidden)).assertIsDisplayed()
         compose.onAllNodesWithText(context.getString(R.string.settings_journal_animations_full))[0].assertIsNotEnabled()
         compose.onNodeWithText(context.getString(R.string.day_header_hidden)).performClick()
-        compose.onNodeWithText(context.getString(R.string.action_save)).performClick()
-        compose.onNodeWithText(context.getString(R.string.day_header_hidden)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.day_header_hidden)).assertIsSelected()
     }
 
     private fun savePreview(name: String) {

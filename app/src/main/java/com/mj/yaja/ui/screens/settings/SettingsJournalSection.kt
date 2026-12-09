@@ -93,9 +93,8 @@ fun JournalExperienceSection(
 
         )
 
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_calendar_density_title,
-            subtitle = R.string.settings_calendar_density_subtitle,
             options = remember {
                 listOf(
                     R.string.settings_calendar_density_comfortable to CalendarDensityPreference.COMFORTABLE,
@@ -118,9 +117,8 @@ fun JournalExperienceSection(
             onCheckedChange = onRenderCheckboxesAsTextChange
         )
 
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_day_header_mode,
-            subtitle = R.string.settings_day_header_mode_subtitle,
             options = remember {
                 listOf(
                     R.string.settings_journal_animations_full to DayHeaderMode.FULL,
@@ -257,9 +255,8 @@ internal fun LanguageRegionSection(
     var showKeywordsListDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     SettingsGroupHeading(stringResource(R.string.settings_group_dates_calendar))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_journal_first_day_title,
-            subtitle = R.string.settings_journal_first_day_subtitle,
             options = remember {
                 listOf(
                     R.string.settings_journal_day_sun to DayOfWeek.SUNDAY,
@@ -271,9 +268,8 @@ internal fun LanguageRegionSection(
 
         )
 
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_journal_date_order_title,
-            subtitle = R.string.settings_journal_date_order_subtitle,
             options = remember {
                 listOf(
                     R.string.settings_journal_date_order_auto to DateOrderPreference.AUTO,
