@@ -90,14 +90,9 @@ import com.mj.yaja.ui.widget.TodoListWidgetProvider
 fun AboutSection(
     onNavigateToHelp: () -> Unit,
     onNavigateToAppLog: () -> Unit,
-    onNavigateToShare: () -> Unit,
-    showHeader: Boolean = true
+    onNavigateToShare: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
-    if (showHeader) {
-        SettingsSectionHeader(icon = Icons.Rounded.Info, title = stringResource(R.string.nav_help))
-        Spacer(modifier = Modifier.height(12.dp))
-    }
     SettingsGroupHeading(stringResource(R.string.nav_help))
     SettingsConnectedGroup {
         SettingsActionRow(stringResource(R.string.settings_help_card_title),
@@ -117,8 +112,6 @@ fun AboutSection(
     Spacer(modifier = Modifier.height(12.dp))
 
     GitHubAndShareRow(uriHandler = uriHandler, onShare = onNavigateToShare)
-    Spacer(modifier = Modifier.height(12.dp))
-
     Spacer(modifier = Modifier.height(32.dp))
 }
 
@@ -411,7 +404,8 @@ fun TaskerIntegrationSection(
 ) {
     if (showHeader) {
         SettingsSectionHeader(icon = Icons.Rounded.Settings, title = stringResource(R.string.settings_advanced_integrations_title))
-        Spacer(modifier = Modifier.height(12.dp))
+    } else {
+        Spacer(modifier = Modifier.height(24.dp))
     }
     SettingsConnectedGroup {
         SettingsActionRow(stringResource(R.string.settings_tasker_integration_title),

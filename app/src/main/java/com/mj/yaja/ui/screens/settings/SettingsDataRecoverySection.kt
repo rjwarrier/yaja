@@ -116,16 +116,16 @@ fun DataAndStorageSection(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.settingsSearchAnchor(stringResource(R.string.settings_import_label)).padding(start = 6.dp, top = 24.dp, bottom = 10.dp)
+        modifier = Modifier.settingsSearchAnchor(stringResource(R.string.settings_import_label)).padding(start = 16.dp, top = 12.dp)
     ) {
         Text(
             text = stringResource(R.string.settings_import_label),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary
         )
         IconButton(
             onClick = { showImportInfo = true },
-            modifier = Modifier.size(28.dp)
+            modifier = Modifier.size(48.dp)
         ) {
             Icon(
                 imageVector = Icons.Rounded.Info,
@@ -166,8 +166,6 @@ fun DataAndStorageSection(
             }
         )
     }
-
-    Spacer(modifier = Modifier.height(6.dp))
 
     SettingsConnectedGroup {
             val preference = LocalAnimationPreference.current

@@ -37,7 +37,7 @@ Settings home explicitly orders purposes in `SettingsStructure`: Journaling, Per
 
 The redesign adds no global or category reset action. Existing reset/clear actions remain in their original flows. Focused choice and numeric editors use Save and Cancel; drafts use saveable state. Settings search retains the typed query and recent destinations, and uses stable entry IDs to open the appropriate category and bring common rows or their section into view. Hidden dependent settings remain controlled by their parent preference.
 
-Visual contract: 12 dp page inset, 20 dp outer row corners, 3 dp inner corners, 2 dp row gaps, 24 dp between group headings, category-only colored icon circles, text-only section headings, current values below choice titles, and full-row switch semantics.
+Visual contract: 12 dp page inset, 20 dp outer row corners, 3 dp inner corners, 2 dp row gaps, 24 dp above group headings, category-only colored icon circles, text-only section headings aligned with row text at 16 dp, current values below choice titles, and full-row switch semantics. Short choice sets use inline pills; editor rows show their current value and a trailing chevron.
 
 Validation: debug APK and instrumentation APK built successfully; all 141 JVM unit tests passed; four device UI checks passed (choice Save/Cancel, whole-row switch semantics, category reachability, and 320 dp layout with 1.3× text scale). Synthetic previews avoid reading or changing personal journal content.
 
@@ -113,3 +113,15 @@ The remaining plain choice lists with two to four options now use the same inlin
 The shared selector supports disabled options, including dimmed labels and disabled radio semantics. Full day headers remain unavailable in Small display mode, which continues to display the effective Compact selection without overwriting the saved preference. Lists with five size options retain focused choice dialogs. Theme slots and accent-style cards retain their existing visual previews; switches, numeric editors and action rows keep their current controls.
 
 Validation: debug and instrumentation builds passed, and all **27 device checks passed**. Checks cover the new selections, date-keyword draft restoration, journal dependencies, disabled day-header choices, narrow-screen layout, existing Appearance controls, search and persistence. Date and Small display screenshots were visually inspected. The updated build is installed on the connected phone.
+
+## Overall settings polish — 9 December 2026
+
+Reviewed the settings home, Journal experience, Navigation & gestures, Review & insights, Appearance and Colors, Language & region, Privacy & security, Data & recovery, Advanced & integrations, Help, and their shared secondary controls.
+
+Action rows, focused choice editors, numeric editors and the Colors configuration entry now share one row presentation: a 64 dp minimum height, consistent horizontal inset, a compact supporting value, a 2 dp title-to-summary gap and a trailing chevron. The same row adapts its vertical padding for Small display mode. Disabled action summaries and chevrons dim along with their titles. App-icon summaries and root category descriptions follow the same text spacing, while switches use the theme's supporting-text typography.
+
+Group headings now align with row text. Removed stacked section spacers around Navigation and Gestures, redundant Help headings and extra footer gaps. Advanced integrations has a consistent top inset. Import uses the shared heading typography and a full 48 dp information-button touch target.
+
+Existing preferences, inline selection behavior, confirmation dialogs, search anchors, import busy states and dependent controls are preserved. This pass changes presentation and reuses shared components; it adds no preference migration or new settings.
+
+Validation: debug and instrumentation builds passed, along with **146 JVM tests and 27 device checks** across the settings categories and secondary controls. Reviewed screenshots of settings home, data controls, privacy and secondary preferences, including narrow layouts with enlarged text. The final build is installed on the connected phone. Checks use isolated test state and preference namespaces, avoiding changes to personal journal data; destructive import, restore and storage-migration flows were not executed.

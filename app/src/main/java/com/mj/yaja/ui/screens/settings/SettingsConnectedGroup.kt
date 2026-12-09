@@ -61,5 +61,5 @@ internal fun SettingsConnectedGroup(modifier: Modifier = Modifier, content: @Com
 internal fun SettingsGroupHeading(title: String) {
     Text(title, style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.settingsSearchAnchor(title).padding(start = 6.dp, top = 24.dp, bottom = 10.dp))
+        modifier = Modifier.settingsSearchAnchor(title).padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 10.dp))
 }

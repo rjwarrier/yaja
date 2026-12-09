@@ -1,6 +1,5 @@
 package com.mj.yaja.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,10 +18,7 @@ internal fun SettingsConfigurationRow(title: String, summary: String, searchEntr
     var open by rememberSaveable { mutableStateOf(false) }
     val target = LocalSettingsSearchId.current
     LaunchedEffect(target) { if (target in searchEntries) open = true }
-    Column(Modifier.fillMaxWidth().settingsSearchAnchor(title).clickable { open = true }.padding(16.dp)) {
-        Text(title, style = MaterialTheme.typography.bodyLarge)
-        Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+    SettingsActionRow(title, summary, onClick = { open = true })
     if (open) ModalBottomSheet(onDismissRequest = { open = false },
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(16.dp)) {

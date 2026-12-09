@@ -40,9 +40,9 @@ internal fun AppIconSettingRow(selected: AppIcon, onSelected: (AppIcon) -> Unit)
         open = true
     }.padding(16.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(selected.labelRes), style = MaterialTheme.typography.bodyMedium,
+            Text(stringResource(selected.labelRes), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         AppIconPreview(selected, Modifier.size(40.dp).testTag("app-icon-current-preview"))

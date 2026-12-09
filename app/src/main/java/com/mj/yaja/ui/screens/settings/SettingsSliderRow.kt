@@ -1,6 +1,5 @@
 package com.mj.yaja.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
@@ -20,12 +19,7 @@ internal fun SettingsSliderRow(
 ) {
     var open by rememberSaveable { mutableStateOf(false) }
     var draft by rememberSaveable { mutableFloatStateOf(value) }
-    Column(Modifier.fillMaxWidth().settingsSearchAnchor(title).clickable { draft = value.coerceIn(range); open = true }
-        .padding(horizontal = 16.dp, vertical = 16.dp)) {
-        Text(title, style = MaterialTheme.typography.bodyLarge)
-        Text(format(value), style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+    SettingsActionRow(title, format(value), onClick = { draft = value.coerceIn(range); open = true })
     if (open) AlertDialog(
         onDismissRequest = { open = false }, title = { Text(title) },
         text = { Column(Modifier.verticalScroll(rememberScrollState())) {

@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mj.yaja.R
 import com.mj.yaja.data.NavigationChromeMode
 
@@ -46,8 +45,6 @@ fun NavigationSection(
         icon = Icons.Rounded.ViewAgenda,
         title = stringResource(R.string.settings_navigation_title)
     )
-
-    Spacer(modifier = Modifier.height(12.dp))
 
         val maxOptionalItems =
             if (navigationChromeMode == NavigationChromeMode.FLOATING_BAR) 2 else 3
@@ -86,7 +83,7 @@ fun NavigationSection(
             text = navigationScreensSummary,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
         )
 
         PreferencesSwitchRow(
@@ -136,7 +133,6 @@ fun NavigationSection(
         }
     }
 
-    Spacer(modifier = Modifier.height(32.dp))
 }
 
 @Composable
@@ -157,7 +153,7 @@ fun PreferencesSwitchRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
@@ -169,7 +165,7 @@ fun PreferencesSwitchRow(
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
+                style = MaterialTheme.typography.bodySmall,
                 color = if (enabled) {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 } else {
@@ -198,8 +194,6 @@ fun GesturesSection(
         icon = Icons.Rounded.Fingerprint,
         title = stringResource(R.string.settings_gestures_title)
     )
-
-    Spacer(modifier = Modifier.height(12.dp))
 
     SettingsConnectedGroup {
         PreferencesSwitchRow(

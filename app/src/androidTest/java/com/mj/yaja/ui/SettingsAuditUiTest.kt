@@ -263,7 +263,7 @@ class SettingsAuditUiTest {
         show {
             ReviewAndInsightsSection(true, {}, highlight, { highlight = it }, threshold, { threshold = it })
             TaskerIntegrationSection({ events += "tasker" }, { events += "shortcodes" }, false)
-            AboutSection({ events += "help" }, { events += "log" }, { events += "share" }, false)
+            AboutSection({ events += "help" }, { events += "log" }, { events += "share" })
         }
         tap(R.string.settings_review_highlighting_title)
         compose.onNodeWithText(context.getString(R.string.settings_review_match_sensitivity_title)).assertDoesNotExist()

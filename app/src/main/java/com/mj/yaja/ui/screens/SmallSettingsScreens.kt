@@ -172,8 +172,7 @@ fun HelpAboutSettingsScreen(
         AboutSection(
             onNavigateToHelp = onNavigateToHelp,
             onNavigateToAppLog = onNavigateToAppLog,
-            onNavigateToShare = onNavigateToShare,
-            showHeader = false
+            onNavigateToShare = onNavigateToShare
         )
     }
 }

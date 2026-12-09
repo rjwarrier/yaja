@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,16 +30,11 @@ internal fun <T> PreferenceChoiceRow(
     var open by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     var draftIndex by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
     val label = stringResource(title)
-    Column(Modifier.fillMaxWidth().settingsSearchAnchor(label).clickable {
+    SettingsActionRow(title = label,
+        summary = options.firstOrNull { it.second == selected }?.let { stringResource(it.first) }, onClick = {
         draftIndex = options.indexOfFirst { it.second == selected }.coerceAtLeast(0)
         open = true
-    }.padding(horizontal = 16.dp, vertical = 16.dp)) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-        options.firstOrNull { it.second == selected }?.let {
-            Text(stringResource(it.first), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
+    })
     if (open) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { open = false },
