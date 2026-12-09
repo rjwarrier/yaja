@@ -93,3 +93,9 @@ These short choice sets apply immediately on tap and skip unchanged selections. 
 The shared control measures translated labels, respects text scaling and right-to-left layout, and scrolls when options cannot fit without clipping. Selected choices are brought into view, use radio-selection semantics and retain a minimum 48 dp touch height. The indicator honors the user's animation preference. Layout is derived from current constraints rather than retaining item positions from global callbacks.
 
 Validation: debug and instrumentation builds passed, along with **146 JVM tests and 27 device checks**. Coverage includes immediate selection, unchanged-selection write counts, dependent font controls, color-panel search, narrow layouts, enlarged text, RTL visibility and preference persistence. Appearance screenshots from the isolated test screen were visually inspected. The build is installed on the connected phone; opening the normal app requires its existing biometric unlock.
+
+### Journal experience choices
+
+Entry style (Cards / Flat) and Default screen (Home / Today) now reuse the same inline pill selector. Tapping an option applies it immediately, and tapping the selected option skips the update. Existing preference values and search targets remain unchanged.
+
+Validation: debug and instrumentation builds passed, and all six targeted device checks passed, covering both directions of selection, journal dependencies, preference persistence and narrow-screen layout. The updated build is installed on the connected phone.

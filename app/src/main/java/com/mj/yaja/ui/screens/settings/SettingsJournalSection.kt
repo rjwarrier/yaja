@@ -64,9 +64,8 @@ fun JournalExperienceSection(
 
     SettingsGroupHeading(stringResource(R.string.settings_group_entry_appearance))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_journal_entry_style_title,
-            subtitle = R.string.settings_journal_entry_style_subtitle,
             options = remember {
                 listOf(
                     R.string.settings_journal_entry_style_cards to EntryStyle.CARDS,
@@ -81,9 +80,8 @@ fun JournalExperienceSection(
     }
     SettingsGroupHeading(stringResource(R.string.settings_group_home_calendar))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_default_screen_title,
-            subtitle = R.string.settings_default_screen_subtitle,
             options = remember {
                 listOf(
                     R.string.settings_default_screen_home to DefaultScreenPreference.HOME,

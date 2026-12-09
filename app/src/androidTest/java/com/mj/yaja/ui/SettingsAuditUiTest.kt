@@ -82,6 +82,16 @@ class SettingsAuditUiTest {
 
     @Test fun journalDependenciesAndChoiceSaving() {
         show { JournalContent() }
+        chooseInline(R.string.settings_journal_entry_style_title, R.string.settings_journal_entry_style_flat)
+        compose.runOnIdle { assertEquals(EntryStyle.FLAT, journal.entryStyle) }
+        chooseInline(R.string.settings_journal_entry_style_title, R.string.settings_journal_entry_style_cards)
+        chooseInline(R.string.settings_default_screen_title, R.string.settings_default_screen_home)
+        compose.runOnIdle { assertEquals(DefaultScreenPreference.HOME, journal.defaultScreenPreference) }
+        chooseInline(R.string.settings_default_screen_title, R.string.settings_default_screen_today)
+        compose.runOnIdle {
+            assertEquals(EntryStyle.CARDS, journal.entryStyle)
+            assertEquals(DefaultScreenPreference.TODAY, journal.defaultScreenPreference)
+        }
         tap(R.string.settings_day_header_mode)
         compose.onNodeWithText(context.getString(R.string.day_header_hidden)).performClick()
         save()
