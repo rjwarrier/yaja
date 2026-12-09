@@ -66,9 +66,8 @@ fun NavigationSection(
             }
 
     SettingsConnectedGroup {
-        PreferenceChoiceRow(
+        SettingsSegmentedChoiceRow(
             title = R.string.settings_navigation_mode_title,
-            subtitle = R.string.settings_navigation_mode_subtitle,
             options = listOf(R.string.settings_nav_mode_floating to NavigationChromeMode.FLOATING_BAR,
                 R.string.settings_nav_mode_panel to NavigationChromeMode.EXPRESSIVE_PANEL),
             selected = navigationChromeMode, onSelected = onNavigationChromeModeChange

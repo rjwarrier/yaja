@@ -144,10 +144,14 @@ class SettingsAuditUiTest {
         compose.onNodeWithText(context.getString(R.string.settings_nav_todos_title)).assertIsNotEnabled()
         tap(R.string.settings_review_people_places)
         tap(R.string.settings_nav_todos_title)
-        tap(R.string.settings_navigation_mode_title)
-        compose.onNodeWithText(context.getString(R.string.settings_nav_mode_panel)).performClick(); save()
+        chooseInline(R.string.settings_navigation_mode_title, R.string.settings_nav_mode_panel)
         compose.onNodeWithText(context.getString(R.string.settings_show_labels_bottom_panel_title)).performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertTrue(navigation.showTodosInNavBar); assertFalse(navigation.showKeywordsInNavBar) }
+        chooseInline(R.string.settings_navigation_mode_title, R.string.settings_nav_mode_floating)
+        compose.onNodeWithText(context.getString(R.string.settings_show_labels_bottom_panel_title)).assertDoesNotExist()
+        compose.runOnIdle { assertEquals(NavigationChromeMode.FLOATING_BAR, navigation.navigationChromeMode) }
+        chooseInline(R.string.settings_navigation_mode_title, R.string.settings_nav_mode_panel)
+        compose.runOnIdle { assertEquals(NavigationChromeMode.EXPRESSIVE_PANEL, navigation.navigationChromeMode) }
         screenshot("navigation")
     }
 

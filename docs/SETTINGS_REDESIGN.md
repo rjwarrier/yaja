@@ -99,3 +99,9 @@ Validation: debug and instrumentation builds passed, along with **146 JVM tests 
 Entry style (Cards / Flat) and Default screen (Home / Today) now reuse the same inline pill selector. Tapping an option applies it immediately, and tapping the selected option skips the update. Existing preference values and search targets remain unchanged.
 
 Validation: debug and instrumentation builds passed, and all six targeted device checks passed, covering both directions of selection, journal dependencies, preference persistence and narrow-screen layout. The updated build is installed on the connected phone.
+
+### Navigation mode
+
+Navigation & gestures now uses the same inline pill selector for Navigation mode (Floating / Panel), applying changes on tap. Existing navigation limits, panel-label visibility, preference values and search targets are preserved.
+
+Validation: debug and instrumentation builds passed. Both targeted device checks passed, covering mode switching in both directions, panel-label visibility, navigation limits and preference persistence. The narrow-screen screenshot was visually inspected, and the build is installed on the connected phone.
