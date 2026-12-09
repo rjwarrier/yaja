@@ -59,7 +59,7 @@ The audit did not run import, restore, storage migration, biometric enrollment o
 
 Appearance now has three connected groups instead of five: **Style** (theme, colors and app icon), **Text & display** (font, text scales, compact layout and interface size), and **Layout & motion** (capture-button placement and animations). App icon and motion no longer create standalone sections. Conditional font controls remain beside their parent setting.
 
-The Colors panel also places color source, intensity and background tint in one connected list. Intensity and tint use the existing Save/Cancel choice editor; palette previews and personal theme tools remain available. Preference keys, search identifiers and destinations are unchanged.
+The Colors panel also places color source, intensity and background tint in one connected list. Intensity and tint now use inline segmented choices; palette previews and personal theme tools remain available. Preference keys, search identifiers and destinations are unchanged.
 
 Consolidation validation: debug and instrumentation builds passed, all 142 JVM tests passed, and both targeted Appearance device checks passed, including font sizing, capture-button placement, animation selection, color-panel search, and tint saving. The updated layout was visually inspected on the connected phone.
 
@@ -82,3 +82,14 @@ The App icon selector now uses an adaptive, scrollable grid of artwork previews 
 Save forwards a changed selection to the existing icon-change confirmation; Cancel leaves the icon unchanged, and saving the current icon causes no update. Grid entries use stable icon IDs and radio-selection semantics.
 
 Validation: debug and instrumentation builds and all 146 JVM tests passed. Two targeted phone checks passed, covering preview visibility, selected state, cancellation, scrolling to the final icon, saving, unchanged saves, and the surrounding Appearance controls. The picker screenshot was visually inspected, and the build is installed on the phone.
+
+
+## YATA-style visual choices — 9 December 2026
+
+Reviewed YATA's open Appearance screen, its `SegmentedControl.kt`, and the 8 December settings commits `9bf6608` and `535e3c0`. Yaja now uses a similar pill track with a sliding selected surface for theme mode, font family, capture-button position, animation level, color source, color intensity and background tint.
+
+These short choice sets apply immediately on tap and skip unchanged selections. Font labels preview their actual typefaces. Existing storage keys, enum values, search targets, the three Appearance groups and app-icon preview grid remain unchanged. Text/display-size lists and detailed numeric controls keep their focused editors and Save/Cancel behavior.
+
+The shared control measures translated labels, respects text scaling and right-to-left layout, and scrolls when options cannot fit without clipping. Selected choices are brought into view, use radio-selection semantics and retain a minimum 48 dp touch height. The indicator honors the user's animation preference. Layout is derived from current constraints rather than retaining item positions from global callbacks.
+
+Validation: debug and instrumentation builds passed, along with **146 JVM tests and 27 device checks**. Coverage includes immediate selection, unchanged-selection write counts, dependent font controls, color-panel search, narrow layouts, enlarged text, RTL visibility and preference persistence. Appearance screenshots from the isolated test screen were visually inspected. The build is installed on the connected phone; opening the normal app requires its existing biometric unlock.

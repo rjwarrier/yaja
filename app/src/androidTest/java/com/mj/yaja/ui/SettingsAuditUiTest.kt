@@ -16,6 +16,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mj.yaja.R
 import com.mj.yaja.data.*
@@ -65,6 +66,11 @@ class SettingsAuditUiTest {
         }
     }
     private fun tap(res: Int) = compose.onNodeWithText(context.getString(res)).performScrollTo().performClick()
+    private fun chooseInline(title: Int, option: Int) {
+        compose.onNodeWithTag("settings-segment-row-$title").performScrollTo()
+        tap(option)
+        compose.onNodeWithText(context.getString(option)).assertIsSelected()
+    }
     private fun save() = compose.onNodeWithText(context.getString(R.string.action_save)).performClick()
     private fun setSlider(value: Float) = compose.onNode(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo)).performSemanticsAction(SemanticsActions.SetProgress) { it(value) }
     private fun screenshot(name: String) {
@@ -94,17 +100,13 @@ class SettingsAuditUiTest {
     @Test fun appearanceControlsAndDependentFontSettings() {
         show { AppearanceContent() }
         screenshot("appearance-top")
-        // Font has a group label as well as a row title; select its clickable ancestor.
-        compose.onAllNodesWithText(context.getString(R.string.settings_font)).onLast().performScrollTo().performClick()
-        compose.onNodeWithText(context.getString(R.string.settings_font_mono)).performClick(); save()
+        chooseInline(R.string.settings_font, R.string.settings_font_mono)
         tap(R.string.settings_mono_weight_title); setSlider(600f); save()
         tap(R.string.settings_follow_ui_font_scale_label)
         compose.onAllNodesWithText(context.getString(R.string.settings_data_font_size_label)).onLast().performScrollTo().performClick()
         compose.onNodeWithText(context.getString(R.string.settings_size_larger)).performClick(); save()
-        compose.onAllNodesWithText(context.getString(R.string.settings_layout_label)).onLast().performScrollTo().performClick()
-        compose.onNodeWithText(context.getString(R.string.settings_fab_side_left_short)).performClick(); save()
-        tap(R.string.settings_journal_animations_title)
-        compose.onNodeWithText(context.getString(R.string.settings_journal_animations_reduced)).performClick(); save()
+        chooseInline(R.string.settings_layout_label, R.string.settings_fab_side_left_short)
+        chooseInline(R.string.settings_journal_animations_title, R.string.settings_journal_animations_reduced)
         compose.runOnIdle {
             assertEquals(AnimationPreference.REDUCED, journal.animationPreference)
             assertEquals(AppFontFamily.MONO, appearance.appFontFamily)
@@ -119,8 +121,7 @@ class SettingsAuditUiTest {
         show { SettingsSearchFocus(SettingsSearchEntryId.BACKGROUND_TINT.name) { AppearanceContent() } }
         compose.waitUntil(5000) { compose.onAllNodesWithText(context.getString(R.string.settings_background_tint_title)).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(context.getString(R.string.settings_background_tint_title)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.settings_background_tint_title)).performClick()
-        compose.onNodeWithText(context.getString(R.string.settings_background_tint_rich)).performClick(); save()
+        chooseInline(R.string.settings_background_tint_title, R.string.settings_background_tint_rich)
         compose.runOnIdle { assertEquals(BackgroundTintLevel.RICH, appearance.backgroundTintLevel) }
         val bitmap = compose.onAllNodes(hasScrollAction()).onLast().captureToImage().asAndroidBitmap()
         File(context.getExternalFilesDir(null), "settings-audit-color-panel.png").outputStream().use {
@@ -335,6 +336,44 @@ class SettingsAuditUiTest {
         compose.runOnIdle { assertEquals(AppIcon.WORDMARK, selectedIcon); assertEquals(1, writes) }
         tap(R.string.settings_app_icon_label); save()
         compose.runOnIdle { assertEquals(1, writes) }
+    }
+
+    @Test fun inlineAppearanceChoicesApplyOnceAndKeepAllOptionsReachable() {
+        var selected by mutableStateOf(ThemePreference.SYSTEM)
+        var writes = 0
+        show { SettingsSegmentedChoiceRow(R.string.settings_theme,
+            listOf(R.string.settings_theme_system to ThemePreference.SYSTEM,
+                R.string.settings_theme_light to ThemePreference.LIGHT,
+                R.string.settings_theme_dark to ThemePreference.DARK,
+                R.string.settings_theme_amoled to ThemePreference.AMOLED),
+            selected, { selected = it; writes++ }) }
+        tap(R.string.settings_theme_amoled)
+        compose.onNodeWithText(context.getString(R.string.settings_theme_amoled)).assertIsSelected()
+        tap(R.string.settings_theme_amoled)
+        tap(R.string.settings_theme_light)
+        compose.runOnIdle { assertEquals(2, writes); assertEquals(ThemePreference.LIGHT, selected) }
+        screenshot("segmented-theme")
+    }
+
+    @Test fun largeRtlSegmentsRevealTheSelectedOptionAndBothEnds() {
+        var selected by mutableStateOf(ThemePreference.AMOLED)
+        show {
+            CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                SettingsSegmentedChoiceRow(R.string.settings_theme,
+                    listOf(R.string.settings_theme_system to ThemePreference.SYSTEM,
+                        R.string.settings_theme_light to ThemePreference.LIGHT,
+                        R.string.settings_theme_dark to ThemePreference.DARK,
+                        R.string.settings_theme_amoled to ThemePreference.AMOLED),
+                    selected, { selected = it },
+                    labelStyle = { MaterialTheme.typography.labelLarge.copy(fontSize = 24.sp) })
+            }
+        }
+        compose.onNodeWithText(context.getString(R.string.settings_theme_amoled)).assertIsDisplayed().assertIsSelected()
+        tap(R.string.settings_theme_system)
+        compose.onNodeWithText(context.getString(R.string.settings_theme_system)).assertIsSelected()
+        tap(R.string.settings_theme_amoled)
+        compose.runOnIdle { assertEquals(ThemePreference.AMOLED, selected) }
+        screenshot("segmented-rtl")
     }
 
     @Composable private fun JournalContent() {

@@ -132,6 +132,9 @@ fun AppearanceSection(
     animationPreference: AnimationPreference = AnimationPreference.FULL,
     onAnimationPreferenceChange: (AnimationPreference) -> Unit = {}
 ) {
+    val customFamily = remember(customFontPath, monoFontWeight) {
+        com.mj.yaja.ui.theme.customFontFamily(customFontPath, monoFontWeight)
+    }
     val panelColors = appearancePanelColors()
     val activePersonalThemeSlot =
         personalThemeSlots.firstOrNull { it.slotId == activePersonalThemeSlotId }
@@ -140,7 +143,7 @@ fun AppearanceSection(
     val animationStyle = LocalAnimationPreference.current
     SettingsGroupHeading(stringResource(R.string.settings_appearance_style_group))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(title = R.string.settings_theme, subtitle = R.string.settings_theme,
+        SettingsSegmentedChoiceRow(title = R.string.settings_theme,
             options = listOf(R.string.settings_theme_system to ThemePreference.SYSTEM,
                 R.string.settings_theme_light to ThemePreference.LIGHT,
                 R.string.settings_theme_dark to ThemePreference.DARK,
@@ -152,17 +155,17 @@ fun AppearanceSection(
             searchEntries = setOf(SettingsSearchEntryId.PERSONAL_THEMES, SettingsSearchEntryId.COLOR_INTENSITY, SettingsSearchEntryId.BACKGROUND_TINT)
         ) {
             SettingsConnectedGroup {
-                PreferenceChoiceRow(title = R.string.settings_colors_label, subtitle = R.string.settings_colors_label,
+                SettingsSegmentedChoiceRow(title = R.string.settings_colors_label,
                     options = listOf(R.string.settings_color_source_material_you to ColorSource.MATERIAL_YOU,
                         R.string.settings_font_custom to ColorSource.CUSTOM),
                     selected = colorSource, onSelected = onColorSourceSelected)
-                PreferenceChoiceRow(title = R.string.settings_color_intensity_title, subtitle = R.string.settings_color_intensity_title,
+                SettingsSegmentedChoiceRow(title = R.string.settings_color_intensity_title,
                     options = listOf(R.string.settings_intensity_muted to ThemeColorIntensity.MUTED,
                         R.string.settings_intensity_normal to ThemeColorIntensity.NORMAL,
                         R.string.settings_intensity_vivid to ThemeColorIntensity.VIVID,
                         R.string.settings_intensity_pop to ThemeColorIntensity.POP),
                     selected = themeColorIntensity, onSelected = onThemeColorIntensitySelected)
-                PreferenceChoiceRow(title = R.string.settings_background_tint_title, subtitle = R.string.settings_background_tint_title,
+                SettingsSegmentedChoiceRow(title = R.string.settings_background_tint_title,
                     options = listOf(R.string.settings_background_tint_clean to BackgroundTintLevel.CLEAN,
                         R.string.settings_background_tint_soft to BackgroundTintLevel.SOFT,
                         R.string.settings_background_tint_rich to BackgroundTintLevel.RICH,
@@ -259,12 +262,20 @@ fun AppearanceSection(
     }
     SettingsGroupHeading(stringResource(R.string.settings_appearance_text_display_group))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(title = R.string.settings_font, subtitle = R.string.settings_font,
+        SettingsSegmentedChoiceRow(title = R.string.settings_font,
             options = listOf(R.string.settings_font_sans to AppFontFamily.SANS_SERIF,
                 R.string.settings_font_serif to AppFontFamily.SERIF,
                 R.string.settings_font_mono to AppFontFamily.MONO,
                 R.string.settings_font_custom to AppFontFamily.CUSTOM),
-            selected = appFontFamily, onSelected = onFontFamilySelected)
+            selected = appFontFamily, onSelected = onFontFamilySelected,
+            labelStyle = { family ->
+                MaterialTheme.typography.labelLarge.copy(fontFamily = when (family) {
+                    AppFontFamily.SANS_SERIF -> com.mj.yaja.ui.theme.GoogleSansFamily
+                    AppFontFamily.SERIF -> com.mj.yaja.ui.theme.LibreBaskervilleFamily
+                    AppFontFamily.MONO -> com.mj.yaja.ui.theme.JetBrainsMono
+                    AppFontFamily.CUSTOM -> customFamily
+                })
+            })
         if (appFontFamily == AppFontFamily.MONO) SettingsSliderRow(
             title = stringResource(R.string.settings_mono_weight_title),
             summary = stringResource(R.string.settings_mono_weight_title), value = monoFontWeight.toFloat(),
@@ -297,11 +308,11 @@ fun AppearanceSection(
     }
     SettingsGroupHeading(stringResource(R.string.settings_appearance_layout_motion_group))
     SettingsConnectedGroup {
-        PreferenceChoiceRow(title = R.string.settings_layout_label, subtitle = R.string.settings_layout_desc,
+        SettingsSegmentedChoiceRow(title = R.string.settings_layout_label,
             options = listOf(R.string.settings_fab_side_left_short to FabPlacement.LEFT, R.string.settings_fab_side_right_short to FabPlacement.RIGHT),
             selected = fabPlacement, onSelected = onFabPlacementSelected)
-        PreferenceChoiceRow(
-            title = R.string.settings_journal_animations_title, subtitle = R.string.settings_journal_animations_subtitle,
+        SettingsSegmentedChoiceRow(
+            title = R.string.settings_journal_animations_title,
             options = listOf(R.string.settings_journal_animations_full to AnimationPreference.FULL,
                 R.string.settings_journal_animations_reduced to AnimationPreference.REDUCED,
                 R.string.settings_journal_animations_off to AnimationPreference.OFF),
