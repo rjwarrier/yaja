@@ -1,13 +1,37 @@
 # Changelog
 
-## Unreleased
+## 3.2 - December 10, 2026
 
-- Reduce repeated layout work in Journal settings and avoid creating hidden Today-button animations in Small Display mode.
+### Summary
+- Redesigned Settings with clearer groups, consistent connected rows, visual choices, and more complete search.
+- Improved journaling on small screens with Small Display mode, flexible day headers, and reliable entry reordering.
+- Added calendar-file imports and a Settings shortcut on Home.
 
+### New
+- Open or share `.ics` and `.vcs` calendar files to create journal events with their date, time, title, location, and notes. Files with multiple events offer a checklist of up to 12 events, then open the selected drafts in sequence. Drafts wait until the app is unlocked.
 - Add Appearance → Small Display: compact journal header, collapsible search, one floating action button, tighter cards and spacing, and responsive settings choices. Existing font and header preferences are retained.
-
-- Fix entry reordering with a dedicated drag handle while retaining long-press selection for deletion. Reorder by entry key and save once when dragging ends.
 - Add saved Full, Compact, and Hidden day header modes in Journal settings. Compact retains the day title; Hidden keeps date navigation only.
+- Preview launcher icons in a scrollable selection grid before confirming an icon change.
+- Open Settings directly from the Home dashboard's Search and Settings capsule; Back returns to Home.
+
+### Improved
+- Organize Settings around Journaling, Personalization, Data & privacy, and Help & app, with consistent row spacing, current-value summaries, accessible switches, and focused editors.
+- Consolidate Appearance into related groups and move language, date, calendar, and motion preferences to their appropriate settings sections.
+- Use inline segmented choices for short option lists, including theme, font, colors, animation, entry style, default screen, navigation mode, calendar density, day header, first day of week, and date order.
+- Adapt settings controls to narrow screens, enlarged text, translated labels, and right-to-left layouts; respect the selected animation level.
+- Expand settings search coverage and direct results to the relevant configuration page or control.
+- Avoid redundant preference writes, repeated search work, and unnecessary layout and hidden-animation work. Color sliders commit on release rather than on every drag update.
+
+### Fixed
+- Fix entry reordering with a dedicated drag handle while retaining long-press selection for deletion. Reorder by entry key and save once when dragging ends.
+- Preserve pending confirmations and editor drafts through recreation; Cancel leaves saved values unchanged.
+- Constrain numeric drafts to supported values and avoid rounding errors when saving integer settings.
+- Disable conflicting storage changes and new imports during an active import or storage migration.
+- Format storage labels and backup timestamps using the app language and locale.
+
+### Release
+- Version name `3.2`, version code `97`; minimum Android 8.0 (API 26), target API 36.
+- Changes since the previous published release, `v3.1.6`.
 
 ## 3.1.6 - September 14, 2026
 
