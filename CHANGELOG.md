@@ -32,6 +32,9 @@
 ### Release
 - Version name `3.2`, version code `97`; minimum Android 8.0 (API 26), target API 36.
 - Changes since the previous published release, `v3.1.6`.
+- Signed APK and AAB built successfully; signatures match Vayana and Yaja `v3.1.6`.
+- All 146 JVM unit tests passed. APK version and SDK metadata verified.
+- Full release lint did not pass: 272 errors and 1,193 warnings, including plural/translation coverage, API-level checks, and resource/intent checks. These findings are unresolved in this release. No new on-device UI checks were run for this release.
 
 ## 3.1.6 - September 14, 2026
 
