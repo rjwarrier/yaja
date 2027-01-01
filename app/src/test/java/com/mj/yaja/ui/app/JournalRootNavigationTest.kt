@@ -1,6 +1,7 @@
 package com.mj.yaja.ui.app
 
 import com.mj.yaja.data.DefaultScreenPreference
+import com.mj.yaja.ui.navigation.Route
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -35,5 +36,14 @@ class JournalRootNavigationTest {
         assertEquals(false, journalTabShowsHome("home", home))
         assertEquals(true, journalTabShowsHome("calendar", home))
         assertEquals(false, journalTabShowsHome("calendar", today))
+    }
+
+    @Test
+    fun onlyThePinAndOnboardingScreensGateTheJournal() {
+        assertEquals(listOf(true, true), listOf("PinLock", "Onboarding").map {
+            isGateRoute(if (it == "PinLock") Route.PinLock.path else Route.Onboarding.path)
+        })
+        assertEquals(false, isGateRoute(Route.Dashboard.path))
+        assertEquals(false, isGateRoute(null))
     }
 }

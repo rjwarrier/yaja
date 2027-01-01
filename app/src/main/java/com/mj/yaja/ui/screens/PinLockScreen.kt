@@ -37,7 +37,7 @@ import kotlinx.coroutines.delay
 
 /** Walk the ContextWrapper chain to find the underlying FragmentActivity.
  *  LocalContext.current in Compose is often a wrapped context, so a direct cast fails. */
-private fun Context.findFragmentActivity(): FragmentActivity? {
+internal fun Context.findFragmentActivity(): FragmentActivity? {
     var ctx = this
     while (ctx is ContextWrapper) {
         if (ctx is FragmentActivity) return ctx

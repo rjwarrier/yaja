@@ -109,12 +109,12 @@ object AppIconManager {
         // Disabling every other alias is bookkeeping the user never waits on — the
         // new icon is already active by this point. With this many icon choices,
         // doing it as N sequential setComponentEnabledSetting Binder calls on the
-        // caller's thread is a real jank risk, so it runs off-thread; on API 31+
+        // caller's thread is a real jank risk, so it runs off-thread; on API 33+
         // it's also batched into a single call via setComponentEnabledSettings
         // instead of one round-trip per icon.
         CoroutineScope(Dispatchers.IO).launch {
             val others = AppIcon.entries.filter { it != icon }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 pm.setComponentEnabledSettings(
                     others.map { other ->
                         PackageManager.ComponentEnabledSetting(

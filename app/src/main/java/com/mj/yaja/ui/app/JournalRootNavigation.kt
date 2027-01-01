@@ -7,6 +7,10 @@ import com.mj.yaja.ui.navigation.Route
 internal fun DefaultScreenPreference.rootRoute(): String =
     if (this == DefaultScreenPreference.HOME) Route.Dashboard.path else Route.Home.path
 
+/** Screens that stand in front of the journal. Nothing may open over them or slide out from them. */
+internal fun isGateRoute(route: String?): Boolean =
+    route == Route.PinLock.path || route == Route.Onboarding.path
+
 /**
  * Whether the shared Journal tab stands for Home (house) rather than a day (open book): the one on
  * screen, or from any other tab the one tapping it will open.

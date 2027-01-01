@@ -105,6 +105,7 @@ fun AppNavigationDrawer(
         Box(modifier = Modifier.fillMaxSize()) {
         ModalNavigationDrawer(
                 drawerState = drawerState,
+                gesturesEnabled = !com.mj.yaja.ui.app.isGateRoute(currentRoute),
                 drawerContent = {
                         val drawerScrollState = rememberScrollState()
                         ModalDrawerSheet(

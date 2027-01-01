@@ -313,6 +313,17 @@ internal fun buildSaveMutationLabel(
         "Saving..."
     }
 
+/** Above this a draft isn't kept: Android rejects saved state much past a megabyte. */
+private const val MAX_SAVED_DRAFT_CHARS = 100_000
+
+internal val DraftTextSaver = androidx.compose.runtime.saveable.Saver<androidx.compose.ui.text.input.TextFieldValue, Any>(
+    save = { value ->
+        if (value.text.length > MAX_SAVED_DRAFT_CHARS) null
+        else with(androidx.compose.ui.text.input.TextFieldValue.Saver) { save(value) }
+    },
+    restore = { androidx.compose.ui.text.input.TextFieldValue.Saver.restore(it) }
+)
+
 internal fun buildDefaultRecordedTime(
     editingEntry: String?,
     recordedTimeFormatter: DateTimeFormatter,

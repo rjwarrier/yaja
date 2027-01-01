@@ -21,6 +21,7 @@ import com.mj.yaja.ui.theme.JournalTheme
 import com.mj.yaja.ui.screens.CalendarEventPickerDialog
 import com.mj.yaja.ui.viewmodel.ExternalOpenRequest
 import com.mj.yaja.ui.viewmodel.JournalViewModel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 
 @Composable
@@ -119,6 +120,10 @@ fun JournalApp(
 
             LaunchedEffect(Unit) {
                 viewModel.externalOpenRequests.collect { request ->
+                    // Widgets can ask while the PIN is up; opening now would put the journal over it.
+                    combine(viewModel.shouldLock, navController.currentBackStackEntryFlow) { lock, entry ->
+                        !lock && !isGateRoute(entry.destination.route)
+                    }.first { it }
                     when (request) {
                         is ExternalOpenRequest.Date -> {
                             navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
@@ -174,17 +179,19 @@ fun JournalApp(
 
             val shouldLock by viewModel.shouldLock.collectAsStateWithLifecycle()
             LaunchedEffect(shouldLock, currentRoute) {
-                if (shouldLock && currentRoute != Route.PinLock.path) {
+                if (!shouldLock || currentRoute == null) return@LaunchedEffect
+                // Already on the PIN screen counts as handled, or unlocking would lock again.
+                if (currentRoute != Route.PinLock.path) {
+                    drawerState.snapTo(DrawerValue.Closed)
                     val root = navController.journalRootRoute(defaultScreenPreference)
-                    // Above the Dashboard an open editor stays on the stack, so locking
-                    // mid-entry doesn't throw the draft away.
-                    val keepDraft =
-                        root == Route.Dashboard.path && currentRoute == Route.AddEntry.path
+                    // An open editor stays on the stack, so locking mid-entry doesn't throw the
+                    // draft away.
+                    val keepDraft = currentRoute == Route.AddEntry.path
                     navController.navigate(Route.PinLock.path) {
                         if (root != null && !keepDraft) popUpTo(root)
                     }
-                    viewModel.onLockHandled()
                 }
+                viewModel.onLockHandled()
             }
 
             val topLevelRoutes = remember(

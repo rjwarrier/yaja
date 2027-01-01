@@ -211,6 +211,7 @@ fun DashboardScreen(
 
         val showBottomBar by viewModel.showBottomBar.collectAsStateWithLifecycle()
         val navigationChromeMode by viewModel.navigationChromeMode.collectAsStateWithLifecycle()
+        val fabPlacement by viewModel.fabPlacement.collectAsStateWithLifecycle()
         val showBottomPanelLabels by viewModel.showBottomPanelLabels.collectAsStateWithLifecycle()
         val fabBottomPadding =
                 if (showBottomBar) {
@@ -348,6 +349,12 @@ fun DashboardScreen(
                                 onSettings = onNavigateToSettings
                         )
                 },
+                floatingActionButtonPosition =
+                        if (fabPlacement == com.mj.yaja.data.FabPlacement.LEFT) {
+                                androidx.compose.material3.FabPosition.Start
+                        } else {
+                                androidx.compose.material3.FabPosition.End
+                        },
                 floatingActionButton = {
                         // The screen's one write action, kept in thumb reach.
                         val fabLabel = stringResource(

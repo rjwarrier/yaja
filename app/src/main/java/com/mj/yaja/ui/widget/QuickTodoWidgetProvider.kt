@@ -121,12 +121,12 @@ class QuickTodoWidgetProvider : AppWidgetProvider() {
 
         override fun onEnabled(context: Context) {
                 super.onEnabled(context)
-                context.sendBroadcast(Intent(ACTION_WIDGET_STATUS_CHANGED))
+                context.sendBroadcast(Intent(ACTION_WIDGET_STATUS_CHANGED).setPackage(context.packageName))
         }
 
         override fun onDisabled(context: Context) {
                 super.onDisabled(context)
-                context.sendBroadcast(Intent(ACTION_WIDGET_STATUS_CHANGED))
+                context.sendBroadcast(Intent(ACTION_WIDGET_STATUS_CHANGED).setPackage(context.packageName))
         }
 
         override fun onUpdate(

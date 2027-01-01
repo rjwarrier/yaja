@@ -65,6 +65,25 @@ class DashboardSupportTest {
     }
 
     @Test
+    fun timeRangesAreLeftAlone() {
+        assertEquals("10:30 - 11:30 Standup", tidyEventTime("10:30 - 11:30 Standup"))
+        assertEquals("4:30 pm - 5 pm Call", tidyEventTime("4:30 pm - 5 pm Call"))
+    }
+
+    @Test
+    fun sameDayEventsFollowTheClock() {
+        val day = LocalDate.of(2027, 1, 1)
+        val events = listOf("18:00 Dinner", "9 am Walk", "12:15 pm Lunch").mapIndexed { i, text ->
+            EventItem(day, i, mentionedTime = com.mj.yaja.data.extractMentionedEventTime(text), displayText = text)
+        }
+        assertEquals(
+            listOf("9 am Walk", "12:15 pm Lunch", "18:00 Dinner"),
+            buildDashboardAgenda(emptyList(), events, day, maxShown = 3).shown.map { it.text }
+        )
+        assertEquals(0, eventMinutes("12 AM"))
+    }
+
+    @Test
     fun streakGoalMovesOnOnceReached() {
         assertEquals(7, nextStreakGoal(1))
         assertEquals(365, nextStreakGoal(315))

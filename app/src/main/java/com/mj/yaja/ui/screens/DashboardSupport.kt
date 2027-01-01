@@ -73,14 +73,29 @@ internal fun buildDashboardAgenda(
                         .map { AgendaItem(it.date, it.displayText, isEvent = false, isOverdue = false) } +
                         events.filter {
                                 !it.date.isBefore(today) && !it.date.isAfter(horizon) && it.displayText.isNotBlank()
-                        }.map { AgendaItem(it.date, it.displayText, isEvent = true, isOverdue = false) }
+                        }.sortedBy { eventMinutes(it.mentionedTime) }.map { AgendaItem(it.date, it.displayText, isEvent = true, isOverdue = false) }
                 ).sortedBy { it.date }
         val ordered = overdue.take(1) + ahead + overdue.drop(1)
         val shown = ordered.take(maxShown)
         return DashboardAgenda(shown, ordered.size - shown.size)
 }
 
-private val LEADING_TIME = Regex("""^(\d{1,2}:\d{2}(?:\s?[AaPp][Mm])?)\s*[:\-–]\s+""")
+private val EVENT_TIME = Regex("""^(\d{1,2})(?:\.(\d{2}))? (AM|PM|Hrs)$""")
+
+/** Minutes into the day for a time as the event index stores it ("6.30 PM"); untimed comes first. */
+internal fun eventMinutes(mentionedTime: String?): Int {
+        val (hour, minute, suffix) = EVENT_TIME.find(mentionedTime.orEmpty())?.destructured ?: return -1
+        val hours = when (suffix) {
+                "AM" -> hour.toInt() % 12
+                "PM" -> hour.toInt() % 12 + 12
+                else -> hour.toInt()
+        }
+        return hours * 60 + (minute.toIntOrNull() ?: 0)
+}
+
+// Not when another time follows: "10:30 - 11:30 Standup" is a range.
+private val LEADING_TIME =
+        Regex("""^(\d{1,2}:\d{2}(?:\s?[AaPp][Mm])?)\s*[:\-–]\s+(?!\d{1,2}(?::\d{2}|\s?[AaPp][Mm]\b))""")
 
 /** "18:00 : Dinner" reads as "18:00 · Dinner". */
 internal fun tidyEventTime(text: String): String = LEADING_TIME.replace(text, "$1 · ")

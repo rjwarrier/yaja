@@ -63,17 +63,20 @@ import java.util.LinkedHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -185,8 +188,9 @@ class JournalViewModel(
 
     private val _toastEvents = MutableSharedFlow<String>()
     val toastEvents: SharedFlow<String> = _toastEvents
-    private val _externalOpenRequests = MutableSharedFlow<ExternalOpenRequest>()
-    val externalOpenRequests: SharedFlow<ExternalOpenRequest> = _externalOpenRequests
+    // A channel, so a widget tap that starts the app waits for the UI instead of being dropped.
+    private val _externalOpenRequests = Channel<ExternalOpenRequest>(Channel.BUFFERED)
+    val externalOpenRequests: Flow<ExternalOpenRequest> = _externalOpenRequests.receiveAsFlow()
     // StateFlow (not SharedFlow) so drafts that arrive before the UI collects, or while the
     // PIN screen is up, wait until JournalApp can open Add Entry for them.
     private val _eventDrafts = MutableStateFlow<List<EventDraft>>(emptyList())
@@ -283,7 +287,9 @@ class JournalViewModel(
     val privacySecuritySettingsUiState = settingsFeature.privacySecuritySettingsUiState
     val carryForwardTodosEnabled = settingsFeature.carryForwardTodosEnabled
 
-    private val _shouldLock = MutableStateFlow(false)
+    // Starts locked: after Android kills the app in the background, navigation restores the screen
+    // that was open rather than the PIN screen.
+    private val _shouldLock = MutableStateFlow(isPinEnabled.value)
     val shouldLock: StateFlow<Boolean> = _shouldLock.asStateFlow()
 
     /** Called from MainActivity.onStart with the timestamp of last user activity. */
@@ -960,11 +966,11 @@ class JournalViewModel(
                 }
                 if (entry != null) {
                     startEditing(entry, entryIndex)
-                    _externalOpenRequests.emit(ExternalOpenRequest.Entry(date, entryIndex))
+                    _externalOpenRequests.send(ExternalOpenRequest.Entry(date, entryIndex))
                     return@launch
                 }
             }
-            _externalOpenRequests.emit(ExternalOpenRequest.Date(date))
+            _externalOpenRequests.send(ExternalOpenRequest.Date(date))
         }
     }
 

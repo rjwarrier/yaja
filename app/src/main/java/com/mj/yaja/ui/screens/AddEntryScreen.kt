@@ -69,7 +69,10 @@ fun AddEntryScreen(
         val motionPreference = LocalAnimationPreference.current
         val today = remember { LocalDate.now() }
 
-        var isEditingMode by remember { mutableStateOf(editingEntry == null) }
+        // Drafts outlive the PIN screen and rotation. Keyed by entry, so text from an entry that is no
+        // longer open after a restart can't come back as a new one.
+        val draftKey = "draft-${editingEntry?.hashCode()}"
+        var isEditingMode by rememberSaveable(key = "$draftKey-mode") { mutableStateOf(editingEntry == null) }
         var isFocusMode by rememberSaveable { mutableStateOf(false) }
         val entryRevisitMetadata =
                 remember(editingEntry) {
@@ -96,13 +99,13 @@ fun AddEntryScreen(
                 remember(editingEntry) { buildInitialEntryKind(editingEntry) }
 
         var textFieldValue by
-                remember(initialText) {
+                rememberSaveable(initialText, stateSaver = DraftTextSaver, key = "$draftKey-text") {
                         mutableStateOf(
                                 buildInitialEntryTextFieldValue(initialText)
                         )
                 }
         var selectedEntryKind by
-                remember(editingEntry, initialEntryKind) { mutableStateOf(initialEntryKind) }
+                rememberSaveable(editingEntry, initialEntryKind, key = "$draftKey-kind") { mutableStateOf(initialEntryKind) }
         // Shared calendar event: applied after the initial state so it counts as unsaved
         // and back asks before discarding it.
         LaunchedEffect(Unit) {
@@ -121,7 +124,7 @@ fun AddEntryScreen(
         }
         var selectedListMode by remember { mutableStateOf(ListInsertMode.NONE) }
         val defaultRecordedTime =
-                remember(editingEntry) {
+                rememberSaveable(editingEntry, key = "$draftKey-default-time") {
                         buildDefaultRecordedTime(
                                 editingEntry = editingEntry,
                                 recordedTimeFormatter = recordedTimeFormatter,
@@ -129,7 +132,7 @@ fun AddEntryScreen(
                         )
                 }
         var selectedRecordedTime by
-                remember(editingEntry, defaultRecordedTime) { mutableStateOf(defaultRecordedTime) }
+                rememberSaveable(editingEntry, defaultRecordedTime, key = "$draftKey-time") { mutableStateOf(defaultRecordedTime) }
         var showTimePicker by remember { mutableStateOf(false) }
         var showEventInputDialog by remember { mutableStateOf(false) }
         val hasUnsavedChanges =

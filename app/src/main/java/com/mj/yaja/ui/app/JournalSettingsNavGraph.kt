@@ -1,6 +1,9 @@
 package com.mj.yaja.ui.app
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.screens.findFragmentActivity
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -58,22 +61,26 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                         viewModel.shouldShowOnboarding.collectAsStateWithLifecycle()
                 val defaultScreenPreference by
                         viewModel.defaultScreenPreference.collectAsStateWithLifecycle()
+                // Back leaves the app. Popping would reveal the journal underneath.
+                val activity = LocalContext.current.findFragmentActivity()
+                BackHandler { activity?.moveTaskToBack(true) }
                 PinLockScreen(
                         mode = PinMode.ENTER,
                         checkPin = { viewModel.checkPin(it) },
                         onEnterCorrect = {
-                                val destination =
-                                        when {
-                                                shouldShowOnboarding -> Route.Onboarding.path
-                                                defaultScreenPreference ==
-                                                        com.mj.yaja.data.DefaultScreenPreference.HOME ->
-                                                        Route.Dashboard.path
-                                                else -> Route.Home.path
+                                // PIN and fingerprint can both succeed; only the first may leave.
+                                if (navController.currentDestination?.route == Route.PinLock.path) {
+                                        if (!shouldShowOnboarding && navController.previousBackStackEntry != null) {
+                                                // Relocked: whatever was open is still underneath.
+                                                navController.popBackStack()
+                                        } else {
+                                                val destination =
+                                                        if (shouldShowOnboarding) Route.Onboarding.path
+                                                        else defaultScreenPreference.rootRoute()
+                                                navController.navigate(destination) {
+                                                        popUpTo(Route.PinLock.path) { inclusive = true }
+                                                }
                                         }
-                                navController.navigate(destination) {
-                                        popUpTo(Route.PinLock.path) { inclusive = true }
-                                        // Relocking leaves the root below the PIN screen.
-                                        launchSingleTop = true
                                 }
                         },
                         onSetupComplete = {},

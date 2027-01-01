@@ -17,6 +17,11 @@
 - Count upcoming events over the same 10 days on Home and Todos.
 
 ### Fixed
+- Close ways past the PIN screen: Back, the side menu, widgets, and reopening after Android closed the app.
+- Keep unsaved writing when the app locks or the phone is rotated.
+- Open the right day from a widget when the app wasn't running.
+- Stop changing the app icon from crashing on Android 12.
+- Follow the left/right button setting on Home, order same-day events by time, and leave time ranges intact.
 - Keep floating buttons clear of the bottom bar, and Home text readable, when text is large.
 - Count only visible words. Hidden entry times were included in Home, Statistics, and heatmap totals; saved totals are corrected once.
 - Return to Home with one Back press when Home is the default screen; tabs no longer pile up.
