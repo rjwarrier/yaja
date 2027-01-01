@@ -1,0 +1,35 @@
+package com.mj.yaja.ui.app
+
+import androidx.navigation.NavHostController
+import com.mj.yaja.data.DefaultScreenPreference
+import com.mj.yaja.ui.navigation.Route
+
+internal fun DefaultScreenPreference.rootRoute(): String =
+    if (this == DefaultScreenPreference.HOME) Route.Dashboard.path else Route.Home.path
+
+/**
+ * The journal screen everything else is stacked on: the Default Screen when it is on the back
+ * stack, otherwise whichever of Dashboard/Today is. Null before either has been opened, such as
+ * behind the PIN lock. The graph's start destination can't stand in for this, because it is the
+ * PIN screen whenever a PIN is set.
+ */
+internal fun journalRootRoute(
+    preference: DefaultScreenPreference,
+    isOnBackStack: (String) -> Boolean
+): String? =
+    listOf(preference.rootRoute(), Route.Dashboard.path, Route.Home.path).firstOrNull(isOnBackStack)
+
+internal fun NavHostController.journalRootRoute(preference: DefaultScreenPreference): String? =
+    journalRootRoute(preference) { route -> runCatching { getBackStackEntry(route) }.isSuccess }
+
+/**
+ * Opens [route] directly above the journal root, so Back always returns there. Popping to a fixed
+ * "home" was silently ignored when the app had opened on the Dashboard, and every tab piled up.
+ */
+internal fun NavHostController.navigateFromRoot(route: String, preference: DefaultScreenPreference) {
+    val root = journalRootRoute(preference)
+    navigate(route) {
+        launchSingleTop = true
+        if (root != null) popUpTo(root) { inclusive = root == route }
+    }
+}

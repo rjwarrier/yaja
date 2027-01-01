@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Ce ar face ziua de mâine una bună?</string>
     <string name="dashboard_write_first_entry">Scrie prima ta intrare</string>
     <string name="dashboard_write_today">Scrie intrarea de azi</string>
-    <string name="dashboard_continue_today">Continuă intrarea de azi</string>
+    <string name="dashboard_continue_today">Adaugă la ziua de azi</string>
     <string name="dashboard_glance_todos_format">%1$d sarcini</string>
     <string name="dashboard_glance_events_format">%1$d evenimente</string>
     <string name="dashboard_glance_overdue_format">%1$d restante</string>

@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Τι θα έκανε το αύριο καλό;</string>
     <string name="dashboard_write_first_entry">Γράψτε την πρώτη σας καταχώριση</string>
     <string name="dashboard_write_today">Γράψτε τη σημερινή καταχώριση</string>
-    <string name="dashboard_continue_today">Συνεχίστε τη σημερινή καταχώριση</string>
+    <string name="dashboard_continue_today">Προσθήκη στο σήμερα</string>
     <string name="dashboard_glance_todos_format">%1$d εργασίες</string>
     <string name="dashboard_glance_events_format">%1$d εκδηλώσεις</string>
     <string name="dashboard_glance_overdue_format">%1$d εκπρόθεσμα</string>

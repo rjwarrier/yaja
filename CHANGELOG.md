@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Improved
+- Combine "on this day" memories into one swipeable card on the Home dashboard.
+- Show the floating write button on Home only after the main write button scrolls away.
+- Show today's latest entry on Home, and use greetings that suit a day already written.
+- Improve week-strip and clock contrast, and enlarge the "All entries" tap area.
+- Count upcoming events over the same 10 days on Home and Todos.
+
+### Fixed
+- Return to Home with one Back press when Home is the default screen; tabs no longer pile up.
+- Highlight the Journal tab when returning to Home.
+- Start a new entry from Home instead of reopening one last viewed.
+
 ## 3.2 - December 10, 2026
 
 ### Summary

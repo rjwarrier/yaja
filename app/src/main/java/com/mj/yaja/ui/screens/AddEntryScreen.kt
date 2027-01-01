@@ -327,6 +327,15 @@ fun AddEntryScreen(
 
         BackHandler(enabled = hasUnsavedChanges && !isSaving) { showDiscardDialog = true }
 
+        // Same as the toolbar's back: without this the entry just viewed stayed "being edited",
+        // and the next "new entry" reopened it, possibly against a different day.
+        BackHandler(
+                enabled = editingEntry != null && !hasUnsavedChanges && !isSaving && !isFocusMode
+        ) {
+                viewModel.clearEditing()
+                onNavigateBack()
+        }
+
         val dayFormatter = remember { DateTimeFormatter.ofPattern("dd") }
         val monthYearFormatter = remember { DateTimeFormatter.ofPattern("MMMM, yyyy") }
         val weekdayFormatter = remember { DateTimeFormatter.ofPattern("EEEE") }

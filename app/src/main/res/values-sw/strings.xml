@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Nini kitafanya kesho iwe nzuri?</string>
     <string name="dashboard_write_first_entry">Andika andiko lako la kwanza</string>
     <string name="dashboard_write_today">Andika andiko la leo</string>
-    <string name="dashboard_continue_today">Endelea na andiko la leo</string>
+    <string name="dashboard_continue_today">Ongeza kwa leo</string>
     <string name="dashboard_glance_todos_format">Kazi %1$d</string>
     <string name="dashboard_glance_events_format">Matukio %1$d</string>
     <string name="dashboard_glance_overdue_format">%1$d zilizochelewa</string>

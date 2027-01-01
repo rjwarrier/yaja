@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Yini engenza kusasa kube kuhle?</string>
     <string name="dashboard_write_first_entry">Bhala okokuqala kwakho</string>
     <string name="dashboard_write_today">Bhala okwanamuhla</string>
-    <string name="dashboard_continue_today">Qhubeka nokwanamuhla</string>
+    <string name="dashboard_continue_today">Engeza kokwanamuhla</string>
     <string name="dashboard_glance_todos_format">%1$d okumele kwenziwe</string>
     <string name="dashboard_glance_events_format">%1$d imicimbi</string>
     <string name="dashboard_glance_overdue_format">%1$d asedlulelwe isikhathi</string>

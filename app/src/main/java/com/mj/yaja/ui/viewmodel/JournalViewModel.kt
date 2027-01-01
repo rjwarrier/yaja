@@ -105,7 +105,12 @@ sealed interface ExternalOpenRequest {
     data class Entry(val date: LocalDate, val entryIndex: Int) : ExternalOpenRequest
 }
 
-data class DashboardEntrySnapshot(val preview: String?, val wordCount: Int)
+/** [preview] is the day's first entry; [latestPreview] the last one that has any visible text. */
+data class DashboardEntrySnapshot(
+    val preview: String?,
+    val wordCount: Int,
+    val latestPreview: String? = preview
+)
 
 class JournalViewModel(
         internal val fileManager: MarkdownFileManager,
@@ -1555,13 +1560,17 @@ class JournalViewModel(
         if (missing.isNotEmpty()) {
             val metrics = getTimelineMetrics(missing)
             coroutineScope {
-                val previewDeferredByDate = missing.associateWith { date ->
-                    async { getTimelinePreview(date) }
+                val entriesDeferredByDate = missing.associateWith { date ->
+                    async(Dispatchers.IO) { fileManager.getEntriesForDate(date) }
                 }
-                previewDeferredByDate.forEach { (date, deferred) ->
+                entriesDeferredByDate.forEach { (date, deferred) ->
+                    val entries = deferred.await()
                     loaded[date] = DashboardEntrySnapshot(
-                        preview = deferred.await(),
-                        wordCount = metrics[date]?.wordCount ?: 0
+                        preview = entries.firstOrNull(),
+                        wordCount = metrics[date]?.wordCount ?: 0,
+                        latestPreview = entries.lastOrNull {
+                            com.mj.yaja.ui.utils.MarkdownUtils.stripMetadata(it).isNotBlank()
+                        }
                     )
                 }
             }

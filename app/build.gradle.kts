@@ -59,6 +59,13 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        // Release code signed with the debug key, so performance can be measured on a device that
+        // already has a debug install without uninstalling it and losing its data.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Điều gì sẽ làm ngày mai tốt đẹp?</string>
     <string name="dashboard_write_first_entry">Viết mục đầu tiên</string>
     <string name="dashboard_write_today">Viết mục hôm nay</string>
-    <string name="dashboard_continue_today">Tiếp tục mục hôm nay</string>
+    <string name="dashboard_continue_today">Thêm vào hôm nay</string>
     <string name="dashboard_glance_todos_format">%1$d việc cần làm</string>
     <string name="dashboard_glance_events_format">%1$d sự kiện</string>
     <string name="dashboard_glance_overdue_format">%1$d quá hạn</string>

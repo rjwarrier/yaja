@@ -84,25 +84,23 @@ internal fun NavGraphBuilder.addCoreJournalRoutes(
                         onOpenDrawer = onOpenDrawer,
                         onNavigateToAddEntry = { navController.navigate(Route.AddEntry.path) },
                         onOpenToday = {
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToCalendar = {
                                 viewModel.refreshCalendarDates()
-                                navController.navigate(Route.Calendar.path) { popUpTo(Route.Home.path) }
+                                navController.navigateFromRoot(Route.Calendar.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToTimeline = {
                                 navController.navigate(Route.Timeline.path)
                         },
                         onNavigateToStatistics = {
-                                navController.navigate(Route.Statistics.path) { popUpTo(Route.Home.path) }
+                                navController.navigateFromRoot(Route.Statistics.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToBackup = {
-                                navController.navigate(Route.DataRecovery.path) { popUpTo(Route.Home.path) }
+                                navController.navigateFromRoot(Route.DataRecovery.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToTasks = {
-                                navController.navigate(Route.Todos.path) { popUpTo(Route.Home.path) }
+                                navController.navigateFromRoot(Route.Todos.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToSettings = {
                                 navController.navigate(Route.Settings.path) { launchSingleTop = true }
@@ -117,9 +115,7 @@ internal fun NavGraphBuilder.addCoreJournalRoutes(
                         onNavigateToTimeline = { navController.navigate(Route.Timeline.path) },
                         onDateSelected = { date ->
                                 viewModel.selectDate(date)
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         },
                         onDateSelectedForEntry = { date ->
                                 viewModel.selectDate(date)
@@ -134,9 +130,7 @@ internal fun NavGraphBuilder.addCoreJournalRoutes(
                         onNavigateBack = { navController.popBackStack() },
                         onNavigateToDate = { date ->
                                 viewModel.selectDate(date)
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         }
                 )
         }
@@ -146,9 +140,7 @@ internal fun NavGraphBuilder.addCoreJournalRoutes(
                         onNavigateBack = { navController.popBackStack() },
                         onJumpToToday = {
                                 viewModel.selectDate(LocalDate.now())
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         }
                 )
         }

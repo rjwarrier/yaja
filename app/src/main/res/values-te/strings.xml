@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">రేపటిని మంచి రోజుగా చేసేది ఏమిటి?</string>
     <string name="dashboard_write_first_entry">మీ మొదటి ఎంట్రీని రాయండి</string>
     <string name="dashboard_write_today">ఈరోజు ఎంట్రీని రాయండి</string>
-    <string name="dashboard_continue_today">ఈరోజు ఎంట్రీని కొనసాగించండి</string>
+    <string name="dashboard_continue_today">ఈరోజుకు జోడించండి</string>
     <string name="dashboard_glance_todos_format">%1$d పనులు</string>
     <string name="dashboard_glance_events_format">%1$d ఈవెంట్‌లు</string>
     <string name="dashboard_glance_overdue_format">%1$d పెండింగ్</string>

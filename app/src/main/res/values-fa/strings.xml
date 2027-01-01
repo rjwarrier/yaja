@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">چه چیزی فردا را روز خوبی می‌کند؟</string>
     <string name="dashboard_write_first_entry">اولین نوشته خود را بنویسید</string>
     <string name="dashboard_write_today">نوشتهٔ امروز را بنویسید</string>
-    <string name="dashboard_continue_today">ادامه نوشتهٔ امروز</string>
+    <string name="dashboard_continue_today">افزودن به امروز</string>
     <string name="dashboard_glance_todos_format">%1$d کار</string>
     <string name="dashboard_glance_events_format">%1$d رویداد</string>
     <string name="dashboard_glance_overdue_format">%1$d عقب‌افتاده</string>

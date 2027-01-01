@@ -121,10 +121,7 @@ fun JournalApp(
                 viewModel.externalOpenRequests.collect { request ->
                     when (request) {
                         is ExternalOpenRequest.Date -> {
-                            navController.navigate(Route.Home.path) {
-                                launchSingleTop = true
-                                popUpTo(Route.Home.path) { inclusive = true }
-                            }
+                            navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         }
                         is ExternalOpenRequest.Entry -> {
                             navController.navigate(Route.AddEntry.path) {
@@ -178,8 +175,13 @@ fun JournalApp(
             val shouldLock by viewModel.shouldLock.collectAsStateWithLifecycle()
             LaunchedEffect(shouldLock, currentRoute) {
                 if (shouldLock && currentRoute != Route.PinLock.path) {
+                    val root = navController.journalRootRoute(defaultScreenPreference)
+                    // Above the Dashboard an open editor stays on the stack, so locking
+                    // mid-entry doesn't throw the draft away.
+                    val keepDraft =
+                        root == Route.Dashboard.path && currentRoute == Route.AddEntry.path
                     navController.navigate(Route.PinLock.path) {
-                        popUpTo(Route.Home.path)
+                        if (root != null && !keepDraft) popUpTo(root)
                     }
                     viewModel.onLockHandled()
                 }

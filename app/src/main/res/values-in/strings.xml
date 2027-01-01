@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Apa yang akan membuat besok menyenangkan?</string>
     <string name="dashboard_write_first_entry">Tulis entri pertamamu</string>
     <string name="dashboard_write_today">Tulis entri hari ini</string>
-    <string name="dashboard_continue_today">Lanjutkan entri hari ini</string>
+    <string name="dashboard_continue_today">Tambahkan ke hari ini</string>
     <string name="dashboard_glance_todos_format">%1$d tugas</string>
     <string name="dashboard_glance_events_format">%1$d acara</string>
     <string name="dashboard_glance_overdue_format">%1$d terlambat</string>

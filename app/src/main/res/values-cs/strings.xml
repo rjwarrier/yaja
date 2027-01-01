@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Co by udělalo zítřek dobrým?</string>
     <string name="dashboard_write_first_entry">Napsat první záznam</string>
     <string name="dashboard_write_today">Napsat dnešní záznam</string>
-    <string name="dashboard_continue_today">Pokračovat v dnešním záznamu</string>
+    <string name="dashboard_continue_today">Přidat k dnešku</string>
     <string name="dashboard_glance_todos_format">%1$d úkolů</string>
     <string name="dashboard_glance_events_format">%1$d událostí</string>
     <string name="dashboard_glance_overdue_format">%1$d po termínu</string>

@@ -27,9 +27,7 @@ internal fun NavGraphBuilder.addInsightRoutes(
                         onOpenDrawer = onOpenDrawer,
                         onNavigateToDate = { date ->
                                 viewModel.selectDate(date)
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         },
                         onSurpriseMeNavigate = { date ->
                                 viewModel.selectDate(date)
@@ -58,9 +56,7 @@ internal fun NavGraphBuilder.addInsightRoutes(
                         onNavigateBack = { navController.popBackStack() },
                         onNavigateToDate = { date ->
                                 viewModel.selectDate(date)
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         }
                 )
         }
@@ -98,9 +94,7 @@ internal fun NavGraphBuilder.addInsightRoutes(
                         onNavigateBack = { navController.popBackStack() },
                         onNavigateToDate = { date ->
                                 viewModel.selectDate(date)
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToKeyword = { relatedKeywordId ->
                                 if (relatedKeywordId != keywordId) {

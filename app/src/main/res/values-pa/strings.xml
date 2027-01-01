@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">ਕੱਲ੍ਹ ਨੂੰ ਚੰਗਾ ਕੀ ਬਣਾਏਗਾ?</string>
     <string name="dashboard_write_first_entry">ਆਪਣੀ ਪਹਿਲੀ ਐਂਟਰੀ ਲਿਖੋ</string>
     <string name="dashboard_write_today">ਅੱਜ ਦੀ ਐਂਟਰੀ ਲਿਖੋ</string>
-    <string name="dashboard_continue_today">ਅੱਜ ਦੀ ਐਂਟਰੀ ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="dashboard_continue_today">ਅੱਜ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="dashboard_glance_todos_format">%1$d ਕੰਮ</string>
     <string name="dashboard_glance_events_format">%1$d ਸਮਾਗਮ</string>
     <string name="dashboard_glance_overdue_format">%1$d ਬਕਾਇਆ</string>

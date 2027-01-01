@@ -72,6 +72,8 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                                         }
                                 navController.navigate(destination) {
                                         popUpTo(Route.PinLock.path) { inclusive = true }
+                                        // Relocking leaves the root below the PIN screen.
+                                        launchSingleTop = true
                                 }
                         },
                         onSetupComplete = {},
@@ -168,9 +170,7 @@ internal fun NavGraphBuilder.addSecurityAndSettingsRoutes(
                                 navController.navigate(Route.DataPrivacyDashboard.path)
                         },
                         onNavigateToJournal = {
-                                navController.navigate(Route.Home.path) {
-                                        popUpTo(Route.Home.path) { inclusive = true }
-                                }
+                                navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                         },
                         onNavigateToCalendar = {
                                 viewModel.refreshCalendarDates()

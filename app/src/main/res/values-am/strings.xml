@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">ነገን ጥሩ የሚያደርገው ምንድን ነው?</string>
     <string name="dashboard_write_first_entry">የመጀመሪያ ማስታወሻዎን ይጻፉ</string>
     <string name="dashboard_write_today">የዛሬውን ማስታወሻ ይጻፉ</string>
-    <string name="dashboard_continue_today">የዛሬውን ማስታወሻ ይቀጥሉ</string>
+    <string name="dashboard_continue_today">ወደ ዛሬ ያክሉ</string>
     <string name="dashboard_glance_todos_format">%1$d የሚሰሩ ነገሮች</string>
     <string name="dashboard_glance_events_format">%1$d ክንውኖች</string>
     <string name="dashboard_glance_overdue_format">%1$d ጊዜው ያለፈ</string>

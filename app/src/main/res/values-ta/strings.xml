@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">நாளையை நல்ல நாளாக்குவது எது?</string>
     <string name="dashboard_write_first_entry">உங்கள் முதல் பதிவை எழுதுங்கள்</string>
     <string name="dashboard_write_today">இன்றைய பதிவை எழுதுங்கள்</string>
-    <string name="dashboard_continue_today">இன்றைய பதிவைத் தொடருங்கள்</string>
+    <string name="dashboard_continue_today">இன்றில் சேர்க்கவும்</string>
     <string name="dashboard_glance_todos_format">%1$d செய்யவேண்டியவை</string>
     <string name="dashboard_glance_events_format">%1$d நிகழ்வுகள்</string>
     <string name="dashboard_glance_overdue_format">%1$d நிலுவையில்</string>

@@ -110,10 +110,11 @@ fun ExpressiveBottomNavigationPanel(
     val visible = rememberAppEntrance(delayMillis = 120)
     val motionPreference = LocalAnimationPreference.current
     val density = LocalDensity.current
-    val selectedRoute = if (currentRoute == Route.RecurringTasks.path) {
-        Route.Todos.path
-    } else {
-        currentRoute
+    val selectedRoute = when (currentRoute) {
+        Route.RecurringTasks.path -> Route.Todos.path
+        // Dashboard and Today share the Journal tab.
+        Route.Dashboard.path -> Route.Home.path
+        else -> currentRoute
     }
     val journalLabel = stringResource(R.string.nav_journal)
     val calendarLabel = stringResource(R.string.nav_calendar)

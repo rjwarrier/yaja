@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">明日を良い日にするには？</string>
     <string name="dashboard_write_first_entry">最初のエントリーを書く</string>
     <string name="dashboard_write_today">今日のエントリーを書く</string>
-    <string name="dashboard_continue_today">今日のエントリーを続ける</string>
+    <string name="dashboard_continue_today">今日に追加</string>
     <string name="dashboard_glance_todos_format">%1$d件のToDo</string>
     <string name="dashboard_glance_events_format">%1$d件の予定</string>
     <string name="dashboard_glance_overdue_format">%1$d 件が期限切れ</string>

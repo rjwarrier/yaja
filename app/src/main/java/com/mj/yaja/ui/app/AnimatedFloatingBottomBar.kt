@@ -66,10 +66,11 @@ fun AnimatedFloatingBottomBar(
     showStatisticsInNavBar: Boolean = false
 ) {
     val haptics = LocalHapticFeedback.current
-    val selectedRoute = if (currentRoute == Route.RecurringTasks.path) {
-        Route.Todos.path
-    } else {
-        currentRoute
+    val selectedRoute = when (currentRoute) {
+        Route.RecurringTasks.path -> Route.Todos.path
+        // Dashboard and Today share the Journal tab.
+        Route.Dashboard.path -> Route.Home.path
+        else -> currentRoute
     }
     val motionPreference = LocalAnimationPreference.current
     val density = LocalDensity.current

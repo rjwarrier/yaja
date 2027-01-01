@@ -120,12 +120,7 @@ fun JournalScaffold(
     // the choice survives navigating away and back. Long-pressing flips that setting (and
     // persists it), rather than just navigating once.
     val defaultScreenPreference by viewModel.defaultScreenPreference.collectAsStateWithLifecycle()
-    val homeTargetRoute =
-        if (defaultScreenPreference == DefaultScreenPreference.HOME) {
-            Route.Dashboard.path
-        } else {
-            Route.Home.path
-        }
+    val homeTargetRoute = defaultScreenPreference.rootRoute()
 
     val onLongPressHome: () -> Unit = {
         val newPreference =
@@ -135,10 +130,9 @@ fun JournalScaffold(
                 DefaultScreenPreference.HOME
             }
         viewModel.setDefaultScreenPreference(newPreference)
-        val newTargetRoute =
-            if (newPreference == DefaultScreenPreference.HOME) Route.Dashboard.path else Route.Home.path
-        navController.navigate(newTargetRoute) {
-            popUpTo(Route.Home.path) { inclusive = true }
+        // The new default replaces the old one as root rather than stacking above it.
+        navController.navigate(newPreference.rootRoute()) {
+            popUpTo(navController.graph.id) { inclusive = true }
         }
     }
 
@@ -167,35 +161,33 @@ fun JournalScaffold(
                     currentRoute = currentRoute,
                     onNavigateHome = {
                         if (currentRoute != homeTargetRoute) {
-                            navController.navigate(homeTargetRoute) {
-                                popUpTo(Route.Home.path) { inclusive = true }
-                            }
+                            navController.navigateFromRoot(homeTargetRoute, defaultScreenPreference)
                         }
                     },
                     onNavigateCalendar = {
                         if (currentRoute != Route.Calendar.path) {
                             viewModel.refreshCalendarDates()
-                            navController.navigate(Route.Calendar.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Calendar.path, defaultScreenPreference)
                         }
                     },
                     onNavigateLookback = {
                         if (currentRoute != Route.Lookback.path) {
-                            navController.navigate(Route.Lookback.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Lookback.path, defaultScreenPreference)
                         }
                     },
                     onNavigateStatistics = {
                         if (currentRoute != Route.Statistics.path) {
-                            navController.navigate(Route.Statistics.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Statistics.path, defaultScreenPreference)
                         }
                     },
                     onNavigateTodos = {
                         if (currentRoute != Route.Todos.path) {
-                            navController.navigate(Route.Todos.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Todos.path, defaultScreenPreference)
                         }
                     },
                     onNavigateKeywords = {
                         if (currentRoute != Route.Keywords.path) {
-                            navController.navigate(Route.Keywords.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Keywords.path, defaultScreenPreference)
                         }
                     },
                     onLongPressHome = onLongPressHome,
@@ -210,35 +202,33 @@ fun JournalScaffold(
                     currentRoute = currentRoute,
                     onNavigateHome = {
                         if (currentRoute != homeTargetRoute) {
-                            navController.navigate(homeTargetRoute) {
-                                popUpTo(Route.Home.path) { inclusive = true }
-                            }
+                            navController.navigateFromRoot(homeTargetRoute, defaultScreenPreference)
                         }
                     },
                     onNavigateCalendar = {
                         if (currentRoute != Route.Calendar.path) {
                             viewModel.refreshCalendarDates()
-                            navController.navigate(Route.Calendar.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Calendar.path, defaultScreenPreference)
                         }
                     },
                     onNavigateLookback = {
                         if (currentRoute != Route.Lookback.path) {
-                            navController.navigate(Route.Lookback.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Lookback.path, defaultScreenPreference)
                         }
                     },
                     onNavigateStatistics = {
                         if (currentRoute != Route.Statistics.path) {
-                            navController.navigate(Route.Statistics.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Statistics.path, defaultScreenPreference)
                         }
                     },
                     onNavigateTodos = {
                         if (currentRoute != Route.Todos.path) {
-                            navController.navigate(Route.Todos.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Todos.path, defaultScreenPreference)
                         }
                     },
                     onNavigateKeywords = {
                         if (currentRoute != Route.Keywords.path) {
-                            navController.navigate(Route.Keywords.path) { popUpTo(Route.Home.path) }
+                            navController.navigateFromRoot(Route.Keywords.path, defaultScreenPreference)
                         }
                     },
                     onLongPressHome = onLongPressHome,
@@ -256,29 +246,29 @@ fun JournalScaffold(
         scope = scope,
         currentRoute = currentRoute ?: Route.Home.path,
         onNavigateToDashboard = {
-            navController.navigate(Route.Dashboard.path) { popUpTo(Route.Home.path) }
+            navController.navigateFromRoot(Route.Dashboard.path, defaultScreenPreference)
         },
         onNavigateToJournal = {
-            navController.navigate(Route.Home.path) { popUpTo(Route.Home.path) { inclusive = true } }
+            navController.navigateFromRoot(Route.Home.path, defaultScreenPreference)
         },
         onNavigateToCalendar = {
             viewModel.refreshCalendarDates()
-            navController.navigate(Route.Calendar.path) { popUpTo(Route.Home.path) }
+            navController.navigateFromRoot(Route.Calendar.path, defaultScreenPreference)
         },
-        onNavigateToLookback = { navController.navigate(Route.Lookback.path) { popUpTo(Route.Home.path) } },
-        onNavigateToStatistics = { navController.navigate(Route.Statistics.path) { popUpTo(Route.Home.path) } },
-        onNavigateToKeywords = { navController.navigate(Route.Keywords.path) { popUpTo(Route.Home.path) } },
-        onNavigateToShortcodes = { navController.navigate(Route.Shortcodes.path) { popUpTo(Route.Home.path) } },
-        onNavigateToTodos = { navController.navigate(Route.Todos.path) { popUpTo(Route.Home.path) } },
-        onNavigateToRebuildCache = { navController.navigate(Route.RebuildCache.path) { popUpTo(Route.Home.path) } },
+        onNavigateToLookback = { navController.navigateFromRoot(Route.Lookback.path, defaultScreenPreference) },
+        onNavigateToStatistics = { navController.navigateFromRoot(Route.Statistics.path, defaultScreenPreference) },
+        onNavigateToKeywords = { navController.navigateFromRoot(Route.Keywords.path, defaultScreenPreference) },
+        onNavigateToShortcodes = { navController.navigateFromRoot(Route.Shortcodes.path, defaultScreenPreference) },
+        onNavigateToTodos = { navController.navigateFromRoot(Route.Todos.path, defaultScreenPreference) },
+        onNavigateToRebuildCache = { navController.navigateFromRoot(Route.RebuildCache.path, defaultScreenPreference) },
         onBackupData = { viewModel.backupData(context) },
         showBackupReminder = backupTooOld,
-        onNavigateToSettings = { navController.navigate(Route.Settings.path) { popUpTo(Route.Home.path) } },
+        onNavigateToSettings = { navController.navigateFromRoot(Route.Settings.path, defaultScreenPreference) },
         onNavigateToHelp = {
-                navController.navigate(Route.HelpAboutSettings.path) { popUpTo(Route.Home.path) }
+                navController.navigateFromRoot(Route.HelpAboutSettings.path, defaultScreenPreference)
         },
         onNavigateToShare = {
-                navController.navigate(Route.ShareApp.path) { popUpTo(Route.Home.path) }
+                navController.navigateFromRoot(Route.ShareApp.path, defaultScreenPreference)
         },
         showStatistics = showStatistics,
         showLookbackInNavBar = showLookbackInNavBar,

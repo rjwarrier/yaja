@@ -138,7 +138,7 @@ internal fun TodosScreenContent(
     var laterTodosExpanded by rememberSaveable { mutableStateOf(false) }
     
     val today = remember { java.time.LocalDate.now() }
-    val farFutureCutoff = remember(today) { today.plusDays(10) }
+    val farFutureCutoff = remember(today) { today.plusDays(UPCOMING_HORIZON_DAYS) }
     
     val openTodos = remember(todos) { todos.filter { !it.isChecked } }
     val doneTodos = remember(todos) { todos.filter { it.isChecked } }

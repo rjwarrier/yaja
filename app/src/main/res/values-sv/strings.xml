@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">Vad skulle göra morgondagen bra?</string>
     <string name="dashboard_write_first_entry">Skriv din första anteckning</string>
     <string name="dashboard_write_today">Skriv dagens anteckning</string>
-    <string name="dashboard_continue_today">Fortsätt dagens anteckning</string>
+    <string name="dashboard_continue_today">Lägg till i dag</string>
     <string name="dashboard_glance_todos_format">%1$d att göra</string>
     <string name="dashboard_glance_events_format">%1$d händelser</string>
     <string name="dashboard_glance_overdue_format">%1$d försenade</string>

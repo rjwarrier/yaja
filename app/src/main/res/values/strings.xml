@@ -233,7 +233,7 @@
     <string name="dashboard_prompt_8">What would make tomorrow good?</string>
     <string name="dashboard_write_first_entry">Write your first entry</string>
     <string name="dashboard_write_today">Write today\'s entry</string>
-    <string name="dashboard_continue_today">Continue today\'s entry</string>
+    <string name="dashboard_continue_today">Add to today</string>
     <string name="dashboard_glance_todos_format">%1$d to-dos</string>
     <string name="dashboard_glance_events_format">%1$d events</string>
     <string name="dashboard_glance_overdue_format">%1$d overdue</string>

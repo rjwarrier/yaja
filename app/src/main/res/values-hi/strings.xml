@@ -210,7 +210,7 @@
     <string name="dashboard_prompt_8">कल को अच्छा क्या बनाएगा?</string>
     <string name="dashboard_write_first_entry">अपनी पहली प्रविष्टि लिखें</string>
     <string name="dashboard_write_today">आज की प्रविष्टि लिखें</string>
-    <string name="dashboard_continue_today">आज की प्रविष्टि जारी रखें</string>
+    <string name="dashboard_continue_today">आज में जोड़ें</string>
     <string name="dashboard_glance_todos_format">%1$d कार्य</string>
     <string name="dashboard_glance_events_format">%1$d घटनाएँ</string>
     <string name="dashboard_glance_overdue_format">%1$d बकाया</string>
