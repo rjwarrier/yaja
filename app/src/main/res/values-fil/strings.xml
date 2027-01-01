@@ -1662,4 +1662,8 @@ Ang</string>
     <string name="settings_day_header_mode_subtitle">Piliin ang layout ng header ng araw sa journal.</string>
     <string name="settings_small_display">Maliit na display</string>
     <string name="settings_small_display_subtitle">Gumamit ng compact na layout nang hindi pinaliliit ang teksto.</string>
+    <string name="settings_nerd_widgets_share_title">Ibahagi sa Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Hayaan ang Nerd Widgets app na ipakita ang iyong mga bilang, gagawin, at event sa home screen.</string>
+    <string name="settings_nerd_widgets_titles_title">Ipakita ang mga pamagat habang naka-lock</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Kapag naka-on ang PIN lock, hindi ipinapakita ng mga widget nito ang mga pamagat ng gagawin at event maliban kung io-on mo ito.</string>
 </resources>

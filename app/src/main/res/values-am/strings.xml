@@ -1654,4 +1654,8 @@
     <string name="settings_day_header_mode_subtitle">የቀን ራስጌውን አቀማመጥ ይምረጡ።</string>
     <string name="settings_small_display">ትንሽ ማሳያ</string>
     <string name="settings_small_display_subtitle">ጽሑፍን ሳያሳንሱ የታመቁ አቀማመጦችን ይጠቀሙ።</string>
+    <string name="settings_nerd_widgets_share_title">ለNerd Widgets አጋራ</string>
+    <string name="settings_nerd_widgets_share_subtitle">የNerd Widgets መተግበሪያ ቁጥሮችዎን፣ የሚሠሩ ነገሮችን እና ክስተቶችን በመነሻ ማያ ገጽ ላይ እንዲያሳይ ይፍቀዱ።</string>
+    <string name="settings_nerd_widgets_titles_title">ተቆልፎ ሳለ ርዕሶችን አሳይ</string>
+    <string name="settings_nerd_widgets_titles_subtitle">የPIN መቆለፊያ ሲበራ፣ ይህን ካላበሩ በስተቀር ምግብሮቹ የተግባር እና የክስተት ርዕሶችን አያሳዩም።</string>
 </resources>

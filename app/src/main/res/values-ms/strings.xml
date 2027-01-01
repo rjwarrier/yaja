@@ -1688,4 +1688,8 @@ Acara</string>
     <string name="settings_day_header_mode_subtitle">Pilih susun atur pengepala hari dalam jurnal.</string>
     <string name="settings_small_display">Paparan kecil</string>
     <string name="settings_small_display_subtitle">Gunakan susun atur padat tanpa mengecilkan teks.</string>
+    <string name="settings_nerd_widgets_share_title">Kongsi dengan Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Benarkan apl Nerd Widgets menunjukkan kiraan, tugasan dan acara anda pada skrin utama.</string>
+    <string name="settings_nerd_widgets_titles_title">Tunjukkan tajuk semasa dikunci</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Apabila kunci PIN dihidupkan, widgetnya tidak memaparkan tajuk tugasan dan acara melainkan anda menghidupkan pilihan ini.</string>
 </resources>

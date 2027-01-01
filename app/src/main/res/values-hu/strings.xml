@@ -1656,4 +1656,8 @@ Csak</string>
     <string name="settings_day_header_mode_subtitle">Válassza ki a nap fejlécének elrendezését.</string>
     <string name="settings_small_display">Kis kijelző</string>
     <string name="settings_small_display_subtitle">Használjon tömörebb elrendezést a szöveg kicsinyítése nélkül.</string>
+    <string name="settings_nerd_widgets_share_title">Megosztás a Nerd Widgets alkalmazással</string>
+    <string name="settings_nerd_widgets_share_subtitle">Engedélyezi, hogy a Nerd Widgets alkalmazás megjelenítse a számaidat, teendőidet és eseményeidet a kezdőképernyőn.</string>
+    <string name="settings_nerd_widgets_titles_title">Címek megjelenítése zárolt állapotban</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Bekapcsolt PIN-zár esetén a widgetjei elhagyják a teendők és események címét, hacsak be nem kapcsolod ezt.</string>
 </resources>

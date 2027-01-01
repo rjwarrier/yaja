@@ -1662,4 +1662,8 @@ ZXQPH1ZXQ ನ</string>
     <string name="settings_day_header_mode_subtitle">ದಿನಚರಿಯ ದಿನದ ಶೀರ್ಷಿಕೆಯ ವಿನ್ಯಾಸವನ್ನು ಆರಿಸಿ.</string>
     <string name="settings_small_display">ಸಣ್ಣ ಪರದೆ</string>
     <string name="settings_small_display_subtitle">ಪಠ್ಯವನ್ನು ಚಿಕ್ಕದಾಗಿಸದೆ ಸಾಂದ್ರ ವಿನ್ಯಾಸಗಳನ್ನು ಬಳಸಿ.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets ಜೊತೆ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="settings_nerd_widgets_share_subtitle">ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಎಣಿಕೆಗಳು, ಮಾಡಬೇಕಾದ ಕೆಲಸಗಳು ಮತ್ತು ಈವೆಂಟ್‌ಗಳನ್ನು ತೋರಿಸಲು Nerd Widgets ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಸಿ.</string>
+    <string name="settings_nerd_widgets_titles_title">ಲಾಕ್ ಆಗಿರುವಾಗ ಶೀರ್ಷಿಕೆಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN ಲಾಕ್ ಆನ್ ಆಗಿರುವಾಗ, ನೀವು ಇದನ್ನು ಆನ್ ಮಾಡದ ಹೊರತು ಅದರ ವಿಜೆಟ್‌ಗಳು ಕೆಲಸ ಮತ್ತು ಈವೆಂಟ್ ಶೀರ್ಷಿಕೆಗಳನ್ನು ತೋರಿಸುವುದಿಲ್ಲ.</string>
 </resources>

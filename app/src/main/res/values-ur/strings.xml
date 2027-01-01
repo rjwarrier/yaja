@@ -1655,4 +1655,8 @@
     <string name="settings_day_header_mode_subtitle">جرنل میں دن کی سرخی کی ترتیب منتخب کریں۔</string>
     <string name="settings_small_display">چھوٹا ڈسپلے</string>
     <string name="settings_small_display_subtitle">متن چھوٹا کیے بغیر مختصر ترتیب استعمال کریں۔</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets کے ساتھ شیئر کریں</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets ایپ کو ہوم اسکرین پر آپ کی گنتی، کام اور ایونٹس دکھانے دیں۔</string>
+    <string name="settings_nerd_widgets_titles_title">لاک ہونے پر عنوانات دکھائیں</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN لاک آن ہونے پر، جب تک آپ اسے آن نہ کریں اس کے ویجیٹس کاموں اور ایونٹس کے عنوانات نہیں دکھاتے۔</string>
 </resources>

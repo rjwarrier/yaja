@@ -1655,4 +1655,8 @@ Evento</string>
     <string name="settings_day_header_mode_subtitle">Elige el diseño del encabezado del día.</string>
     <string name="settings_small_display">Pantalla pequeña</string>
     <string name="settings_small_display_subtitle">Usa diseños compactos sin reducir el texto.</string>
+    <string name="settings_nerd_widgets_share_title">Compartir con Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Permite que la app Nerd Widgets muestre tus cifras, tareas y eventos en la pantalla de inicio.</string>
+    <string name="settings_nerd_widgets_titles_title">Mostrar títulos con el bloqueo activo</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Con el bloqueo por PIN activado, sus widgets omiten los títulos de tareas y eventos a menos que actives esta opción.</string>
 </resources>

@@ -1698,4 +1698,8 @@
     <string name="settings_day_header_mode_subtitle">اختر تخطيط عنوان اليوم في اليومية.</string>
     <string name="settings_small_display">شاشة صغيرة</string>
     <string name="settings_small_display_subtitle">استخدم تخطيطات مضغوطة دون تصغير النص.</string>
+    <string name="settings_nerd_widgets_share_title">المشاركة مع Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">السماح لتطبيق Nerd Widgets بعرض أعدادك ومهامك وأحداثك على الشاشة الرئيسية.</string>
+    <string name="settings_nerd_widgets_titles_title">إظهار العناوين أثناء القفل</string>
+    <string name="settings_nerd_widgets_titles_subtitle">عند تفعيل قفل PIN، لا تعرض أدواته عناوين المهام والأحداث إلا إذا فعّلت هذا الخيار.</string>
 </resources>

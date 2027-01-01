@@ -1661,4 +1661,8 @@
     <string name="settings_day_header_mode_subtitle">日記の日付ヘッダーのレイアウトを選択します。</string>
     <string name="settings_small_display">小さい画面</string>
     <string name="settings_small_display_subtitle">文字を小さくせずにコンパクトなレイアウトを使用します。</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets と共有</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets アプリがホーム画面に件数、ToDo、予定を表示できるようにします。</string>
+    <string name="settings_nerd_widgets_titles_title">ロック中もタイトルを表示</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN ロックがオンの場合、これをオンにしない限り、ウィジェットに ToDo と予定のタイトルは表示されません。</string>
 </resources>

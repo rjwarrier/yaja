@@ -6,6 +6,15 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
+data class JournalDaySummary(
+    val date: String,
+    val isStarred: Boolean,
+    val label: String,
+    val revisitOn: String?,
+    val wordCount: Int,
+    val entryCount: Int
+)
+
 @Dao
 interface JournalCacheDao {
     @Query("SELECT * FROM journal_day_cache WHERE journalId = :journalId AND date = :date LIMIT 1")
@@ -28,6 +37,10 @@ interface JournalCacheDao {
 
     @Query("SELECT * FROM journal_day_cache WHERE journalId = :journalId AND revisitOn IS NOT NULL ORDER BY date DESC")
     fun getRevisitDaysSync(journalId: String): List<JournalDayCacheEntity>
+
+    /** Every day without its text, which is most of the table. */
+    @Query("SELECT date, isStarred, label, revisitOn, wordCount, entryCount FROM journal_day_cache WHERE journalId = :journalId")
+    fun getDaySummariesSync(journalId: String): List<JournalDaySummary>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertOrUpdate(cache: JournalDayCacheEntity): Long

@@ -1660,4 +1660,8 @@ ZXQPH1ZXQ এর</string>
     <string name="settings_day_header_mode_subtitle">জার্নালের দিনের শিরোনামের বিন্যাস বেছে নিন।</string>
     <string name="settings_small_display">ছোট ডিসপ্লে</string>
     <string name="settings_small_display_subtitle">লেখা ছোট না করে সংক্ষিপ্ত বিন্যাস ব্যবহার করুন।</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets-এর সঙ্গে শেয়ার করুন</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets অ্যাপকে হোম স্ক্রিনে আপনার সংখ্যা, করণীয় ও ইভেন্ট দেখাতে দিন।</string>
+    <string name="settings_nerd_widgets_titles_title">লক থাকা অবস্থায় শিরোনাম দেখান</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN লক চালু থাকলে, আপনি এটি চালু না করা পর্যন্ত এর উইজেটে করণীয় ও ইভেন্টের শিরোনাম দেখানো হয় না।</string>
 </resources>

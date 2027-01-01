@@ -1656,4 +1656,8 @@
     <string name="settings_day_header_mode_subtitle">選擇日記的日期標題版面配置。</string>
     <string name="settings_small_display">小螢幕</string>
     <string name="settings_small_display_subtitle">使用精簡版面配置而不縮小文字。</string>
+    <string name="settings_nerd_widgets_share_title">與 Nerd Widgets 分享</string>
+    <string name="settings_nerd_widgets_share_subtitle">允許 Nerd Widgets 應用程式在主畫面上顯示你的統計數字、待辦事項和活動。</string>
+    <string name="settings_nerd_widgets_titles_title">鎖定時顯示標題</string>
+    <string name="settings_nerd_widgets_titles_subtitle">開啟 PIN 鎖定後，除非你開啟此選項，否則其小工具不會顯示待辦事項和活動的標題。</string>
 </resources>

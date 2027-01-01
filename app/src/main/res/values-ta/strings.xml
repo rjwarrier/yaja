@@ -1662,4 +1662,8 @@
     <string name="settings_day_header_mode_subtitle">நாட்குறிப்பின் நாள் தலைப்பின் அமைப்பைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="settings_small_display">சிறிய திரை</string>
     <string name="settings_small_display_subtitle">உரையைச் சிறிதாக்காமல் அடக்கமான அமைப்புகளைப் பயன்படுத்தவும்.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets உடன் பகிர்</string>
+    <string name="settings_nerd_widgets_share_subtitle">முகப்புத் திரையில் உங்கள் எண்ணிக்கைகள், செய்ய வேண்டியவை, நிகழ்வுகளைக் காட்ட Nerd Widgets ஆப்ஸை அனுமதிக்கவும்.</string>
+    <string name="settings_nerd_widgets_titles_title">பூட்டியிருக்கும்போது தலைப்புகளைக் காட்டு</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN பூட்டு இயக்கத்தில் இருக்கும்போது, இதை நீங்கள் இயக்காத வரை அதன் விட்ஜெட்டுகள் பணிகள், நிகழ்வுகளின் தலைப்புகளைக் காட்டாது.</string>
 </resources>

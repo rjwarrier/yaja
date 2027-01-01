@@ -1756,4 +1756,8 @@ Umcimbi we-</string>
     <string name="settings_day_header_mode_subtitle">Khetha ukwakheka kwesihloko sosuku kujenali.</string>
     <string name="settings_small_display">Isibonisi esincane</string>
     <string name="settings_small_display_subtitle">Sebenzisa izakhiwo eziminyene ngaphandle kokunciphisa umbhalo.</string>
+    <string name="settings_nerd_widgets_share_title">Yabelana ne-Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Vumela uhlelo lokusebenza lwe-Nerd Widgets lubonise izibalo zakho, okumele kwenziwe nemicimbi esikrinini sasekhaya.</string>
+    <string name="settings_nerd_widgets_titles_title">Bonisa izihloko ngenkathi kukhiyiwe</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Uma ukukhiya kwe-PIN kuvuliwe, amawijethi alo awazibonisi izihloko zemisebenzi nezemicimbi ngaphandle kokuthi uvule lokhu.</string>
 </resources>

@@ -1671,4 +1671,8 @@
     <string name="settings_day_header_mode_subtitle">Виберіть вигляд заголовка дня в щоденнику.</string>
     <string name="settings_small_display">Маленький екран</string>
     <string name="settings_small_display_subtitle">Використовуйте компактне компонування без зменшення тексту.</string>
+    <string name="settings_nerd_widgets_share_title">Ділитися з Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Дозволити застосунку Nerd Widgets показувати ваші лічильники, завдання та події на головному екрані.</string>
+    <string name="settings_nerd_widgets_titles_title">Показувати назви під час блокування</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Коли ввімкнено блокування PIN-кодом, його віджети приховують назви завдань і подій, якщо не ввімкнути цей параметр.</string>
 </resources>

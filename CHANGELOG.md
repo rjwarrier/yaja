@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### New
+- Share with Nerd Widgets: a Privacy & Security setting, off by default, that lets the Nerd Widgets app show journal counts, to-dos and events on the home screen. With a PIN set, titles stay hidden unless Show titles while locked is also on.
 - Open today's page from a Today button on Home.
 - List the next tasks and events by name on Home.
 - Show progress toward the next streak goal, and compare the week's words with the week before.

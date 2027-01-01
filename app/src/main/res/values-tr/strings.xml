@@ -1654,4 +1654,8 @@
     <string name="settings_day_header_mode_subtitle">Günlükteki gün başlığının düzenini seçin.</string>
     <string name="settings_small_display">Küçük ekran</string>
     <string name="settings_small_display_subtitle">Metni küçültmeden kompakt düzenler kullanın.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets ile paylaş</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets uygulamasının sayılarınızı, yapılacaklarınızı ve etkinliklerinizi ana ekranda göstermesine izin verin.</string>
+    <string name="settings_nerd_widgets_titles_title">Kilitliyken başlıkları göster</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN kilidi açıkken, bunu açmadığınız sürece widget\'ları yapılacakların ve etkinliklerin başlıklarını göstermez.</string>
 </resources>

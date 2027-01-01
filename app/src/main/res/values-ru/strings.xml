@@ -1666,4 +1666,8 @@
     <string name="settings_day_header_mode_subtitle">Выберите вид заголовка дня в дневнике.</string>
     <string name="settings_small_display">Маленький экран</string>
     <string name="settings_small_display_subtitle">Используйте компактную компоновку без уменьшения текста.</string>
+    <string name="settings_nerd_widgets_share_title">Делиться с Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Разрешить приложению Nerd Widgets показывать ваши счётчики, задачи и события на главном экране.</string>
+    <string name="settings_nerd_widgets_titles_title">Показывать названия при блокировке</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Когда включена блокировка PIN-кодом, его виджеты скрывают названия задач и событий, если не включить этот параметр.</string>
 </resources>

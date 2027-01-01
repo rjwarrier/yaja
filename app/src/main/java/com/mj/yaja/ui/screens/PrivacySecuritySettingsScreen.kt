@@ -36,6 +36,8 @@ fun PrivacySecuritySettingsScreen(
         onNavigateToPrivacyDashboard: () -> Unit
 ) {
         val uiState by viewModel.privacySecuritySettingsUiState.collectAsStateWithLifecycle()
+        val shareWithNerdWidgets by viewModel.shareWithNerdWidgets.collectAsStateWithLifecycle()
+        val showTitlesWhileLocked by viewModel.showTitlesWhileLocked.collectAsStateWithLifecycle()
 
         Scaffold(
                 topBar = {
@@ -90,6 +92,13 @@ fun PrivacySecuritySettingsScreen(
                                                 viewModel.setHideTextModeEnabled(it)
                                         },
                                         onNavigateToPrivacyDashboard = onNavigateToPrivacyDashboard
+                                )
+                                NerdWidgetsSection(
+                                        shared = shareWithNerdWidgets,
+                                        onSharedChange = viewModel::setShareWithNerdWidgets,
+                                        titlesWhileLocked = showTitlesWhileLocked,
+                                        onTitlesWhileLockedChange =
+                                                viewModel::setShowTitlesWhileLocked
                                 )
                         }
                 }

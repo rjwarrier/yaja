@@ -1663,4 +1663,8 @@ ZXQPH0ZXQ ദിവസവും പ്രവർത്തിക്കുന്ന
     <string name="settings_day_header_mode_subtitle">ജേണലിലെ ദിവസത്തിന്റെ തലക്കെട്ടിന്റെ രൂപം തിരഞ്ഞെടുക്കുക.</string>
     <string name="settings_small_display">ചെറിയ ഡിസ്പ്ലേ</string>
     <string name="settings_small_display_subtitle">അക്ഷരങ്ങൾ ചെറുതാക്കാതെ ഒതുക്കമുള്ള ലേഔട്ട് ഉപയോഗിക്കുക.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets-മായി പങ്കിടുക</string>
+    <string name="settings_nerd_widgets_share_subtitle">ഹോം സ്ക്രീനിൽ നിങ്ങളുടെ എണ്ണങ്ങളും ചെയ്യേണ്ട കാര്യങ്ങളും ഇവന്റുകളും കാണിക്കാൻ Nerd Widgets ആപ്പിനെ അനുവദിക്കുക.</string>
+    <string name="settings_nerd_widgets_titles_title">ലോക്ക് ആയിരിക്കുമ്പോൾ ശീർഷകങ്ങൾ കാണിക്കുക</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN ലോക്ക് ഓണാണെങ്കിൽ, നിങ്ങൾ ഇത് ഓണാക്കാത്തിടത്തോളം അതിന്റെ വിജറ്റുകൾ ചെയ്യേണ്ട കാര്യങ്ങളുടെയും ഇവന്റുകളുടെയും ശീർഷകങ്ങൾ കാണിക്കില്ല.</string>
 </resources>

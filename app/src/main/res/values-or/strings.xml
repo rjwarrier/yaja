@@ -1662,4 +1662,8 @@
     <string name="settings_day_header_mode_subtitle">ଜର୍ନାଲର ଦିନ ଶୀର୍ଷକର ବିନ୍ୟାସ ବାଛନ୍ତୁ।</string>
     <string name="settings_small_display">ଛୋଟ ଡିସପ୍ଲେ</string>
     <string name="settings_small_display_subtitle">ଲେଖା ଛୋଟ ନକରି ସଂକ୍ଷିପ୍ତ ବିନ୍ୟାସ ବ୍ୟବହାର କରନ୍ତୁ।</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets ସହ ସେୟାର କରନ୍ତୁ</string>
+    <string name="settings_nerd_widgets_share_subtitle">ହୋମ ସ୍କ୍ରିନରେ ଆପଣଙ୍କ ସଂଖ୍ୟା, କରିବାକୁ ଥିବା କାମ ଏବଂ ଇଭେଣ୍ଟ ଦେଖାଇବାକୁ Nerd Widgets ଆପକୁ ଅନୁମତି ଦିଅନ୍ତୁ।</string>
+    <string name="settings_nerd_widgets_titles_title">ଲକ ଥିବାବେଳେ ଶୀର୍ଷକ ଦେଖାନ୍ତୁ</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN ଲକ ଚାଲୁ ଥିଲେ, ଆପଣ ଏହାକୁ ଚାଲୁ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ଏହାର ୱିଜେଟ କାମ ଏବଂ ଇଭେଣ୍ଟର ଶୀର୍ଷକ ଦେଖାଏ ନାହିଁ।</string>
 </resources>

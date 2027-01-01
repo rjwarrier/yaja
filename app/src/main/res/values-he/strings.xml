@@ -1679,4 +1679,8 @@
     <string name="settings_day_header_mode_subtitle">בחרו את פריסת כותרת היום ביומן.</string>
     <string name="settings_small_display">מסך קטן</string>
     <string name="settings_small_display_subtitle">השתמשו בפריסות קומפקטיות בלי להקטין את הטקסט.</string>
+    <string name="settings_nerd_widgets_share_title">שיתוף עם Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">לאפשר לאפליקציה Nerd Widgets להציג את המספרים, המשימות והאירועים שלך במסך הבית.</string>
+    <string name="settings_nerd_widgets_titles_title">הצגת כותרות בזמן נעילה</string>
+    <string name="settings_nerd_widgets_titles_subtitle">כשנעילת PIN פועלת, הווידג\'טים שלה לא מציגים כותרות של משימות ואירועים אלא אם האפשרות הזו מופעלת.</string>
 </resources>

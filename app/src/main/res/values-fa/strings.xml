@@ -1699,4 +1699,8 @@ FAB های</string>
     <string name="settings_day_header_mode_subtitle">چیدمان سرصفحه روز در دفتر را انتخاب کنید.</string>
     <string name="settings_small_display">نمایشگر کوچک</string>
     <string name="settings_small_display_subtitle">از چیدمان فشرده بدون کوچک کردن متن استفاده کنید.</string>
+    <string name="settings_nerd_widgets_share_title">هم‌رسانی با Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">به برنامه Nerd Widgets اجازه دهید آمار، کارها و رویدادهای شما را در صفحه اصلی نشان دهد.</string>
+    <string name="settings_nerd_widgets_titles_title">نمایش عنوان‌ها هنگام قفل بودن</string>
+    <string name="settings_nerd_widgets_titles_subtitle">وقتی قفل PIN روشن است، ابزارک‌های آن عنوان کارها و رویدادها را نشان نمی‌دهند مگر اینکه این گزینه را روشن کنید.</string>
 </resources>

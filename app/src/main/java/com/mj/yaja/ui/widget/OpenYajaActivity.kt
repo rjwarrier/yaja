@@ -24,7 +24,7 @@ class OpenYajaActivity : Activity() {
 
     companion object {
         /** Brings the open app forward, or starts it, and passes on what to show. */
-        fun openYaja(context: Context, date: String?, entryIndex: Int) {
+        fun openYaja(context: Context, date: String?, entryIndex: Int, link: String? = null) {
             val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
             // Same intent as the launcher icon's, or tapping the icon later would stack a copy.
             launch.setPackage(null)
@@ -36,6 +36,7 @@ class OpenYajaActivity : Activity() {
                 launch.putExtra(TodoListWidgetProvider.EXTRA_DATE, date)
                 if (entryIndex >= 0) launch.putExtra(TodoListWidgetProvider.EXTRA_ENTRY_INDEX, entryIndex)
             }
+            if (link != null) launch.putExtra(WidgetLink.EXTRA, link)
             context.startActivity(launch)
         }
     }

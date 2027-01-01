@@ -26,6 +26,7 @@ import com.mj.yaja.data.EventIndexRepository
 import com.mj.yaja.data.MarkdownFileManager
 import com.mj.yaja.data.SettingsRepository
 import com.mj.yaja.data.TodoIndexRepository
+import com.mj.yaja.data.database.TodoIndexEntity
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.UUID
@@ -269,6 +270,19 @@ class TodoListWidgetProvider : AppWidgetProvider() {
                 appWidgetManager.updateAppWidget(appWidgetId, views)
             }
         }
+
+        /** The same "mark as done?" question a tap in this widget asks. */
+        internal fun confirmIntent(context: Context, todo: TodoIndexEntity): Intent =
+            Intent(context, TodoWidgetConfirmActivity::class.java)
+                .setAction(ACTION_CONFIRM_TODO)
+                .putExtra(EXTRA_WIDGET_MUTATION_TOKEN, getWidgetMutationToken(context))
+                .putExtra(EXTRA_DATE, todo.date)
+                .putExtra(EXTRA_ENTRY_INDEX, todo.entryIndex)
+                .putExtra(EXTRA_LINE_INDEX, todo.lineIndexInEntry)
+                .putExtra(EXTRA_LINE_HASH, todo.lineHash)
+                .putExtra(EXTRA_DISPLAY_TEXT, todo.displayText)
+                .putExtra(EXTRA_IS_CHECKED, todo.isChecked)
+                .putExtra(EXTRA_IS_EVENT, false)
 
         fun readTodoTarget(context: Context, intent: Intent): TodoWidgetTarget? {
             if (!isTrustedWidgetMutationIntent(context, intent)) return null

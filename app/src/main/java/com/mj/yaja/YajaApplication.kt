@@ -2,6 +2,7 @@ package com.mj.yaja
 
 import android.app.Application
 import android.util.Log
+import com.mj.yaja.bridge.JournalWidgetBridge
 import com.mj.yaja.data.AppLogRepository
 import com.mj.yaja.data.SettingsRepository
 import com.mj.yaja.ui.widget.WidgetAppearanceHelper
@@ -47,6 +48,7 @@ class YajaApplication : Application() {
                 WidgetAppearanceHelper.recordCurrentAppearance(applicationContext)
                 WidgetAppearanceHelper.ensureAppearanceRefreshWork(applicationContext)
             }
+            JournalWidgetBridge.start(applicationContext)
         }
     }
 }

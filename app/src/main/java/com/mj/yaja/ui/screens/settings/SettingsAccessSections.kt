@@ -476,6 +476,31 @@ fun SecuritySection(
     Spacer(Modifier.height(16.dp))
 }
 
+/** What the separate Nerd Widgets app may read for its home-screen widgets. */
+@Composable
+fun NerdWidgetsSection(
+    shared: Boolean,
+    onSharedChange: (Boolean) -> Unit,
+    titlesWhileLocked: Boolean,
+    onTitlesWhileLockedChange: (Boolean) -> Unit
+) {
+    // An app's name, so not translated.
+    SettingsGroupHeading("Nerd Widgets")
+    SettingsConnectedGroup {
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_nerd_widgets_share_title),
+            subtitle = stringResource(R.string.settings_nerd_widgets_share_subtitle),
+            checked = shared, onCheckedChange = onSharedChange
+        )
+        PreferencesSwitchRow(
+            title = stringResource(R.string.settings_nerd_widgets_titles_title),
+            subtitle = stringResource(R.string.settings_nerd_widgets_titles_subtitle),
+            checked = titlesWhileLocked, onCheckedChange = onTitlesWhileLockedChange
+        )
+    }
+    Spacer(Modifier.height(16.dp))
+}
+
 @Composable
 fun PrivacySecurityEntrySection(onNavigateToPrivacySecurity: () -> Unit) {
     SettingsDestinationEntry(

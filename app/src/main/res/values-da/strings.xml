@@ -1654,4 +1654,8 @@
     <string name="settings_day_header_mode_subtitle">Vælg layoutet for dagsoverskriften i journalen.</string>
     <string name="settings_small_display">Lille skærm</string>
     <string name="settings_small_display_subtitle">Brug kompakte layouts uden at formindske teksten.</string>
+    <string name="settings_nerd_widgets_share_title">Del med Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Lad appen Nerd Widgets vise dine tal, opgaver og begivenheder på startskærmen.</string>
+    <string name="settings_nerd_widgets_titles_title">Vis titler, når appen er låst</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Når PIN-lås er slået til, udelader dens widgets titler på opgaver og begivenheder, medmindre du slår dette til.</string>
 </resources>

@@ -1686,4 +1686,8 @@ Rozpoczęcie harmonogramu</string>
     <string name="settings_day_header_mode_subtitle">Wybierz układ nagłówka dnia w dzienniku.</string>
     <string name="settings_small_display">Mały ekran</string>
     <string name="settings_small_display_subtitle">Używaj zwartego układu bez zmniejszania tekstu.</string>
+    <string name="settings_nerd_widgets_share_title">Udostępniaj w Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Zezwól aplikacji Nerd Widgets na pokazywanie Twoich liczb, zadań i wydarzeń na ekranie głównym.</string>
+    <string name="settings_nerd_widgets_titles_title">Pokazuj tytuły przy blokadzie</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Gdy blokada PIN jest włączona, widżety pomijają tytuły zadań i wydarzeń, chyba że włączysz tę opcję.</string>
 </resources>

@@ -53,6 +53,7 @@ import com.mj.yaja.data.keywords.KeywordCsvCodec
 import com.mj.yaja.domain.entries.DeletedEntryBatch
 import com.mj.yaja.domain.entries.EntryCoordinator
 import com.mj.yaja.domain.keywords.KeywordCoordinator
+import com.mj.yaja.ui.widget.WidgetLink
 import com.mj.yaja.util.PerformanceTrace
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -103,7 +104,10 @@ data class JournalUiState(
 
 data class EventDraft(val date: LocalDate, val text: String, val position: Int, val total: Int)
 
-data class ExternalOpenRequest(val date: LocalDate, val entryIndex: Int? = null)
+sealed interface ExternalOpenRequest {
+    data class Day(val date: LocalDate, val entryIndex: Int? = null) : ExternalOpenRequest
+    data class Link(val link: WidgetLink) : ExternalOpenRequest
+}
 
 /** [preview] is the day's first entry; [latestPreview] the last one that has any visible text. */
 data class DashboardEntrySnapshot(
@@ -281,6 +285,8 @@ class JournalViewModel(
     val isBiometricEnabled = settingsFeature.isBiometricEnabled
     val autoLockTimeoutMinutes = settingsFeature.autoLockTimeoutMinutes
     val hideTextModeEnabled = settingsFeature.hideTextModeEnabled
+    val shareWithNerdWidgets = settingsRepository.shareWithNerdWidgets
+    val showTitlesWhileLocked = settingsRepository.showTitlesWhileLocked
     val privacySecuritySettingsUiState = settingsFeature.privacySecuritySettingsUiState
     val carryForwardTodosEnabled = settingsFeature.carryForwardTodosEnabled
 
@@ -657,6 +663,10 @@ class JournalViewModel(
     fun setAllowFutureEntries(allow: Boolean) = settingsFeature.setAllowFutureEntries(allow)
     fun setHideTextModeEnabled(enabled: Boolean) =
         settingsFeature.setHideTextModeEnabled(enabled)
+    fun setShareWithNerdWidgets(enabled: Boolean) =
+        settingsRepository.setShareWithNerdWidgets(enabled)
+    fun setShowTitlesWhileLocked(enabled: Boolean) =
+        settingsRepository.setShowTitlesWhileLocked(enabled)
     fun setCarryForwardTodosEnabled(enabled: Boolean) =
         settingsFeature.setCarryForwardTodosEnabled(enabled)
     fun setAllowTaskerAccess(allow: Boolean) = settingsFeature.setAllowTaskerAccess(allow)
@@ -955,14 +965,18 @@ class JournalViewModel(
     }
 
     fun openExternalDateOrEntry(date: LocalDate, entryIndex: Int? = null) {
-        viewModelScope.launch { _externalOpenRequests.send(ExternalOpenRequest(date, entryIndex)) }
+        viewModelScope.launch { _externalOpenRequests.send(ExternalOpenRequest.Day(date, entryIndex)) }
+    }
+
+    fun openWidgetLink(link: WidgetLink) {
+        viewModelScope.launch { _externalOpenRequests.send(ExternalOpenRequest.Link(link)) }
     }
 
     /**
      * Selects what [request] asks for; true when that is an entry to open in the editor. Call only
      * once any open draft is settled: a draft is saved to whichever day is selected.
      */
-    suspend fun applyExternalOpen(request: ExternalOpenRequest): Boolean {
+    suspend fun applyExternalOpen(request: ExternalOpenRequest.Day): Boolean {
         clearEditing()
         selectDate(request.date)
         val index = request.entryIndex?.takeIf { it >= 0 } ?: return false

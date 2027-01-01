@@ -1691,4 +1691,8 @@ Bắt đầu lịch trình</string>
     <string name="settings_day_header_mode_subtitle">Chọn bố cục tiêu đề ngày trong nhật ký.</string>
     <string name="settings_small_display">Màn hình nhỏ</string>
     <string name="settings_small_display_subtitle">Dùng bố cục gọn mà không thu nhỏ chữ.</string>
+    <string name="settings_nerd_widgets_share_title">Chia sẻ với Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Cho phép ứng dụng Nerd Widgets hiển thị số liệu, việc cần làm và sự kiện của bạn trên màn hình chính.</string>
+    <string name="settings_nerd_widgets_titles_title">Hiện tiêu đề khi đang khóa</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Khi bật khóa PIN, tiện ích của ứng dụng này sẽ ẩn tiêu đề việc cần làm và sự kiện, trừ khi bạn bật tùy chọn này.</string>
 </resources>

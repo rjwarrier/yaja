@@ -1660,4 +1660,8 @@ ZXQPH1ZXQ નું</string>
     <string name="settings_day_header_mode_subtitle">જર્નલમાં દિવસના મથાળાની ગોઠવણી પસંદ કરો.</string>
     <string name="settings_small_display">નાનું ડિસ્પ્લે</string>
     <string name="settings_small_display_subtitle">લખાણ નાનું કર્યા વિના સંક્ષિપ્ત ગોઠવણી વાપરો.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets સાથે શેર કરો</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets ઍપને હોમ સ્ક્રીન પર તમારી સંખ્યાઓ, કરવાનાં કામો અને ઇવેન્ટ બતાવવા દો.</string>
+    <string name="settings_nerd_widgets_titles_title">લૉક હોય ત્યારે શીર્ષકો બતાવો</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN લૉક ચાલુ હોય ત્યારે, તમે આ ચાલુ ન કરો ત્યાં સુધી તેનાં વિજેટ કામો અને ઇવેન્ટનાં શીર્ષકો બતાવતાં નથી.</string>
 </resources>

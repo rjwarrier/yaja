@@ -31,6 +31,9 @@ interface KeywordMatchDao {
     @Query("DELETE FROM keyword_matches")
     fun deleteAll(): Int
 
+    @Query("SELECT DISTINCT keywordId FROM keyword_matches WHERE date BETWEEN :from AND :to")
+    fun getKeywordIdsBetweenSync(from: String, to: String): List<String>
+
     @Query("SELECT COUNT(*) FROM keyword_matches")
     fun getCount(): Int
 }

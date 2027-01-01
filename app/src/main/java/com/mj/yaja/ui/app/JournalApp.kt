@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -21,7 +22,10 @@ import com.mj.yaja.ui.design.ProvideAnimationPreference
 import com.mj.yaja.ui.theme.JournalTheme
 import com.mj.yaja.ui.screens.CalendarEventPickerDialog
 import com.mj.yaja.ui.screens.DiscardChangesDialog
+import com.mj.yaja.ui.viewmodel.ExternalOpenRequest
 import com.mj.yaja.ui.viewmodel.JournalViewModel
+import com.mj.yaja.ui.widget.WidgetLink
+import com.mj.yaja.ui.widget.open
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -127,6 +131,7 @@ fun JournalApp(
 
             // Answered by the dialog below when a widget would replace an unsaved entry.
             var discardDraftAnswer by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
+            val context = LocalContext.current
             LaunchedEffect(Unit) {
                 // Widgets can ask while the PIN is up; opening now would put the journal over it.
                 suspend fun awaitOpenable(): NavBackStackEntry =
@@ -142,6 +147,9 @@ fun JournalApp(
                 // Latest: tapping again while the question is up replaces the request, not adds one.
                 viewModel.externalOpenRequests.collectLatest { request ->
                     val current = awaitOpenable()
+                    val link = (request as? ExternalOpenRequest.Link)?.link
+                    // A dialog sits over an open entry without touching it.
+                    if (link is WidgetLink.Dialog && link.open(context)) return@collectLatest
                     val route = current.destination.route
                     if (wouldDiscardDraft(route, current.savedStateHandle[DRAFT_UNSAVED_KEY] ?: false)) {
                         val answer = CompletableDeferred<Boolean>()
@@ -153,19 +161,26 @@ fun JournalApp(
                         }
                         if (!discard) return@collectLatest
                     }
-                    if (request.entryIndex != null && route == Route.AddEntry.path) {
+                    if (request is ExternalOpenRequest.Day && request.entryIndex != null && route == Route.AddEntry.path) {
                         // A fresh editor, or the discarded text would still be in the reused one.
                         navController.popBackStack()
                         navController.visibleEntries.first { entries ->
                             entries.none { it.destination.route == Route.AddEntry.path }
                         }
                     }
-                    val opensEntry = viewModel.applyExternalOpen(request)
+                    val destination = when (request) {
+                        is ExternalOpenRequest.Day ->
+                            if (viewModel.applyExternalOpen(request)) Route.AddEntry.path else Route.Home.path
+                        is ExternalOpenRequest.Link -> {
+                            viewModel.clearEditing()
+                            (link as? WidgetLink.Screen)?.route ?: Route.Todos.path
+                        }
+                    }
                     awaitOpenable()
-                    if (opensEntry) {
-                        navController.navigate(Route.AddEntry.path) { launchSingleTop = true }
+                    if (destination == Route.AddEntry.path) {
+                        navController.navigate(destination) { launchSingleTop = true }
                     } else {
-                        navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
+                        navController.navigateFromRoot(destination, viewModel.defaultScreenPreference.value)
                     }
                 }
             }

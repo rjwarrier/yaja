@@ -22,6 +22,7 @@ import com.mj.yaja.data.parseIcsEvents
 import com.mj.yaja.ui.app.JournalApp
 import com.mj.yaja.ui.viewmodel.JournalViewModel
 import com.mj.yaja.ui.widget.WidgetAppearanceHelper
+import com.mj.yaja.ui.widget.WidgetLink
 import com.mj.yaja.ui.widget.QuickCaptureWidgetProvider
 import com.mj.yaja.ui.widget.TodoListWidgetProvider
 import com.mj.yaja.util.PerformanceTrace
@@ -170,6 +171,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleExternalOpenIntent(intent: Intent?) {
         if (intent == null) return
+        intent.getStringExtra(WidgetLink.EXTRA)?.let { uri ->
+            intent.removeExtra(WidgetLink.EXTRA)
+            WidgetLink.parse(uri)?.let(viewModel::openWidgetLink)
+            return
+        }
         if (handleCalendarEventIntent(intent)) return
         if (intent.action == ACTION_OPEN_TODAY) {
             // Consume the action so configuration changes don't re-trigger navigation.

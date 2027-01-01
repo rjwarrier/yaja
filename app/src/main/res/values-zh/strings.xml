@@ -1662,4 +1662,8 @@
     <string name="settings_day_header_mode_subtitle">选择日记的日期标题布局。</string>
     <string name="settings_small_display">小屏幕</string>
     <string name="settings_small_display_subtitle">使用紧凑布局而不缩小文字。</string>
+    <string name="settings_nerd_widgets_share_title">与 Nerd Widgets 共享</string>
+    <string name="settings_nerd_widgets_share_subtitle">允许 Nerd Widgets 应用在主屏幕上显示你的统计数字、待办事项和事件。</string>
+    <string name="settings_nerd_widgets_titles_title">锁定时显示标题</string>
+    <string name="settings_nerd_widgets_titles_subtitle">开启 PIN 锁后，除非你打开此选项，否则其小部件不会显示待办事项和事件的标题。</string>
 </resources>

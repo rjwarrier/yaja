@@ -1660,4 +1660,8 @@ Událost</string>
     <string name="settings_day_header_mode_subtitle">Vyberte rozvržení záhlaví dne v deníku.</string>
     <string name="settings_small_display">Malý displej</string>
     <string name="settings_small_display_subtitle">Používejte kompaktní rozvržení bez zmenšení textu.</string>
+    <string name="settings_nerd_widgets_share_title">Sdílet s Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Povolit aplikaci Nerd Widgets zobrazovat na ploše vaše počty, úkoly a události.</string>
+    <string name="settings_nerd_widgets_titles_title">Zobrazovat názvy při uzamčení</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Když je zapnutý zámek PIN, její widgety nezobrazují názvy úkolů a událostí, dokud tuto možnost nezapnete.</string>
 </resources>

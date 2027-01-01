@@ -1654,4 +1654,8 @@
     <string name="settings_day_header_mode_subtitle">Välj layout för dagsrubriken i dagboken.</string>
     <string name="settings_small_display">Liten skärm</string>
     <string name="settings_small_display_subtitle">Använd kompakta layouter utan att förminska texten.</string>
+    <string name="settings_nerd_widgets_share_title">Dela med Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Låt appen Nerd Widgets visa dina siffror, uppgifter och händelser på startskärmen.</string>
+    <string name="settings_nerd_widgets_titles_title">Visa titlar när appen är låst</string>
+    <string name="settings_nerd_widgets_titles_subtitle">När PIN-lås är på utelämnar dess widgetar titlar på uppgifter och händelser om du inte slår på detta.</string>
 </resources>

@@ -1658,4 +1658,8 @@
     <string name="settings_day_header_mode_subtitle">เลือกเค้าโครงส่วนหัวของวันในบันทึก</string>
     <string name="settings_small_display">หน้าจอขนาดเล็ก</string>
     <string name="settings_small_display_subtitle">ใช้เค้าโครงกะทัดรัดโดยไม่ลดขนาดข้อความ</string>
+    <string name="settings_nerd_widgets_share_title">แชร์กับ Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">อนุญาตให้แอป Nerd Widgets แสดงจำนวน สิ่งที่ต้องทำ และกิจกรรมของคุณบนหน้าจอหลัก</string>
+    <string name="settings_nerd_widgets_titles_title">แสดงชื่อขณะล็อก</string>
+    <string name="settings_nerd_widgets_titles_subtitle">เมื่อเปิดล็อกด้วย PIN วิดเจ็ตจะไม่แสดงชื่อสิ่งที่ต้องทำและกิจกรรม เว้นแต่คุณจะเปิดตัวเลือกนี้</string>
 </resources>

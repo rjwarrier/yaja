@@ -1666,4 +1666,8 @@
     <string name="settings_day_header_mode_subtitle">Επιλέξτε τη διάταξη της κεφαλίδας ημέρας.</string>
     <string name="settings_small_display">Μικρή οθόνη</string>
     <string name="settings_small_display_subtitle">Χρησιμοποιήστε συμπαγείς διατάξεις χωρίς μικρότερο κείμενο.</string>
+    <string name="settings_nerd_widgets_share_title">Κοινή χρήση με το Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Επιτρέψτε στην εφαρμογή Nerd Widgets να εμφανίζει τους αριθμούς, τις εργασίες και τα συμβάντα σας στην αρχική οθόνη.</string>
+    <string name="settings_nerd_widgets_titles_title">Εμφάνιση τίτλων κατά το κλείδωμα</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Όταν το κλείδωμα PIN είναι ενεργό, τα widget της παραλείπουν τους τίτλους εργασιών και συμβάντων, εκτός αν ενεργοποιήσετε αυτήν την επιλογή.</string>
 </resources>

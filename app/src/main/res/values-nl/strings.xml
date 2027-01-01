@@ -1655,4 +1655,8 @@ Alleen</string>
     <string name="settings_day_header_mode_subtitle">Kies de indeling van de dagkop in het dagboek.</string>
     <string name="settings_small_display">Klein scherm</string>
     <string name="settings_small_display_subtitle">Gebruik compacte indelingen zonder kleinere tekst.</string>
+    <string name="settings_nerd_widgets_share_title">Delen met Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Laat de app Nerd Widgets je aantallen, taken en afspraken op het startscherm tonen.</string>
+    <string name="settings_nerd_widgets_titles_title">Titels tonen bij vergrendeling</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Als de pincodevergrendeling aanstaat, laten de widgets titels van taken en afspraken weg, tenzij je dit inschakelt.</string>
 </resources>

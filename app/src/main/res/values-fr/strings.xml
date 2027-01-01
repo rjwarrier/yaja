@@ -1657,4 +1657,8 @@
     <string name="settings_day_header_mode_subtitle">Choisissez la disposition de l’en-tête du jour.</string>
     <string name="settings_small_display">Petit écran</string>
     <string name="settings_small_display_subtitle">Utilisez des dispositions compactes sans réduire le texte.</string>
+    <string name="settings_nerd_widgets_share_title">Partager avec Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Autoriser l\'application Nerd Widgets à afficher vos chiffres, tâches et événements sur l\'écran d\'accueil.</string>
+    <string name="settings_nerd_widgets_titles_title">Afficher les titres en mode verrouillé</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Quand le verrouillage par PIN est activé, ses widgets masquent les titres des tâches et des événements, sauf si vous activez cette option.</string>
 </resources>

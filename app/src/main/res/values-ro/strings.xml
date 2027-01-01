@@ -1659,4 +1659,8 @@ Creion cu cerneală</string>
     <string name="settings_day_header_mode_subtitle">Alegeți aspectul antetului zilei din jurnal.</string>
     <string name="settings_small_display">Ecran mic</string>
     <string name="settings_small_display_subtitle">Folosiți aspecte compacte fără a micșora textul.</string>
+    <string name="settings_nerd_widgets_share_title">Partajează cu Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Permite aplicației Nerd Widgets să afișeze cifrele, sarcinile și evenimentele tale pe ecranul de pornire.</string>
+    <string name="settings_nerd_widgets_titles_title">Afișează titlurile când este blocată</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Când blocarea cu PIN este activă, widgeturile sale omit titlurile sarcinilor și evenimentelor, dacă nu activezi această opțiune.</string>
 </resources>

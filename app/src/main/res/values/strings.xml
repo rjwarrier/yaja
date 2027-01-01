@@ -1502,6 +1502,10 @@
     <string name="home_stat_read">Read</string>
     <string name="settings_hide_text_mode_title">Hide Text Mode</string>
     <string name="settings_hide_text_mode_subtitle">Hide journal text on Home until you tap an entry to reveal it.</string>
+    <string name="settings_nerd_widgets_share_title">Share with Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Let the Nerd Widgets app show your counts, to-dos and events on the home screen.</string>
+    <string name="settings_nerd_widgets_titles_title">Show titles while locked</string>
+    <string name="settings_nerd_widgets_titles_subtitle">With PIN lock on, its widgets leave out to-do and event titles unless you turn this on.</string>
     <string name="settings_privacy_dashboard_title">Privacy Dashboard</string>
     <string name="settings_privacy_dashboard_overview">Local Transparency</string>
     <string name="settings_privacy_storage_title">Storage Location</string>

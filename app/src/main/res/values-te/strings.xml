@@ -1638,4 +1638,8 @@ ZXQPH1ZXQ యొక్క</string>
     <string name="settings_day_header_mode_subtitle">జర్నల్‌లో రోజు శీర్షిక అమరికను ఎంచుకోండి.</string>
     <string name="settings_small_display">చిన్న డిస్‌ప్లే</string>
     <string name="settings_small_display_subtitle">అక్షరాలను చిన్నవి చేయకుండా సంక్షిప్త అమరికలను వాడండి.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets‌తో షేర్ చేయండి</string>
+    <string name="settings_nerd_widgets_share_subtitle">హోమ్ స్క్రీన్‌పై మీ సంఖ్యలు, చేయవలసిన పనులు, ఈవెంట్‌లను చూపడానికి Nerd Widgets యాప్‌ను అనుమతించండి.</string>
+    <string name="settings_nerd_widgets_titles_title">లాక్‌లో ఉన్నప్పుడు శీర్షికలను చూపు</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN లాక్ ఆన్‌లో ఉన్నప్పుడు, మీరు దీన్ని ఆన్ చేస్తే తప్ప దాని విడ్జెట్‌లు పనులు, ఈవెంట్‌ల శీర్షికలను చూపవు.</string>
 </resources>

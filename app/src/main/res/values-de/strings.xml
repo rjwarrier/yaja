@@ -1655,4 +1655,8 @@
     <string name="settings_day_header_mode_subtitle">Wähle das Layout des Tageskopfs im Tagebuch.</string>
     <string name="settings_small_display">Kleines Display</string>
     <string name="settings_small_display_subtitle">Nutze kompakte Layouts ohne kleinere Schrift.</string>
+    <string name="settings_nerd_widgets_share_title">Mit Nerd Widgets teilen</string>
+    <string name="settings_nerd_widgets_share_subtitle">Erlaubt der App Nerd Widgets, deine Zahlen, Aufgaben und Termine auf dem Startbildschirm anzuzeigen.</string>
+    <string name="settings_nerd_widgets_titles_title">Titel bei Sperre anzeigen</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Bei aktiver PIN-Sperre lassen ihre Widgets Titel von Aufgaben und Terminen weg, sofern du dies nicht einschaltest.</string>
 </resources>

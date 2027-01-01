@@ -1661,4 +1661,8 @@
     <string name="settings_day_header_mode_subtitle">जर्नल में दिन के शीर्षक का लेआउट चुनें।</string>
     <string name="settings_small_display">छोटा डिस्प्ले</string>
     <string name="settings_small_display_subtitle">पाठ छोटा किए बिना संक्षिप्त लेआउट इस्तेमाल करें।</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets के साथ शेयर करें</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets ऐप को होम स्क्रीन पर आपकी गिनती, टू-डू और इवेंट दिखाने दें।</string>
+    <string name="settings_nerd_widgets_titles_title">लॉक होने पर शीर्षक दिखाएँ</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN लॉक चालू होने पर, जब तक आप इसे चालू नहीं करते, इसके विजेट टू-डू और इवेंट के शीर्षक नहीं दिखाते।</string>
 </resources>

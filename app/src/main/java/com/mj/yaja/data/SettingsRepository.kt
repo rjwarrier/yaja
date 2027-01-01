@@ -341,6 +341,14 @@ class SettingsRepository(private val context: Context) {
     private val _hideTextModeEnabled = MutableStateFlow(getSavedHideTextModeEnabled())
     val hideTextModeEnabled: StateFlow<Boolean> = _hideTextModeEnabled.asStateFlow()
 
+    private val _shareWithNerdWidgets =
+        MutableStateFlow(prefs.getBoolean(KEY_SHARE_WITH_NERD_WIDGETS, false))
+    val shareWithNerdWidgets: StateFlow<Boolean> = _shareWithNerdWidgets.asStateFlow()
+
+    private val _showTitlesWhileLocked =
+        MutableStateFlow(prefs.getBoolean(KEY_SHOW_TITLES_WHILE_LOCKED, false))
+    val showTitlesWhileLocked: StateFlow<Boolean> = _showTitlesWhileLocked.asStateFlow()
+
     private val _carryForwardTodosEnabled = MutableStateFlow(getSavedCarryForwardTodosEnabled())
     val carryForwardTodosEnabled: StateFlow<Boolean> = _carryForwardTodosEnabled.asStateFlow()
 
@@ -887,6 +895,18 @@ class SettingsRepository(private val context: Context) {
     fun setHideTextModeEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_HIDE_TEXT_MODE_ENABLED, enabled).apply()
         _hideTextModeEnabled.value = enabled
+    }
+
+    /** Lets the Nerd Widgets app read journal counts and todo and event titles. */
+    fun setShareWithNerdWidgets(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SHARE_WITH_NERD_WIDGETS, enabled).apply()
+        _shareWithNerdWidgets.value = enabled
+    }
+
+    /** Whether those titles are still sent while a PIN is set. */
+    fun setShowTitlesWhileLocked(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_SHOW_TITLES_WHILE_LOCKED, enabled).apply()
+        _showTitlesWhileLocked.value = enabled
     }
 
     fun setCarryForwardTodosEnabled(enabled: Boolean) {
@@ -1613,6 +1633,8 @@ class SettingsRepository(private val context: Context) {
         private const val PBKDF2_KEY_LENGTH_BITS = 256
         private const val KEY_ALLOW_FUTURE_ENTRIES = "allow_future_entries"
         private const val KEY_HIDE_TEXT_MODE_ENABLED = "hide_text_mode_enabled"
+        private const val KEY_SHARE_WITH_NERD_WIDGETS = "share_with_nerd_widgets"
+        private const val KEY_SHOW_TITLES_WHILE_LOCKED = "show_titles_while_locked"
         private const val KEY_CARRY_FORWARD_TODOS_ENABLED = "carry_forward_todos_enabled"
         private const val KEY_ALLOW_TASKER_ACCESS = "allow_tasker_access"
         private const val KEY_ALLOW_TASKER_EVENTS = "allow_tasker_events"

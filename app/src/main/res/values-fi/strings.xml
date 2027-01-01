@@ -1656,4 +1656,8 @@ Vain manuaalinen</string>
     <string name="settings_day_header_mode_subtitle">Valitse päiväkirjan päivän otsakkeen asettelu.</string>
     <string name="settings_small_display">Pieni näyttö</string>
     <string name="settings_small_display_subtitle">Käytä tiiviitä asetteluja pienentämättä tekstiä.</string>
+    <string name="settings_nerd_widgets_share_title">Jaa Nerd Widgetsille</string>
+    <string name="settings_nerd_widgets_share_subtitle">Salli Nerd Widgets -sovelluksen näyttää lukusi, tehtäväsi ja tapahtumasi aloitusnäytöllä.</string>
+    <string name="settings_nerd_widgets_titles_title">Näytä otsikot lukittuna</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Kun PIN-lukitus on käytössä, sen widgetit jättävät tehtävien ja tapahtumien otsikot pois, ellet ota tätä käyttöön.</string>
 </resources>

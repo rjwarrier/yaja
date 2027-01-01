@@ -1707,4 +1707,8 @@ Ratiba ya</string>
     <string name="settings_day_header_mode_subtitle">Chagua mpangilio wa kichwa cha siku kwenye jarida.</string>
     <string name="settings_small_display">Skrini ndogo</string>
     <string name="settings_small_display_subtitle">Tumia mipangilio iliyobana bila kupunguza maandishi.</string>
+    <string name="settings_nerd_widgets_share_title">Shiriki na Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Ruhusu programu ya Nerd Widgets ionyeshe hesabu, kazi na matukio yako kwenye skrini ya kwanza.</string>
+    <string name="settings_nerd_widgets_titles_title">Onyesha mada ikiwa imefungwa</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Kifungo cha PIN kikiwa kimewashwa, wijeti zake hazionyeshi mada za kazi na matukio isipokuwa uwashe chaguo hili.</string>
 </resources>

@@ -9,6 +9,17 @@
     <!-- Voice quick-capture (requested at tap time, not on install) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Only apps signed with Yaja's key can hold this. Nerd Widgets ignores change notices from
+         senders without it. -->
+    <permission
+        android:name="com.mj.yaja.permission.SEND_JOURNAL_WIDGET_UPDATE"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.mj.yaja.permission.SEND_JOURNAL_WIDGET_UPDATE" />
+
+    <queries>
+        <package android:name="com.rj.batterywidget" />
+    </queries>
+
     <application
         android:name=".YajaApplication"
         android:allowBackup="true"
@@ -630,6 +641,27 @@
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
+        <!-- Widget taps in Nerd Widgets. It asks Android which of these paths resolve, so each is
+             listed. No voice path: a link any app can open must not start the microphone. -->
+        <activity
+            android:name=".ui.widget.WidgetLinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="yaja" android:host="widget" />
+                <data android:path="/new-entry" />
+                <data android:path="/new-todo" />
+                <data android:path="/todos" />
+                <data android:pathPrefix="/todo/" />
+                <data android:path="/calendar" />
+                <data android:path="/statistics" />
+                <data android:path="/sharing" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".ui.widget.TodoWidgetConfirmActivity"
             android:exported="false"
@@ -708,6 +740,14 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+
+        <!-- Read-only counts and titles for Nerd Widgets. Checks the caller's package and signing
+             key itself, and says "disabled" until the user turns sharing on. -->
+        <provider
+            android:name=".bridge.JournalWidgetProvider"
+            android:authorities="com.mj.yaja.journalwidget"
+            android:exported="true"
+            android:grantUriPermissions="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

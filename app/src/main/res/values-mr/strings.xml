@@ -1658,4 +1658,8 @@
     <string name="settings_day_header_mode_subtitle">जर्नलमधील दिवसाच्या शीर्षकाची मांडणी निवडा.</string>
     <string name="settings_small_display">लहान डिस्प्ले</string>
     <string name="settings_small_display_subtitle">मजकूर लहान न करता संक्षिप्त मांडणी वापरा.</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets सोबत शेअर करा</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets ॲपला होम स्क्रीनवर तुमची संख्या, करायची कामे आणि इव्हेंट दाखवू द्या.</string>
+    <string name="settings_nerd_widgets_titles_title">लॉक असताना शीर्षके दाखवा</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN लॉक सुरू असताना, तुम्ही हे सुरू करेपर्यंत त्याची विजेट कामांची आणि इव्हेंटची शीर्षके दाखवत नाहीत.</string>
 </resources>

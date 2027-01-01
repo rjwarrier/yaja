@@ -1690,6 +1690,10 @@ Jadwal</string>
     <string name="settings_day_header_mode_subtitle">Pilih tata letak header hari di jurnal.</string>
     <string name="settings_small_display">Layar kecil</string>
     <string name="settings_small_display_subtitle">Gunakan tata letak ringkas tanpa memperkecil teks.</string>
+    <string name="settings_nerd_widgets_share_title">Bagikan dengan Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Izinkan aplikasi Nerd Widgets menampilkan jumlah, tugas, dan acara Anda di layar utama.</string>
+    <string name="settings_nerd_widgets_titles_title">Tampilkan judul saat terkunci</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Saat kunci PIN aktif, widgetnya tidak menampilkan judul tugas dan acara kecuali Anda mengaktifkan ini.</string>
 </resources>
 
 

@@ -1658,4 +1658,8 @@ ZXQPH1ZXQ ਦਾ</string>
     <string name="settings_day_header_mode_subtitle">ਜਰਨਲ ਵਿੱਚ ਦਿਨ ਦੇ ਸਿਰਲੇਖ ਦਾ ਖਾਕਾ ਚੁਣੋ।</string>
     <string name="settings_small_display">ਛੋਟਾ ਡਿਸਪਲੇ</string>
     <string name="settings_small_display_subtitle">ਲਿਖਤ ਛੋਟੀ ਕੀਤੇ ਬਿਨਾਂ ਸੰਖੇਪ ਖਾਕੇ ਵਰਤੋ।</string>
+    <string name="settings_nerd_widgets_share_title">Nerd Widgets ਨਾਲ ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="settings_nerd_widgets_share_subtitle">Nerd Widgets ਐਪ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਤੁਹਾਡੀਆਂ ਗਿਣਤੀਆਂ, ਕਰਨ ਵਾਲੇ ਕੰਮ ਅਤੇ ਇਵੈਂਟ ਦਿਖਾਉਣ ਦਿਓ।</string>
+    <string name="settings_nerd_widgets_titles_title">ਲਾਕ ਹੋਣ \'ਤੇ ਸਿਰਲੇਖ ਦਿਖਾਓ</string>
+    <string name="settings_nerd_widgets_titles_subtitle">PIN ਲਾਕ ਚਾਲੂ ਹੋਣ \'ਤੇ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਸਨੂੰ ਚਾਲੂ ਨਹੀਂ ਕਰਦੇ, ਇਸਦੇ ਵਿਜੇਟ ਕੰਮਾਂ ਅਤੇ ਇਵੈਂਟਾਂ ਦੇ ਸਿਰਲੇਖ ਨਹੀਂ ਦਿਖਾਉਂਦੇ।</string>
 </resources>

@@ -17,8 +17,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+
+/** True while the saved day cache is being emptied and refilled, when it can't be counted from. */
+internal object JournalCacheState {
+    val rebuilding = MutableStateFlow(false)
+}
 
 internal class JournalCacheCoordinator(
     private val context: Context,
@@ -174,6 +180,7 @@ internal class JournalCacheCoordinator(
                 setFrontmatterPopulated(true)
                 setCachedDates(cache.keys.toSet())
                 loadedAnything = true
+                JournalCacheState.rebuilding.value = false
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to prime caches from Room", e)
@@ -231,6 +238,7 @@ internal class JournalCacheCoordinator(
         if (expectedEpoch == cacheEpoch && entities.isNotEmpty()) {
             runRoomOffMain { dao.insertAll(entities) }
         }
+        if (expectedEpoch == cacheEpoch) JournalCacheState.rebuilding.value = false
         setCachePopulated(true)
         setFrontmatterPopulated(true)
         setCachedDates(orderedDates.toSet())
@@ -307,6 +315,7 @@ internal class JournalCacheCoordinator(
         synchronized(lock) {
             if (isCachePopulated() || warmupJob?.isActive == true) return
             ensureFrontmatterPopulated()
+            JournalCacheState.rebuilding.value = true
             warmupJob = scope.launch {
                 val expectedEpoch = cacheEpoch
                 try {
@@ -351,6 +360,7 @@ internal class JournalCacheCoordinator(
                         if (toDelete.isNotEmpty()) {
                             dao.deleteDays(DEFAULT_JOURNAL_ID, toDelete)
                         }
+                        JournalCacheState.rebuilding.value = false
                     }
                     setCachePopulated(true)
                     setCachedDates(orderedDates.toSet())
@@ -373,6 +383,7 @@ internal class JournalCacheCoordinator(
             warmupJob = null
             cancelFingerprintRefresh()
             cacheEpoch += 1
+            JournalCacheState.rebuilding.value = true
             clearMemoryState()
             setCachePopulated(false)
             setFrontmatterPopulated(false)

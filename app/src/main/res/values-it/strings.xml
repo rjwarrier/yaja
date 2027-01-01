@@ -1658,4 +1658,8 @@ Evento</string>
     <string name="settings_day_header_mode_subtitle">Scegli la disposizione dell’intestazione del giorno.</string>
     <string name="settings_small_display">Display piccolo</string>
     <string name="settings_small_display_subtitle">Usa layout compatti senza ridurre il testo.</string>
+    <string name="settings_nerd_widgets_share_title">Condividi con Nerd Widgets</string>
+    <string name="settings_nerd_widgets_share_subtitle">Consenti all\'app Nerd Widgets di mostrare i tuoi conteggi, le attività e gli eventi nella schermata Home.</string>
+    <string name="settings_nerd_widgets_titles_title">Mostra i titoli quando è bloccata</string>
+    <string name="settings_nerd_widgets_titles_subtitle">Con il blocco PIN attivo, i suoi widget omettono i titoli di attività ed eventi, a meno che non attivi questa opzione.</string>
 </resources>
