@@ -390,8 +390,10 @@ internal class JournalCacheCoordinator(
             setCachedDates(null)
             journalStorage.invalidateDirectoryCache()
 
+            // Before anything can read the saved days back: a late delete would empty a cache that
+            // already counts as filled, and nothing would fill it again.
+            runRoomOffMain { dao.deleteAll(DEFAULT_JOURNAL_ID) }
             scope.launch {
-                dao.deleteAll(DEFAULT_JOURNAL_ID)
                 try {
                     database.openHelper.writableDatabase.execSQL("VACUUM")
                 } catch (e: Exception) {

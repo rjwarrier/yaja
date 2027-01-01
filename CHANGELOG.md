@@ -18,6 +18,7 @@
 - Count upcoming events over the same 10 days on Home and Todos.
 
 ### Fixed
+- Keep the saved day cache complete after changing the storage location.
 - Close ways past the PIN screen: Back, the side menu, widgets, and reopening after Android closed the app.
 - Keep unsaved writing when the app locks or the phone is rotated.
 - Open the right day from a widget when the app wasn't running.
