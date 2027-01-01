@@ -134,9 +134,13 @@ internal fun NavGraphBuilder.addCoreJournalRoutes(
                         }
                 )
         }
-        composable(Route.AddEntry.path) {
+        composable(Route.AddEntry.path) { entry ->
                 AddEntryScreen(
                         viewModel = viewModel,
+                        onDraftStateChange = { unsaved, saving ->
+                                entry.savedStateHandle[DRAFT_UNSAVED_KEY] = unsaved
+                                entry.savedStateHandle[DRAFT_SAVING_KEY] = saving
+                        },
                         onNavigateBack = { navController.popBackStack() },
                         onJumpToToday = {
                                 viewModel.selectDate(LocalDate.now())

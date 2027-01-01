@@ -21,6 +21,7 @@
 - Keep unsaved writing when the app locks or the phone is rotated.
 - Open the right day from a widget when the app wasn't running.
 - Stop changing the app icon from crashing on Android 12.
+- Ask before a widget tap discards an unsaved entry, and keep the entry on its own day if you stay.
 - Follow the left/right button setting on Home, order same-day events by time, and leave time ranges intact.
 - Keep floating buttons clear of the bottom bar, and Home text readable, when text is large.
 - Count only visible words. Hidden entry times were included in Home, Statistics, and heatmap totals; saved totals are corrected once.

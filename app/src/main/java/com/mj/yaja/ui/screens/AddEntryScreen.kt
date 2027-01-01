@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,7 +49,8 @@ private fun extractRecordedTime(rawTimestamp: String?): String? =
 fun AddEntryScreen(
         viewModel: JournalViewModel,
         onNavigateBack: () -> Unit,
-        onJumpToToday: () -> Unit
+        onJumpToToday: () -> Unit,
+        onDraftStateChange: (unsaved: Boolean, saving: Boolean) -> Unit = { _, _ -> }
 ) {
         val context = LocalContext.current
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -149,6 +151,7 @@ fun AddEntryScreen(
         var activeTemplateId by remember { mutableStateOf<String?>(null) }
         var isSaving by remember { mutableStateOf(false) }
         var mutationLabel by remember { mutableStateOf<String?>(null) }
+        SideEffect { onDraftStateChange(hasUnsavedChanges, isSaving) }
         val coroutineScope = rememberCoroutineScope()
         val entryTemplates = remember { EntryTemplates.builtIns }
         val onTemplateApplied: (String) -> Unit = { templateId ->

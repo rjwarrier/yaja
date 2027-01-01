@@ -46,4 +46,21 @@ class JournalRootNavigationTest {
         assertEquals(false, isGateRoute(Route.Dashboard.path))
         assertEquals(false, isGateRoute(null))
     }
+
+    @Test
+    fun widgetsWaitForTheLockAndForSavesToFinish() {
+        val editor = Route.AddEntry.path
+        assertEquals(true, canOpenExternally(locked = false, route = editor, saving = false))
+        assertEquals(false, canOpenExternally(locked = true, route = editor, saving = false))
+        assertEquals(false, canOpenExternally(locked = false, route = editor, saving = true))
+        assertEquals(false, canOpenExternally(locked = false, route = Route.PinLock.path, saving = false))
+        assertEquals(true, canOpenExternally(locked = false, route = Route.Dashboard.path, saving = false))
+    }
+
+    @Test
+    fun onlyAnUnsavedOpenEntryIsAskedAbout() {
+        assertEquals(true, wouldDiscardDraft(Route.AddEntry.path, unsaved = true))
+        assertEquals(false, wouldDiscardDraft(Route.AddEntry.path, unsaved = false))
+        assertEquals(false, wouldDiscardDraft(Route.Dashboard.path, unsaved = true))
+    }
 }

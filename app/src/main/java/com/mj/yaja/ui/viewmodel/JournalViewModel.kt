@@ -103,10 +103,7 @@ data class JournalUiState(
 
 data class EventDraft(val date: LocalDate, val text: String, val position: Int, val total: Int)
 
-sealed interface ExternalOpenRequest {
-    data class Date(val date: LocalDate) : ExternalOpenRequest
-    data class Entry(val date: LocalDate, val entryIndex: Int) : ExternalOpenRequest
-}
+data class ExternalOpenRequest(val date: LocalDate, val entryIndex: Int? = null)
 
 /** [preview] is the day's first entry; [latestPreview] the last one that has any visible text. */
 data class DashboardEntrySnapshot(
@@ -958,20 +955,22 @@ class JournalViewModel(
     }
 
     fun openExternalDateOrEntry(date: LocalDate, entryIndex: Int? = null) {
-        selectDate(date)
-        viewModelScope.launch {
-            if (entryIndex != null && entryIndex >= 0) {
-                val entry = withContext(Dispatchers.IO) {
-                    fileManager.getEntriesForDate(date).getOrNull(entryIndex)
-                }
-                if (entry != null) {
-                    startEditing(entry, entryIndex)
-                    _externalOpenRequests.send(ExternalOpenRequest.Entry(date, entryIndex))
-                    return@launch
-                }
-            }
-            _externalOpenRequests.send(ExternalOpenRequest.Date(date))
-        }
+        viewModelScope.launch { _externalOpenRequests.send(ExternalOpenRequest(date, entryIndex)) }
+    }
+
+    /**
+     * Selects what [request] asks for; true when that is an entry to open in the editor. Call only
+     * once any open draft is settled: a draft is saved to whichever day is selected.
+     */
+    suspend fun applyExternalOpen(request: ExternalOpenRequest): Boolean {
+        clearEditing()
+        selectDate(request.date)
+        val index = request.entryIndex?.takeIf { it >= 0 } ?: return false
+        val entry = withContext(Dispatchers.IO) {
+            fileManager.getEntriesForDate(request.date).getOrNull(index)
+        } ?: return false
+        startEditing(entry, index)
+        return true
     }
 
     /** Shared/opened calendar events: one goes straight to Add Entry, several ask which to keep first. */

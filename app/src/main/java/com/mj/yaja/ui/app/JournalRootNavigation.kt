@@ -11,6 +11,18 @@ internal fun DefaultScreenPreference.rootRoute(): String =
 internal fun isGateRoute(route: String?): Boolean =
     route == Route.PinLock.path || route == Route.Onboarding.path
 
+/** Set on Add Entry's back stack entry, so they survive the PIN screen and a restart with the draft. */
+internal const val DRAFT_UNSAVED_KEY = "draft_unsaved"
+internal const val DRAFT_SAVING_KEY = "draft_saving"
+
+/** Whether a widget may open something now: not over a gate screen, nor halfway through a save. */
+internal fun canOpenExternally(locked: Boolean, route: String?, saving: Boolean): Boolean =
+    !locked && !isGateRoute(route) && !(route == Route.AddEntry.path && saving)
+
+/** Whether opening something else would throw away what is being written. */
+internal fun wouldDiscardDraft(route: String?, unsaved: Boolean): Boolean =
+    route == Route.AddEntry.path && unsaved
+
 /**
  * Whether the shared Journal tab stands for Home (house) rather than a day (open book): the one on
  * screen, or from any other tab the one tapping it will open.

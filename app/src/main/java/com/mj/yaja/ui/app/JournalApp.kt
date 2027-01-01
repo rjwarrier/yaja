@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.mj.yaja.data.ThemePreference
@@ -19,11 +20,17 @@ import com.mj.yaja.ui.navigation.Route
 import com.mj.yaja.ui.design.ProvideAnimationPreference
 import com.mj.yaja.ui.theme.JournalTheme
 import com.mj.yaja.ui.screens.CalendarEventPickerDialog
-import com.mj.yaja.ui.viewmodel.ExternalOpenRequest
+import com.mj.yaja.ui.screens.DiscardChangesDialog
 import com.mj.yaja.ui.viewmodel.JournalViewModel
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @Composable
 fun JournalApp(
     viewModel: JournalViewModel,
@@ -118,21 +125,47 @@ fun JournalApp(
             val navBackStackEntry by navController.currentBackStackEntryAsState()
             val currentRoute = navBackStackEntry?.destination?.route
 
+            // Answered by the dialog below when a widget would replace an unsaved entry.
+            var discardDraftAnswer by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
             LaunchedEffect(Unit) {
-                viewModel.externalOpenRequests.collect { request ->
-                    // Widgets can ask while the PIN is up; opening now would put the journal over it.
-                    combine(viewModel.shouldLock, navController.currentBackStackEntryFlow) { lock, entry ->
-                        !lock && !isGateRoute(entry.destination.route)
-                    }.first { it }
-                    when (request) {
-                        is ExternalOpenRequest.Date -> {
-                            navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
+                // Widgets can ask while the PIN is up; opening now would put the journal over it.
+                suspend fun awaitOpenable(): NavBackStackEntry =
+                    navController.currentBackStackEntryFlow.flatMapLatest { entry ->
+                        combine(
+                            viewModel.shouldLock,
+                            entry.savedStateHandle.getStateFlow(DRAFT_SAVING_KEY, false)
+                        ) { locked, saving ->
+                            entry.takeIf { canOpenExternally(locked, it.destination.route, saving) }
                         }
-                        is ExternalOpenRequest.Entry -> {
-                            navController.navigate(Route.AddEntry.path) {
-                                launchSingleTop = true
-                            }
+                    }.filterNotNull().first()
+
+                // Latest: tapping again while the question is up replaces the request, not adds one.
+                viewModel.externalOpenRequests.collectLatest { request ->
+                    val current = awaitOpenable()
+                    val route = current.destination.route
+                    if (wouldDiscardDraft(route, current.savedStateHandle[DRAFT_UNSAVED_KEY] ?: false)) {
+                        val answer = CompletableDeferred<Boolean>()
+                        discardDraftAnswer = answer
+                        val discard = try {
+                            answer.await()
+                        } finally {
+                            if (discardDraftAnswer === answer) discardDraftAnswer = null
                         }
+                        if (!discard) return@collectLatest
+                    }
+                    if (request.entryIndex != null && route == Route.AddEntry.path) {
+                        // A fresh editor, or the discarded text would still be in the reused one.
+                        navController.popBackStack()
+                        navController.visibleEntries.first { entries ->
+                            entries.none { it.destination.route == Route.AddEntry.path }
+                        }
+                    }
+                    val opensEntry = viewModel.applyExternalOpen(request)
+                    awaitOpenable()
+                    if (opensEntry) {
+                        navController.navigate(Route.AddEntry.path) { launchSingleTop = true }
+                    } else {
+                        navController.navigateFromRoot(Route.Home.path, viewModel.defaultScreenPreference.value)
                     }
                 }
             }
@@ -178,6 +211,13 @@ fun JournalApp(
             }
 
             val shouldLock by viewModel.shouldLock.collectAsStateWithLifecycle()
+            // Hidden while locked, and back once unlocked: answering must not skip the PIN.
+            discardDraftAnswer?.takeIf { !shouldLock && currentRoute == Route.AddEntry.path }?.let { answer ->
+                DiscardChangesDialog(
+                    onDismiss = { answer.complete(false) },
+                    onConfirmDiscard = { answer.complete(true) }
+                )
+            }
             LaunchedEffect(shouldLock, currentRoute) {
                 if (!shouldLock || currentRoute == null) return@LaunchedEffect
                 // Already on the PIN screen counts as handled, or unlocking would lock again.
