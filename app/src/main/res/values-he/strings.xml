@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">כתוב את הרשומה הראשונה שלך</string>
     <string name="dashboard_write_today">כתוב את רשומת היום</string>
     <string name="dashboard_continue_today">הוספה להיום</string>
+    <string name="dashboard_agenda_more_format">ועוד %1$d</string>
+    <string name="dashboard_streak_goal_format">נותרו %1$s · יעד %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d משימות</string>
     <string name="dashboard_glance_events_format">%1$d אירועים</string>
     <string name="dashboard_glance_overdue_format">%1$d באיחור</string>

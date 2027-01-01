@@ -479,7 +479,7 @@ internal fun TodoDateHeader(
 }
 
 @Composable
-private fun getRelativePeriodLabel(date: LocalDate): String? {
+internal fun getRelativePeriodLabel(date: LocalDate): String? {
     val today = LocalDate.now()
     val days = java.time.temporal.ChronoUnit.DAYS.between(today, date)
     return when {

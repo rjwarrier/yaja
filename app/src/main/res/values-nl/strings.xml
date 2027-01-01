@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Schrijf je eerste item</string>
     <string name="dashboard_write_today">Schrijf het item van vandaag</string>
     <string name="dashboard_continue_today">Toevoegen aan vandaag</string>
+    <string name="dashboard_agenda_more_format">+%1$d meer</string>
+    <string name="dashboard_streak_goal_format">Nog %1$s · doel %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d taken</string>
     <string name="dashboard_glance_events_format">%1$d gebeurtenissen</string>
     <string name="dashboard_glance_overdue_format">%1$d te laat</string>

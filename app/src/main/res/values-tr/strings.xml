@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">İlk girdini yaz</string>
     <string name="dashboard_write_today">Bugünün girdisini yaz</string>
     <string name="dashboard_continue_today">Bugüne ekle</string>
+    <string name="dashboard_agenda_more_format">+%1$d daha</string>
+    <string name="dashboard_streak_goal_format">%1$s kaldı · hedef %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d görev</string>
     <string name="dashboard_glance_events_format">%1$d etkinlik</string>
     <string name="dashboard_glance_overdue_format">%1$d gecikmiş</string>

@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">നിങ്ങളുടെ ആദ്യ എൻട്രി എഴുതുക</string>
     <string name="dashboard_write_today">ഇന്നത്തെ എൻട്രി എഴുതുക</string>
     <string name="dashboard_continue_today">ഇന്നത്തേതിൽ ചേർക്കുക</string>
+    <string name="dashboard_agenda_more_format">%1$d എണ്ണം കൂടി</string>
+    <string name="dashboard_streak_goal_format">ഇനി %1$s · ലക്ഷ്യം %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d ടാസ്ക്കുകൾ</string>
     <string name="dashboard_glance_events_format">%1$d ഇവന്റുകൾ</string>
     <string name="dashboard_glance_overdue_format">%1$d കുടിശ്ശിക</string>

@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Scrie prima ta intrare</string>
     <string name="dashboard_write_today">Scrie intrarea de azi</string>
     <string name="dashboard_continue_today">Adaugă la ziua de azi</string>
+    <string name="dashboard_agenda_more_format">încă %1$d</string>
+    <string name="dashboard_streak_goal_format">Încă %1$s · obiectiv %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d sarcini</string>
     <string name="dashboard_glance_events_format">%1$d evenimente</string>
     <string name="dashboard_glance_overdue_format">%1$d restante</string>

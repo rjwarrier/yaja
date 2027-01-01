@@ -2,9 +2,15 @@
 
 ## Unreleased
 
+### New
+- Open today's page from a Today button on Home.
+- List the next tasks and events by name on Home.
+- Show progress toward the next streak goal, and compare the week's words with the week before.
+
 ### Improved
 - Combine "on this day" memories into one swipeable card on the Home dashboard.
-- Show the floating write button on Home only after the main write button scrolls away.
+- Show a house on the Journal tab for Home and an open book for a day.
+- Move the Home write button to a labelled floating button at the bottom of the screen.
 - Show today's latest entry on Home, and use greetings that suit a day already written.
 - Improve week-strip and clock contrast, and enlarge the "All entries" tap area.
 - Count upcoming events over the same 10 days on Home and Todos.

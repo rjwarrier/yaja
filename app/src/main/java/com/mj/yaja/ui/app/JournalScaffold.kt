@@ -159,6 +159,7 @@ fun JournalScaffold(
             if (navigationChromeMode == NavigationChromeMode.EXPRESSIVE_PANEL) {
                 ExpressiveBottomNavigationPanel(
                     currentRoute = currentRoute,
+                    journalTabShowsHome = journalTabShowsHome(currentRoute, defaultScreenPreference),
                     onNavigateHome = {
                         if (currentRoute != homeTargetRoute) {
                             navController.navigateFromRoot(homeTargetRoute, defaultScreenPreference)
@@ -200,6 +201,7 @@ fun JournalScaffold(
             } else {
                 AnimatedFloatingBottomBar(
                     currentRoute = currentRoute,
+                    journalTabShowsHome = journalTabShowsHome(currentRoute, defaultScreenPreference),
                     onNavigateHome = {
                         if (currentRoute != homeTargetRoute) {
                             navController.navigateFromRoot(homeTargetRoute, defaultScreenPreference)

@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.app
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -93,6 +95,7 @@ private const val MAX_BOTTOM_PANEL_LABEL_SCALE = 1.6f
 @Composable
 fun ExpressiveBottomNavigationPanel(
     currentRoute: String?,
+    journalTabShowsHome: Boolean,
     onNavigateHome: () -> Unit,
     onNavigateCalendar: () -> Unit,
     onNavigateLookback: () -> Unit,
@@ -117,6 +120,7 @@ fun ExpressiveBottomNavigationPanel(
         else -> currentRoute
     }
     val journalLabel = stringResource(R.string.nav_journal)
+    val homeLabel = stringResource(R.string.nav_home)
     val calendarLabel = stringResource(R.string.nav_calendar)
     val lookbackLabel = stringResource(R.string.nav_lookback)
     val peopleLabel = stringResource(R.string.nav_people_places)
@@ -265,6 +269,11 @@ fun ExpressiveBottomNavigationPanel(
                     ) {
                         items.forEach { item ->
                             val selected = indicatorRoute == item.route
+                            // Swapped here rather than in the item list, which would reset the
+                            // highlight each time it changed.
+                            val showsHome = item.route == Route.Home.path && journalTabShowsHome
+                            val itemIcon = if (showsHome) Icons.Rounded.Home else item.icon
+                            val itemLabel = if (showsHome) homeLabel else item.label
                             val iconTapMotion = rememberBottomNavIconTapMotion(item.route)
                             val iconColor by animateColorAsState(
                                 targetValue = if (selected) {
@@ -333,9 +342,14 @@ fun ExpressiveBottomNavigationPanel(
                                         .fillMaxWidth(),
                                     contentAlignment = Alignment.Center
                                 ) {
+                                    Crossfade(
+                                        targetState = itemIcon,
+                                        animationSpec = motionPreference.tweenSpec(160),
+                                        label = "bottom_panel_icon_${item.route}"
+                                    ) { shownIcon ->
                                     Icon(
-                                        imageVector = item.icon,
-                                        contentDescription = item.label,
+                                        imageVector = shownIcon,
+                                        contentDescription = itemLabel,
                                         tint = iconColor,
                                         modifier = Modifier
                                             .size(24.dp)
@@ -346,11 +360,12 @@ fun ExpressiveBottomNavigationPanel(
                                                 translationY = with(density) { iconTapMotion.liftDp.value.dp.toPx() }
                                             }
                                     )
+                                    }
                                 }
 
                                 if (showLabels) {
                                     Text(
-                                        text = item.label,
+                                        text = itemLabel,
                                         style = MaterialTheme.typography.labelMedium,
                                         color = textColor,
                                         modifier = Modifier.padding(top = 8.dp),

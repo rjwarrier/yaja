@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">तुमची पहिली नोंद लिहा</string>
     <string name="dashboard_write_today">आजची नोंद लिहा</string>
     <string name="dashboard_continue_today">आजमध्ये जोडा</string>
+    <string name="dashboard_agenda_more_format">आणखी %1$d</string>
+    <string name="dashboard_streak_goal_format">%1$s बाकी · ध्येय %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d कामे</string>
     <string name="dashboard_glance_events_format">%1$d घटना</string>
     <string name="dashboard_glance_overdue_format">%1$d थकित</string>

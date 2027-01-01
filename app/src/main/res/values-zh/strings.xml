@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">写下第一篇日记</string>
     <string name="dashboard_write_today">写今天的日记</string>
     <string name="dashboard_continue_today">添加到今天</string>
+    <string name="dashboard_agenda_more_format">还有 %1$d 项</string>
+    <string name="dashboard_streak_goal_format">还差 %1$s · 目标 %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d 项待办</string>
     <string name="dashboard_glance_events_format">%1$d 个事件</string>
     <string name="dashboard_glance_overdue_format">%1$d 项逾期</string>

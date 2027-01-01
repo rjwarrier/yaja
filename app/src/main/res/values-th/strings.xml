@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">เขียนรายการแรกของคุณ</string>
     <string name="dashboard_write_today">เขียนรายการของวันนี้</string>
     <string name="dashboard_continue_today">เพิ่มในวันนี้</string>
+    <string name="dashboard_agenda_more_format">อีก %1$d รายการ</string>
+    <string name="dashboard_streak_goal_format">อีก %1$s · เป้าหมาย %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d สิ่งที่ต้องทำ</string>
     <string name="dashboard_glance_events_format">%1$d กิจกรรม</string>
     <string name="dashboard_glance_overdue_format">%1$d เกินกำหนด</string>

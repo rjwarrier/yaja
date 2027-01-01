@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Írd meg első bejegyzésed</string>
     <string name="dashboard_write_today">Mai bejegyzés írása</string>
     <string name="dashboard_continue_today">Hozzáadás a mai naphoz</string>
+    <string name="dashboard_agenda_more_format">+%1$d további</string>
+    <string name="dashboard_streak_goal_format">Még %1$s · cél %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d teendő</string>
     <string name="dashboard_glance_events_format">%1$d esemény</string>
     <string name="dashboard_glance_overdue_format">%1$d lejárt</string>

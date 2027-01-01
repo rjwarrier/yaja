@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Scrivi la tua prima voce</string>
     <string name="dashboard_write_today">Scrivi la voce di oggi</string>
     <string name="dashboard_continue_today">Aggiungi a oggi</string>
+    <string name="dashboard_agenda_more_format">+%1$d altri</string>
+    <string name="dashboard_streak_goal_format">Mancano %1$s · obiettivo %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d attività</string>
     <string name="dashboard_glance_events_format">%1$d eventi</string>
     <string name="dashboard_glance_overdue_format">%1$d in ritardo</string>

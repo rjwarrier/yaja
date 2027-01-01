@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">మీ మొదటి ఎంట్రీని రాయండి</string>
     <string name="dashboard_write_today">ఈరోజు ఎంట్రీని రాయండి</string>
     <string name="dashboard_continue_today">ఈరోజుకు జోడించండి</string>
+    <string name="dashboard_agenda_more_format">మరో %1$d</string>
+    <string name="dashboard_streak_goal_format">ఇంకా %1$s · లక్ష్యం %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d పనులు</string>
     <string name="dashboard_glance_events_format">%1$d ఈవెంట్‌లు</string>
     <string name="dashboard_glance_overdue_format">%1$d పెండింగ్</string>

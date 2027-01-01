@@ -1,10 +1,5 @@
 package com.mj.yaja.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -50,7 +45,7 @@ import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.RunningWithErrors
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Upcoming
+import androidx.compose.material.icons.rounded.Today
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -69,14 +64,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import android.text.format.DateFormat
 import androidx.compose.ui.res.pluralStringResource
@@ -95,13 +86,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.mj.yaja.R
+import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.ui.design.AppEntranceStrength
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.ui.design.AppStaggeredEntrance
 import com.mj.yaja.ui.design.LocalAnimationPreference
-import com.mj.yaja.ui.design.enterOrNone
-import com.mj.yaja.ui.design.exitOrNone
-import com.mj.yaja.ui.design.expressiveFabMotion
 import com.mj.yaja.ui.design.expressivePressMotion
 import com.mj.yaja.ui.design.rememberAppEntrance
 import com.mj.yaja.ui.theme.DataFontScaleWrapper
@@ -118,6 +107,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.sqrt
 import kotlin.random.Random
 import kotlinx.coroutines.delay
@@ -213,19 +203,9 @@ fun DashboardScreen(
                 }
         }
 
-        // Keyed on today too: without it the counts kept yesterday's date after a midnight rollover.
-        val openTodosToday = remember(todos, today) { todos.count { it.date == today && !it.isChecked } }
-        val eventsToday = remember(events, today) { events.count { it.date == today } }
-        // Both lists are already in memory for the counts above; the glance row only ever looked
-        // at today, so a task left unfinished on Monday and a birthday tomorrow were invisible on
-        // what is now the default screen. Filtering them costs no extra IO.
-        val overdueTodos = remember(todos, today) {
-                todos.count { !it.isChecked && it.date.isBefore(today) }
-        }
-        val upcomingEvents = remember(events, today) {
-                val horizon = today.plusDays(UPCOMING_HORIZON_DAYS)
-                events.count { it.date.isAfter(today) && !it.date.isAfter(horizon) }
-        }
+        // Both lists are already in memory, so this costs no extra IO. Keyed on today too, or it
+        // would keep yesterday's date after a midnight rollover.
+        val agenda = remember(todos, events, today) { buildDashboardAgenda(todos, events, today) }
 
         val showBottomBar by viewModel.showBottomBar.collectAsStateWithLifecycle()
         val navigationChromeMode by viewModel.navigationChromeMode.collectAsStateWithLifecycle()
@@ -299,13 +279,19 @@ fun DashboardScreen(
         // the seven days actually on screen.
         val weekDates = remember(today) { (6 downTo 0).map { today.minusDays(it.toLong()) } }
         var weekWordCounts by remember { mutableStateOf<Map<LocalDate, Int>>(emptyMap()) }
+        var previousWeekWords by remember { mutableIntStateOf(0) }
         LaunchedEffect(weekDates, uiState.datesWithEntries) {
-                val written = weekDates.filter { it in uiState.datesWithEntries }
-                weekWordCounts = if (written.isEmpty()) {
+                // The seven days before are read too, for the header's comparison.
+                val written = (weekDates + weekDates.map { it.minusDays(7) })
+                        .filter { it in uiState.datesWithEntries }
+                val counts = if (written.isEmpty()) {
                         emptyMap()
                 } else {
                         viewModel.getTimelineMetrics(written).mapValues { (_, metrics) -> metrics.wordCount }
                 }
+                val (current, previous) = counts.entries.partition { !it.key.isBefore(weekDates.first()) }
+                weekWordCounts = current.associate { it.key to it.value }
+                previousWeekWords = previous.sumOf { it.value }
         }
 
         // The hero card and FAB are about today, but Home/AddEntry act on uiState.selectedDate,
@@ -328,14 +314,24 @@ fun DashboardScreen(
                 onNavigateToAddEntry()
         }
 
-        // The FAB repeats the hero button, so it only appears once that has scrolled away.
-        val scrollState = rememberScrollState()
-        var heroButtonBottomPx by remember { mutableIntStateOf(Int.MAX_VALUE) }
-        val heroButtonGone by remember { derivedStateOf { scrollState.value > heroButtonBottomPx } }
-        val motionPreference = LocalAnimationPreference.current
-
         val entranceTriggered = rememberAppEntrance()
         val fabInteractionSource = remember { MutableInteractionSource() }
+
+        // The write button arrives as an icon, then opens out to its label; scrolling folds it
+        // back so it covers less. With animations off it simply stays labelled.
+        val scrollState = rememberScrollState()
+        val animateFab = LocalAnimationPreference.current != AnimationPreference.OFF
+        var fabUnfolded by remember { mutableStateOf(!animateFab) }
+        LaunchedEffect(entranceTriggered, animateFab) {
+                if (!animateFab) {
+                        fabUnfolded = true
+                } else if (entranceTriggered) {
+                        delay(FAB_UNFOLD_DELAY_MS)
+                        fabUnfolded = true
+                }
+        }
+        val atTop by remember { derivedStateOf { scrollState.value == 0 } }
+        val fabExpanded = !animateFab || (fabUnfolded && atTop)
 
         Scaffold(
                 topBar = {
@@ -351,31 +347,59 @@ fun DashboardScreen(
                         )
                 },
                 floatingActionButton = {
-                        AnimatedVisibility(
-                                visible = heroButtonGone,
-                                enter = motionPreference.enterOrNone(fadeIn() + scaleIn()),
-                                exit = motionPreference.exitOrNone(fadeOut() + scaleOut())
+                        // The screen's one write action, kept in thumb reach.
+                        val fabLabel = stringResource(
+                                when {
+                                        !hasAnyEntries -> R.string.dashboard_write_first_entry
+                                        hasTodayEntry -> R.string.dashboard_continue_today
+                                        else -> R.string.dashboard_write_today
+                                }
+                        )
+                        AppStaggeredEntrance(
+                                visible = entranceTriggered,
+                                index = 4,
+                                strength = AppEntranceStrength.HERO
                         ) {
+                        Row(
+                                modifier = Modifier.padding(bottom = fabBottomPadding),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                        ) {
+                        val todayInteractionSource = remember { MutableInteractionSource() }
                         androidx.compose.material3.FloatingActionButton(
-                                onClick = writeToday,
-                                interactionSource = fabInteractionSource,
+                                onClick = selectTodayThen(onOpenToday),
+                                interactionSource = todayInteractionSource,
+                                shape = CircleShape,
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                                // Matches the 64dp FABs on the Today screen (HomeFabCluster) —
-                                // the M3 default (56dp) reads visibly smaller next to them —
-                                // and the same press scale/lift/rotate they use.
-                                modifier = Modifier
-                                        .padding(bottom = fabBottomPadding)
-                                        .size(64.dp)
-                                        .expressiveFabMotion(fabInteractionSource)
+                                modifier = Modifier.expressivePressMotion(todayInteractionSource, pressedScale = 0.94f)
                         ) {
                                 Icon(
-                                        imageVector = Icons.Rounded.Edit,
-                                        contentDescription = stringResource(
-                                                if (hasTodayEntry) R.string.dashboard_continue_today
-                                                else R.string.dashboard_write_today
-                                        )
+                                        imageVector = Icons.Rounded.Today,
+                                        contentDescription = stringResource(R.string.dashboard_goto_today)
                                 )
+                        }
+                        androidx.compose.material3.ExtendedFloatingActionButton(
+                                expanded = fabExpanded,
+                                onClick = writeToday,
+                                interactionSource = fabInteractionSource,
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                icon = {
+                                        Icon(
+                                                imageVector = if (hasTodayEntry) Icons.Rounded.EditNote else Icons.Rounded.Edit,
+                                                // Folded, the icon is all there is to announce.
+                                                contentDescription = if (fabExpanded) null else fabLabel
+                                        )
+                                },
+                                text = {
+                                        Text(
+                                                text = fabLabel,
+                                                fontWeight = FontWeight.Bold
+                                        )
+                                },
+                                modifier = Modifier.expressivePressMotion(fabInteractionSource, pressedScale = 0.97f)
+                        )
                         }
                         }
                 },
@@ -402,15 +426,9 @@ fun DashboardScreen(
                                                 hasTodayEntry = hasTodayEntry,
                                                 hasAnyEntries = hasAnyEntries,
                                                 todayPreview = todayPreview,
-                                                openTodosToday = openTodosToday,
-                                                eventsToday = eventsToday,
-                                                overdueTodos = overdueTodos,
-                                                upcomingEvents = upcomingEvents,
+                                                agenda = agenda,
                                                 backupOverdue = backupTooOld,
                                                 backupAgeDays = backupAgeDays,
-                                                onWriteOrContinue = writeToday,
-                                                onWriteButtonPlaced = { heroButtonBottomPx = it },
-                                                onOpenGlance = selectTodayThen(onOpenToday),
                                                 onBackupClick = onNavigateToBackup,
                                                 onOpenTasks = onNavigateToTasks
                                         )
@@ -449,6 +467,7 @@ fun DashboardScreen(
                                                 today = today,
                                                 datesWithEntries = uiState.datesWithEntries,
                                                 wordCounts = weekWordCounts,
+                                                previousWeekWords = previousWeekWords,
                                                 onOpenDate = { date ->
                                                         viewModel.selectDate(date, source = "dashboard_week_strip")
                                                         onOpenToday()
@@ -587,6 +606,9 @@ private const val WEEK_INTENSITY_FLOOR = 0.35f
  * fill the preview's two lines; at 60 it stopped partway through the first.
  */
 private const val HERO_PREVIEW_MAX_CHARS = 120
+
+/** How long the write button stays an icon after it arrives. */
+private const val FAB_UNFOLD_DELAY_MS = 450L
 
 /** Most "on this day" cards shown at once, newest years first. */
 private const val ON_THIS_DAY_MAX_YEARS = 3
@@ -730,15 +752,9 @@ private fun DashboardTodayHeroCard(
         hasTodayEntry: Boolean,
         hasAnyEntries: Boolean,
         todayPreview: String?,
-        openTodosToday: Int,
-        eventsToday: Int,
-        overdueTodos: Int,
-        upcomingEvents: Int,
+        agenda: DashboardAgenda,
         backupOverdue: Boolean,
         backupAgeDays: Int?,
-        onWriteOrContinue: () -> Unit,
-        onWriteButtonPlaced: (bottomPx: Int) -> Unit,
-        onOpenGlance: () -> Unit,
         onBackupClick: () -> Unit,
         onOpenTasks: () -> Unit
 ) {
@@ -856,159 +872,22 @@ private fun DashboardTodayHeroCard(
                                 )
                         }
 
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        val writeButtonInteraction = remember { MutableInteractionSource() }
-                        val cardTopPaddingPx = with(LocalDensity.current) { 18.dp.roundToPx() }
-                        Surface(
-                                onClick = onWriteOrContinue,
-                                interactionSource = writeButtonInteraction,
-                                color = MaterialTheme.colorScheme.primary,
-                                shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
-                                modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(52.dp)
-                                        // Measured from the card's top, which sits at the top of
-                                        // the scrolling content.
-                                        .onGloballyPositioned {
-                                                onWriteButtonPlaced(
-                                                        cardTopPaddingPx +
-                                                                it.positionInParent().y.toInt() +
-                                                                it.size.height
-                                                )
-                                        }
-                                        .expressivePressMotion(writeButtonInteraction, pressedScale = 0.97f)
-                        ) {
-                                Row(
-                                        modifier = Modifier.fillMaxSize(),
-                                        horizontalArrangement = Arrangement.Center,
-                                        verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                        Icon(
-                                                imageVector = if (hasTodayEntry) Icons.Rounded.EditNote else Icons.Rounded.Edit,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onPrimary,
-                                                modifier = Modifier.size(20.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(10.dp))
-                                        Text(
-                                                text = stringResource(
-                                                        when {
-                                                                !hasAnyEntries -> R.string.dashboard_write_first_entry
-                                                                hasTodayEntry -> R.string.dashboard_continue_today
-                                                                else -> R.string.dashboard_write_today
-                                                        }
-                                                ),
-                                                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 14.5.sp),
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onPrimary
-                                        )
-                                }
-                        }
-
-                        // Each row below shows only when it has something to say; "0 to-dos ·
-                        // 0 events" was noise on most days. The divider goes when they all do.
-                        val showGlance = openTodosToday > 0 || eventsToday > 0
-                        val showAhead = overdueTodos > 0 || upcomingEvents > 0
-                        if (showGlance || showAhead || backupOverdue) {
+                        // Shown only when there is something to say, along with the divider.
+                        val showAgenda = agenda.shown.isNotEmpty()
+                        if (showAgenda || backupOverdue) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 androidx.compose.material3.HorizontalDivider(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.16f)
                                 )
-                                Spacer(modifier = Modifier.height(12.dp))
+                                Spacer(modifier = Modifier.height(if (showAgenda) 6.dp else 12.dp))
                         }
 
-                        if (showGlance) {
-                                val glanceInteraction = remember { MutableInteractionSource() }
-                                Row(
-                                        modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)),
-                                        verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                        Row(
-                                                modifier = Modifier
-                                                        .weight(1f)
-                                                        .expressivePressMotion(glanceInteraction, pressedScale = 0.97f)
-                                                        .clickable(
-                                                                interactionSource = glanceInteraction,
-                                                                indication = LocalIndication.current,
-                                                                onClick = onOpenGlance
-                                                        ),
-                                                verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                                DashboardGlanceGroup(
-                                                        icon = Icons.Rounded.Checklist,
-                                                        text = stringResource(R.string.dashboard_glance_todos_format, openTodosToday),
-                                                        active = openTodosToday > 0
-                                                )
-                                                Spacer(modifier = Modifier.width(16.dp))
-                                                DashboardGlanceGroup(
-                                                        icon = Icons.Rounded.Event,
-                                                        text = stringResource(R.string.dashboard_glance_events_format, eventsToday),
-                                                        active = eventsToday > 0
-                                                )
-                                        }
-                                        Icon(
-                                                imageVector = Icons.Rounded.ChevronRight,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(18.dp)
-                                        )
-                                }
-                        }
-
-                        if (showAhead) {
-                                if (showGlance) Spacer(modifier = Modifier.height(10.dp))
-                                val aheadInteraction = remember { MutableInteractionSource() }
-                                Row(
-                                        modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
-                                                .expressivePressMotion(aheadInteraction, pressedScale = 0.97f)
-                                                .clickable(
-                                                        interactionSource = aheadInteraction,
-                                                        indication = LocalIndication.current,
-                                                        onClick = onOpenTasks
-                                                ),
-                                        verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                        if (overdueTodos > 0) {
-                                                DashboardGlanceGroup(
-                                                        icon = Icons.Rounded.RunningWithErrors,
-                                                        text = stringResource(
-                                                                R.string.dashboard_glance_overdue_format,
-                                                                overdueTodos
-                                                        ),
-                                                        active = true,
-                                                        activeTint = MaterialTheme.colorScheme.error
-                                                )
-                                        }
-                                        if (overdueTodos > 0 && upcomingEvents > 0) {
-                                                Spacer(modifier = Modifier.width(16.dp))
-                                        }
-                                        if (upcomingEvents > 0) {
-                                                DashboardGlanceGroup(
-                                                        icon = Icons.Rounded.Upcoming,
-                                                        text = stringResource(
-                                                                R.string.dashboard_glance_upcoming_format,
-                                                                upcomingEvents
-                                                        ),
-                                                        active = true
-                                                )
-                                        }
-                                        Spacer(modifier = Modifier.weight(1f))
-                                        Icon(
-                                                imageVector = Icons.Rounded.ChevronRight,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(18.dp)
-                                        )
-                                }
+                        if (showAgenda) {
+                                DashboardAgendaList(agenda = agenda, today = today, onClick = onOpenTasks)
                         }
 
                         if (backupOverdue) {
-                                if (showGlance || showAhead) Spacer(modifier = Modifier.height(10.dp))
+                                if (showAgenda) Spacer(modifier = Modifier.height(6.dp))
                                 val backupInteraction = remember { MutableInteractionSource() }
                                 Row(
                                         modifier = Modifier
@@ -1061,29 +940,69 @@ private fun DashboardTodayHeroCard(
         }
 }
 
+/** The next few tasks and events by name; the whole block opens Todos. */
 @Composable
-private fun DashboardGlanceGroup(
-        icon: androidx.compose.ui.graphics.vector.ImageVector,
-        text: String,
-        active: Boolean,
-        activeTint: Color = MaterialTheme.colorScheme.primary
-) {
-        Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.alpha(if (active) 1f else 0.55f)
+private fun DashboardAgendaList(agenda: DashboardAgenda, today: LocalDate, onClick: () -> Unit) {
+        val interactionSource = remember { MutableInteractionSource() }
+        Column(
+                modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
+                        .expressivePressMotion(interactionSource, pressedScale = 0.97f)
+                        .clickable(
+                                interactionSource = interactionSource,
+                                indication = LocalIndication.current,
+                                onClick = onClick
+                        )
+                        .heightIn(min = 48.dp)
+                        .padding(vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)
         ) {
-                Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = if (active) activeTint else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                        text = text,
-                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                agenda.shown.forEach { item ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                val tint = if (item.isOverdue) {
+                                        MaterialTheme.colorScheme.error
+                                } else {
+                                        MaterialTheme.colorScheme.primary
+                                }
+                                Icon(
+                                        imageVector = when {
+                                                item.isOverdue -> Icons.Rounded.RunningWithErrors
+                                                item.isEvent -> Icons.Rounded.Event
+                                                else -> Icons.Rounded.Checklist
+                                        },
+                                        contentDescription = null,
+                                        tint = tint,
+                                        modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                        text = flattenPreview(item.text),
+                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f)
+                                )
+                                getRelativePeriodLabel(item.date)?.let { relative ->
+                                        Spacer(modifier = Modifier.width(10.dp))
+                                        Text(
+                                                text = relative,
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                                color = if (item.isOverdue) tint else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 1
+                                        )
+                                }
+                        }
+                }
+                if (agenda.moreCount > 0) {
+                        Text(
+                                text = stringResource(R.string.dashboard_agenda_more_format, agenda.moreCount),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(start = 24.dp)
+                        )
+                }
         }
 }
 
@@ -1092,6 +1011,7 @@ private fun DashboardWeekSection(
         today: LocalDate,
         datesWithEntries: Set<LocalDate>,
         wordCounts: Map<LocalDate, Int>,
+        previousWeekWords: Int,
         onOpenDate: (LocalDate) -> Unit
 ) {
         // Emits several siblings, and every caller places sections inside AppStaggeredEntrance,
@@ -1127,6 +1047,13 @@ private fun DashboardWeekSection(
                                         // shows that, so the header repeated it.
                                         withStyle(SpanStyle(color = MaterialTheme.colorScheme.primary)) {
                                                 append(stringResource(R.string.dashboard_words_count_format, weekWords))
+                                        }
+                                        // Against the seven days before; nothing to compare with
+                                        // when those were empty.
+                                        val change = weekWords - previousWeekWords
+                                        if (previousWeekWords > 0 && weekWords > 0 && change != 0) {
+                                                append(if (change > 0) " ↑" else " ↓")
+                                                append(NumberFormat.getIntegerInstance().format(abs(change)))
                                         }
                                 },
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
@@ -1276,10 +1203,24 @@ private fun DashboardOverviewRow(
                         } else {
                                 null
                         },
+                        goal = if (currentStreak > 0) nextStreakGoal(currentStreak).let { target ->
+                                StreakGoal(
+                                        progress = currentStreak.toFloat() / target,
+                                        label = stringResource(
+                                                R.string.dashboard_streak_goal_format,
+                                                numberFormat.format(target - currentStreak),
+                                                numberFormat.format(target)
+                                        )
+                                )
+                        } else {
+                                null
+                        },
                         onClick = onStreakClick
                 )
         }
 }
+
+private data class StreakGoal(val progress: Float, val label: String)
 
 @Composable
 private fun DashboardStatTile(
@@ -1287,6 +1228,7 @@ private fun DashboardStatTile(
         value: String,
         label: String,
         caption: String? = null,
+        goal: StreakGoal? = null,
         onClick: () -> Unit
 ) {
         val interactionSource = remember { MutableInteractionSource() }
@@ -1322,6 +1264,32 @@ private fun DashboardStatTile(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                         )
+                        if (goal != null) {
+                                Spacer(modifier = Modifier.height(6.dp))
+                                // Decorative: the label below says the same thing in words.
+                                Box(
+                                        modifier = Modifier
+                                                .fillMaxWidth(0.8f)
+                                                .height(4.dp)
+                                                .clip(CircleShape)
+                                                .background(MaterialTheme.colorScheme.outlineVariant)
+                                ) {
+                                        Box(
+                                                modifier = Modifier
+                                                        .fillMaxWidth(goal.progress.coerceIn(0f, 1f))
+                                                        .fillMaxHeight()
+                                                        .background(MaterialTheme.colorScheme.primary)
+                                        )
+                                }
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                        text = goal.label,
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                )
+                        }
                         if (caption != null) {
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(

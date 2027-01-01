@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Ersten Eintrag schreiben</string>
     <string name="dashboard_write_today">Heutigen Eintrag schreiben</string>
     <string name="dashboard_continue_today">Zu heute hinzufügen</string>
+    <string name="dashboard_agenda_more_format">+%1$d weitere</string>
+    <string name="dashboard_streak_goal_format">Noch %1$s · Ziel %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d Aufgaben</string>
     <string name="dashboard_glance_events_format">%1$d Termine</string>
     <string name="dashboard_glance_overdue_format">%1$d überfällig</string>

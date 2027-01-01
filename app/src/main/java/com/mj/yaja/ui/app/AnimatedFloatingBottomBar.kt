@@ -1,5 +1,7 @@
 package com.mj.yaja.ui.app
 
+import androidx.compose.animation.Crossfade
+import com.mj.yaja.ui.design.tweenSpec
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -27,6 +29,7 @@ import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +56,7 @@ import com.mj.yaja.ui.navigation.Route
 @Composable
 fun AnimatedFloatingBottomBar(
     currentRoute: String?,
+    journalTabShowsHome: Boolean,
     onNavigateHome: () -> Unit,
     onNavigateCalendar: () -> Unit,
     onNavigateLookback: () -> Unit,
@@ -75,6 +79,7 @@ fun AnimatedFloatingBottomBar(
     val motionPreference = LocalAnimationPreference.current
     val density = LocalDensity.current
     val journalLabel = stringResource(R.string.nav_journal)
+    val homeLabel = stringResource(R.string.nav_home)
     val calendarLabel = stringResource(R.string.nav_calendar)
     val lookbackLabel = stringResource(R.string.nav_lookback)
     val peoplePlacesLabel = stringResource(R.string.nav_people_places)
@@ -153,6 +158,7 @@ fun AnimatedFloatingBottomBar(
                 ) {
                     items.forEachIndexed { index, (route, label, icon) ->
                         val isSelected = index == selectedIndex
+                        val showsHome = route == Route.Home.path && journalTabShowsHome
                         val iconTapMotion = rememberBottomNavIconTapMotion(route)
                         val scale by animateFloatAsState(
                             targetValue = if (isSelected) 1.15f else 1.0f,
@@ -190,9 +196,14 @@ fun AnimatedFloatingBottomBar(
                                 },
                             contentAlignment = Alignment.Center
                         ) {
+                            Crossfade(
+                                targetState = if (showsHome) Icons.Rounded.Home else icon,
+                                animationSpec = motionPreference.tweenSpec(160),
+                                label = "bottom_bar_icon_$route"
+                            ) { shownIcon ->
                             Icon(
-                                imageVector = icon,
-                                contentDescription = label,
+                                imageVector = shownIcon,
+                                contentDescription = if (showsHome) homeLabel else label,
                                 tint = if (isSelected) {
                                     MaterialTheme.colorScheme.onSecondaryContainer
                                 } else {
@@ -207,6 +218,7 @@ fun AnimatedFloatingBottomBar(
                                         translationY = with(density) { iconTapMotion.liftDp.value.dp.toPx() }
                                     }
                             )
+                            }
                         }
                     }
                 }

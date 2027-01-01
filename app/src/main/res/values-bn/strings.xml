@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">আপনার প্রথম এন্ট্রি লিখুন</string>
     <string name="dashboard_write_today">আজকের এন্ট্রি লিখুন</string>
     <string name="dashboard_continue_today">আজকের দিনে যোগ করুন</string>
+    <string name="dashboard_agenda_more_format">আরও %1$dটি</string>
+    <string name="dashboard_streak_goal_format">বাকি %1$s · লক্ষ্য %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d কাজ</string>
     <string name="dashboard_glance_events_format">%1$d ইভেন্ট</string>
     <string name="dashboard_glance_overdue_format">%1$d বকেয়া</string>

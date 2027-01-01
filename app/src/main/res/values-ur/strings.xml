@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">اپنا پہلا اندراج لکھیں</string>
     <string name="dashboard_write_today">آج کا اندراج لکھیں</string>
     <string name="dashboard_continue_today">آج میں شامل کریں</string>
+    <string name="dashboard_agenda_more_format">مزید %1$d</string>
+    <string name="dashboard_streak_goal_format">%1$s باقی · ہدف %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d کام</string>
     <string name="dashboard_glance_events_format">%1$d واقعات</string>
     <string name="dashboard_glance_overdue_format">%1$d زائدالمیعاد</string>

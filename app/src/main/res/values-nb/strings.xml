@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Skriv ditt første innlegg</string>
     <string name="dashboard_write_today">Skriv dagens innlegg</string>
     <string name="dashboard_continue_today">Legg til i dag</string>
+    <string name="dashboard_agenda_more_format">+%1$d til</string>
+    <string name="dashboard_streak_goal_format">%1$s igjen · mål %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d gjøremål</string>
     <string name="dashboard_glance_events_format">%1$d hendelser</string>
     <string name="dashboard_glance_overdue_format">%1$d forfalte</string>

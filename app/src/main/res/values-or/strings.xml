@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">ଆପଣଙ୍କର ପ୍ରଥମ ପ୍ରବେଶିକା ଲେଖନ୍ତୁ</string>
     <string name="dashboard_write_today">ଆଜିର ପ୍ରବେଶିକା ଲେଖନ୍ତୁ</string>
     <string name="dashboard_continue_today">ଆଜିରେ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="dashboard_agenda_more_format">ଆଉ %1$dଟି</string>
+    <string name="dashboard_streak_goal_format">%1$s ବାକି · ଲକ୍ଷ୍ୟ %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d କାର୍ଯ୍ୟ</string>
     <string name="dashboard_glance_events_format">%1$d ଘଟଣା</string>
     <string name="dashboard_glance_overdue_format">%1$d ବକେୟା</string>

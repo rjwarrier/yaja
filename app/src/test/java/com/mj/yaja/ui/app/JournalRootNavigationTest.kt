@@ -26,4 +26,14 @@ class JournalRootNavigationTest {
         assertEquals("dashboard", root(DefaultScreenPreference.TODAY, "dashboard"))
         assertNull(root(DefaultScreenPreference.HOME, "pin_lock"))
     }
+
+    @Test
+    fun journalTabMatchesTheScreenOnShowOrTheOneItOpens() {
+        val home = DefaultScreenPreference.HOME
+        val today = DefaultScreenPreference.TODAY
+        assertEquals(true, journalTabShowsHome("dashboard", today))
+        assertEquals(false, journalTabShowsHome("home", home))
+        assertEquals(true, journalTabShowsHome("calendar", home))
+        assertEquals(false, journalTabShowsHome("calendar", today))
+    }
 }

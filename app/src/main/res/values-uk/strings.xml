@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Напишіть перший запис</string>
     <string name="dashboard_write_today">Написати сьогоднішній запис</string>
     <string name="dashboard_continue_today">Додати до сьогодні</string>
+    <string name="dashboard_agenda_more_format">ще %1$d</string>
+    <string name="dashboard_streak_goal_format">Ще %1$s · ціль %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d завдань</string>
     <string name="dashboard_glance_events_format">%1$d подій</string>
     <string name="dashboard_glance_overdue_format">%1$d прострочено</string>

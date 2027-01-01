@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">첫 항목 작성하기</string>
     <string name="dashboard_write_today">오늘의 항목 작성</string>
     <string name="dashboard_continue_today">오늘에 추가</string>
+    <string name="dashboard_agenda_more_format">+%1$d개 더</string>
+    <string name="dashboard_streak_goal_format">%1$s 남음 · 목표 %2$s</string>
     <string name="dashboard_glance_todos_format">할 일 %1$d개</string>
     <string name="dashboard_glance_events_format">일정 %1$d개</string>
     <string name="dashboard_glance_overdue_format">%1$d개 기한 지남</string>

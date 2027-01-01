@@ -211,6 +211,8 @@
     <string name="dashboard_write_first_entry">Kirjoita ensimmäinen merkintäsi</string>
     <string name="dashboard_write_today">Kirjoita tämän päivän merkintä</string>
     <string name="dashboard_continue_today">Lisää tähän päivään</string>
+    <string name="dashboard_agenda_more_format">+%1$d muuta</string>
+    <string name="dashboard_streak_goal_format">%1$s jäljellä · tavoite %2$s</string>
     <string name="dashboard_glance_todos_format">%1$d tehtävää</string>
     <string name="dashboard_glance_events_format">%1$d tapahtumaa</string>
     <string name="dashboard_glance_overdue_format">%1$d myöhässä</string>

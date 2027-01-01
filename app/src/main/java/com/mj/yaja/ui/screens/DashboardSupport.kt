@@ -3,6 +3,9 @@ package com.mj.yaja.ui.screens
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.mj.yaja.R
+import com.mj.yaja.data.EventItem
+import com.mj.yaja.data.TodoItem
+import java.time.LocalDate
 
 /** How far ahead "upcoming" reaches. Shared by the dashboard and Todos so their counts agree. */
 internal const val UPCOMING_HORIZON_DAYS = 10L
@@ -39,3 +42,46 @@ internal fun contrastRatio(a: Color, b: Color): Float {
 internal fun readableOn(background: Color, preferred: List<Color>): Color =
         preferred.firstOrNull { contrastRatio(it, background) >= MIN_TEXT_CONTRAST }
                 ?: listOf(Color.Black, Color.White).maxBy { contrastRatio(it, background) }
+
+internal data class AgendaItem(
+        val date: LocalDate,
+        val text: String,
+        val isEvent: Boolean,
+        val isOverdue: Boolean
+)
+
+/** What the hero card lists by name, and how many more there are behind it. */
+internal data class DashboardAgenda(val shown: List<AgendaItem>, val moreCount: Int)
+
+/**
+ * Open tasks and events up to [UPCOMING_HORIZON_DAYS] ahead. The latest overdue task leads, then
+ * whatever comes next by date, so a pile of old tasks can't hide tomorrow's event.
+ */
+internal fun buildDashboardAgenda(
+        todos: List<TodoItem>,
+        events: List<EventItem>,
+        today: LocalDate,
+        maxShown: Int = 2
+): DashboardAgenda {
+        val horizon = today.plusDays(UPCOMING_HORIZON_DAYS)
+        val openTodos = todos.filter { !it.isChecked && !it.date.isAfter(horizon) && it.displayText.isNotBlank() }
+        val overdue = openTodos.filter { it.date.isBefore(today) }
+                .sortedByDescending { it.date }
+                .map { AgendaItem(it.date, it.displayText, isEvent = false, isOverdue = true) }
+        val ahead = (
+                openTodos.filter { !it.date.isBefore(today) }
+                        .map { AgendaItem(it.date, it.displayText, isEvent = false, isOverdue = false) } +
+                        events.filter {
+                                !it.date.isBefore(today) && !it.date.isAfter(horizon) && it.displayText.isNotBlank()
+                        }.map { AgendaItem(it.date, it.displayText, isEvent = true, isOverdue = false) }
+                ).sortedBy { it.date }
+        val ordered = overdue.take(1) + ahead + overdue.drop(1)
+        val shown = ordered.take(maxShown)
+        return DashboardAgenda(shown, ordered.size - shown.size)
+}
+
+private val STREAK_GOALS = intArrayOf(7, 30, 100, 200, 365)
+
+/** The next streak worth reaching; whole years once the first is done. */
+internal fun nextStreakGoal(streak: Int): Int =
+        STREAK_GOALS.firstOrNull { it > streak } ?: (streak / 365 + 1) * 365

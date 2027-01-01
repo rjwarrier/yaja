@@ -8,6 +8,17 @@ internal fun DefaultScreenPreference.rootRoute(): String =
     if (this == DefaultScreenPreference.HOME) Route.Dashboard.path else Route.Home.path
 
 /**
+ * Whether the shared Journal tab stands for Home (house) rather than a day (open book): the one on
+ * screen, or from any other tab the one tapping it will open.
+ */
+internal fun journalTabShowsHome(currentRoute: String?, preference: DefaultScreenPreference): Boolean =
+    when (currentRoute) {
+        Route.Dashboard.path -> true
+        Route.Home.path -> false
+        else -> preference.rootRoute() == Route.Dashboard.path
+    }
+
+/**
  * The journal screen everything else is stacked on: the Default Screen when it is on the back
  * stack, otherwise whichever of Dashboard/Today is. Null before either has been opened, such as
  * behind the PIN lock. The graph's start destination can't stand in for this, because it is the
