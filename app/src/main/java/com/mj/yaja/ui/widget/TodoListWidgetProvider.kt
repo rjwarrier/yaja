@@ -20,7 +20,6 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import androidx.core.widget.RemoteViewsCompat
-import com.mj.yaja.MainActivity
 import com.mj.yaja.R
 import com.mj.yaja.data.AppFontFamily
 import com.mj.yaja.data.EventIndexRepository
@@ -564,8 +563,8 @@ class TodoListWidgetProvider : AppWidgetProvider() {
             dpToPx(context, contentPadding)
         )
 
-        val launchIntent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        val launchIntent = Intent(context, OpenYajaActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
         val launchPendingIntent = PendingIntent.getActivity(
             context,

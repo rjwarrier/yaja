@@ -386,16 +386,14 @@ class HeatmapWidgetProvider : AppWidgetProvider() {
         val tapAction = getTapAction(context, appWidgetId)
         when (tapAction) {
             HeatmapTapAction.LAUNCH_APP -> {
-                val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                val launchIntent = Intent(context, OpenYajaActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
                 }
-                if (launchIntent != null) {
-                    val pendingIntent = PendingIntent.getActivity(
-                        context, appWidgetId, launchIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                    )
-                    views.setOnClickPendingIntent(R.id.heatmap_widget_root, pendingIntent)
-                }
+                val pendingIntent = PendingIntent.getActivity(
+                    context, appWidgetId, launchIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+                views.setOnClickPendingIntent(R.id.heatmap_widget_root, pendingIntent)
             }
             HeatmapTapAction.QUICK_CAPTURE -> {
                 val captureIntent = Intent(context, QuickCaptureActivity::class.java).apply {

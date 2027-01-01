@@ -29,7 +29,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mj.yaja.MainActivity
 import com.mj.yaja.R
 import com.mj.yaja.ui.theme.JournalTheme
 
@@ -47,17 +46,10 @@ class TodoWidgetConfirmActivity : ComponentActivity() {
     }
 
     private fun openYaja(sourceIntent: Intent? = null) {
-        startActivity(
-            Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                sourceIntent?.getStringExtra(TodoListWidgetProvider.EXTRA_DATE)?.let {
-                    putExtra(TodoListWidgetProvider.EXTRA_DATE, it)
-                }
-                val entryIndex = sourceIntent?.getIntExtra(TodoListWidgetProvider.EXTRA_ENTRY_INDEX, -1) ?: -1
-                if (entryIndex >= 0) {
-                    putExtra(TodoListWidgetProvider.EXTRA_ENTRY_INDEX, entryIndex)
-                }
-            }
+        OpenYajaActivity.openYaja(
+            context = this,
+            date = sourceIntent?.getStringExtra(TodoListWidgetProvider.EXTRA_DATE),
+            entryIndex = sourceIntent?.getIntExtra(TodoListWidgetProvider.EXTRA_ENTRY_INDEX, -1) ?: -1
         )
         finish()
         finishAndRemoveTask()

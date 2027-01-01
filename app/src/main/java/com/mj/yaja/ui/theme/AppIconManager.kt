@@ -95,7 +95,9 @@ object AppIconManager {
             PackageManager.DONT_KILL_APP
         )
         context.startActivity(
-            Intent().apply {
+            // The launcher's own intent: otherwise tapping the icon later stacks a second copy.
+            Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_LAUNCHER)
                 component = componentName(appContext, icon)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             }

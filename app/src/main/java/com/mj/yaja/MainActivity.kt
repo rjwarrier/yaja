@@ -80,7 +80,8 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 PerformanceTrace.trace("MainActivity.handleExternalOpenIntent") {
-                    handleExternalOpenIntent(intent)
+                    // Restored after Android closed the app: that tap was already handled.
+                    if (savedInstanceState == null) handleExternalOpenIntent(intent)
                 }
             }
         } catch (e: Throwable) {

@@ -50,7 +50,7 @@
         <intent
             android:action="com.mj.yaja.action.OPEN_TODAY"
             android:targetPackage="com.mj.yaja"
-            android:targetClass="com.mj.yaja.MainActivity" />
+            android:targetClass="com.mj.yaja.ui.widget.OpenYajaActivity" />
     </shortcut>
 
 </shortcuts>
