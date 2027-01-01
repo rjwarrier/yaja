@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Engeza kokwanamuhla</string>
     <string name="dashboard_agenda_more_format">+%1$d ngaphezulu</string>
     <string name="dashboard_streak_goal_format">Kusele %1$s · umgomo %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d okumele kwenziwe</string>
-    <string name="dashboard_glance_events_format">%1$d imicimbi</string>
-    <string name="dashboard_glance_overdue_format">%1$d asedlulelwe isikhathi</string>
-    <string name="dashboard_glance_upcoming_format">%1$d ezizayo</string>
     <string name="dashboard_week_summary_format">%1$d kwezi-7 zezinsuku</string>
-    <string name="dashboard_streak_summary_format">Ukulandelana kwezinsuku ezingu-%1$d</string>
     <string name="dashboard_recent_entries_title">Okwakamuva</string>
     <string name="dashboard_all_entries">Konke okubhaliwe</string>
     <string name="dashboard_words_count_format">%1$d amagama</string>

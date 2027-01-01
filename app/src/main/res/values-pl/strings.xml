@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Dodaj do dzisiaj</string>
     <string name="dashboard_agenda_more_format">+%1$d więcej</string>
     <string name="dashboard_streak_goal_format">Jeszcze %1$s · cel %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d zadań</string>
-    <string name="dashboard_glance_events_format">%1$d wydarzeń</string>
-    <string name="dashboard_glance_overdue_format">%1$d zaległych</string>
-    <string name="dashboard_glance_upcoming_format">%1$d nadchodzących</string>
     <string name="dashboard_week_summary_format">%1$d z 7 dni</string>
-    <string name="dashboard_streak_summary_format">Passa %1$d dni</string>
     <string name="dashboard_recent_entries_title">Ostatnie</string>
     <string name="dashboard_all_entries">Wszystkie wpisy</string>
     <string name="dashboard_words_count_format">%1$d słów</string>

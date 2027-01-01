@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.components.AnimatedMenuButton
 
@@ -31,12 +32,7 @@ internal fun StatisticsTopBar(
 ) {
     CenterAlignedTopAppBar(
         title = {
-            Text(
-                stringResource(R.string.nav_statistics),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            ScreenTitle(stringResource(R.string.nav_statistics))
         },
         navigationIcon = {
             AnimatedMenuButton(

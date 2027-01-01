@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.design.AppEntranceStrength
 import com.mj.yaja.ui.design.AppStaggeredEntrance
@@ -106,12 +107,7 @@ fun CalendarScreen(
                 topBar = {
                         CenterAlignedTopAppBar(
                                 title = {
-                                        Text(
-                                                stringResource(R.string.nav_calendar),
-                                                style = MaterialTheme.typography.headlineSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
-                                        )
+                                        ScreenTitle(stringResource(R.string.nav_calendar))
                                 },
                                 navigationIcon = {
                                         com.mj.yaja.ui.components.AnimatedMenuButton(

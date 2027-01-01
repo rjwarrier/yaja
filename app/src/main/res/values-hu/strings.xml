@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Hozzáadás a mai naphoz</string>
     <string name="dashboard_agenda_more_format">+%1$d további</string>
     <string name="dashboard_streak_goal_format">Még %1$s · cél %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d teendő</string>
-    <string name="dashboard_glance_events_format">%1$d esemény</string>
-    <string name="dashboard_glance_overdue_format">%1$d lejárt</string>
-    <string name="dashboard_glance_upcoming_format">%1$d közelgő</string>
     <string name="dashboard_week_summary_format">%1$d/7 nap</string>
-    <string name="dashboard_streak_summary_format">%1$d napos sorozat</string>
     <string name="dashboard_recent_entries_title">Legutóbbi</string>
     <string name="dashboard_all_entries">Összes bejegyzés</string>
     <string name="dashboard_words_count_format">%1$d szó</string>

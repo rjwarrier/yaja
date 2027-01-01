@@ -57,6 +57,14 @@ class DashboardSupportTest {
     }
 
     @Test
+    fun eventTimeIsTidiedOnlyAtTheStart() {
+        assertEquals("18:00 · Dinner", tidyEventTime("18:00 : Dinner"))
+        assertEquals("6:30 pm · Dinner", tidyEventTime("6:30 pm - Dinner"))
+        assertEquals("Dinner at 18:00 : maybe", tidyEventTime("Dinner at 18:00 : maybe"))
+        assertEquals("18:00 Dinner", tidyEventTime("18:00 Dinner"))
+    }
+
+    @Test
     fun streakGoalMovesOnOnceReached() {
         assertEquals(7, nextStreakGoal(1))
         assertEquals(365, nextStreakGoal(315))

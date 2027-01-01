@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Idagdag sa araw na ito</string>
     <string name="dashboard_agenda_more_format">+%1$d pa</string>
     <string name="dashboard_streak_goal_format">%1$s pa · layunin %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d gagawin</string>
-    <string name="dashboard_glance_events_format">%1$d event</string>
-    <string name="dashboard_glance_overdue_format">%1$d ang lampas na sa takda</string>
-    <string name="dashboard_glance_upcoming_format">%1$d ang paparating</string>
     <string name="dashboard_week_summary_format">%1$d sa 7 araw</string>
-    <string name="dashboard_streak_summary_format">%1$d araw na streak</string>
     <string name="dashboard_recent_entries_title">Kamakailan</string>
     <string name="dashboard_all_entries">Lahat ng entry</string>
     <string name="dashboard_words_count_format">%1$d salita</string>

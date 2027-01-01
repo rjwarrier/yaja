@@ -91,6 +91,14 @@ internal fun resolveIndicatorWidth(itemWidth: Dp, showLabels: Boolean): Dp {
 /** Ceiling on how far a large font scale may stretch the bottom panel. */
 private const val MAX_BOTTOM_PANEL_LABEL_SCALE = 1.6f
 
+/** Height of the bar above the system navigation area. Buttons floating over it must clear this. */
+@Composable
+internal fun bottomPanelHeight(showLabels: Boolean): Dp =
+    bottomPanelHeight(showLabels, LocalDensity.current.fontScale)
+
+internal fun bottomPanelHeight(showLabels: Boolean, fontScale: Float): Dp =
+    (if (showLabels) 92.dp else 76.dp) * fontScale.coerceIn(1f, MAX_BOTTOM_PANEL_LABEL_SCALE)
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ExpressiveBottomNavigationPanel(
@@ -195,7 +203,7 @@ fun ExpressiveBottomNavigationPanel(
             // this one factor so the indicator stays centred: a heightIn on the outer
             // box alone would let it grow while the fixed inner heights clipped anyway.
             val labelScale = density.fontScale.coerceIn(1f, MAX_BOTTOM_PANEL_LABEL_SCALE)
-            val containerHeight = (if (showLabels) 92.dp else 76.dp) * labelScale
+            val containerHeight = bottomPanelHeight(showLabels)
             val indicatorHeight = (if (showLabels) 62.dp else 48.dp) * labelScale
             BoxWithConstraints(
                 modifier = Modifier

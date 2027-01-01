@@ -33,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.ui.theme.AppIcon
@@ -63,7 +64,7 @@ fun AppearanceSettingsScreen(
         Scaffold(
                 topBar = {
                         TopAppBar(
-                                title = { Text(stringResource(R.string.settings_appearance), color = MaterialTheme.colorScheme.primary) },
+                                title = { ScreenTitle(stringResource(R.string.settings_appearance)) },
                                 navigationIcon = {
                                         IconButton(onClick = onNavigateBack) {
                                                 Icon(

@@ -92,6 +92,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.data.CardSchedule
 import com.mj.yaja.data.RecurringTaskEndMode
@@ -148,8 +149,7 @@ fun RecurringTasksScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(
+                    ScreenTitle(stringResource(
                             when {
                                 showEditor && editorItem == null -> {
                                     if (editorItemType == RecurringTaskItemType.EVENT)
@@ -163,10 +163,7 @@ fun RecurringTasksScreen(
                                 }
                                 else -> R.string.recurring_task_title
                             }
-                        ),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                        ))
                 },
                 navigationIcon = {
                     IconButton(

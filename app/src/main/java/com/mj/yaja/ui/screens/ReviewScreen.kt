@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.viewmodel.JournalViewModel
 import java.time.LocalDate
@@ -70,12 +71,7 @@ fun ReviewScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        text = if (period == ReviewPeriodType.WEEKLY) stringResource(R.string.review_period_weekly) else stringResource(R.string.review_period_monthly),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    ScreenTitle(if (period == ReviewPeriodType.WEEKLY) stringResource(R.string.review_period_weekly) else stringResource(R.string.review_period_monthly))
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {

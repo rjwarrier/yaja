@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Tilføj til i dag</string>
     <string name="dashboard_agenda_more_format">+%1$d mere</string>
     <string name="dashboard_streak_goal_format">%1$s tilbage · mål %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d opgaver</string>
-    <string name="dashboard_glance_events_format">%1$d begivenheder</string>
-    <string name="dashboard_glance_overdue_format">%1$d forsinkede</string>
-    <string name="dashboard_glance_upcoming_format">%1$d kommende</string>
     <string name="dashboard_week_summary_format">%1$d ud af 7 dage</string>
-    <string name="dashboard_streak_summary_format">%1$d dages stribe</string>
     <string name="dashboard_recent_entries_title">Seneste</string>
     <string name="dashboard_all_entries">Alle indlæg</string>
     <string name="dashboard_words_count_format">%1$d ord</string>

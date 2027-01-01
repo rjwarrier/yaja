@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.ui.design.expressivePressMotion
@@ -67,10 +68,7 @@ fun ShareAppScreen(onNavigateBack: () -> Unit) {
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(R.string.share_app_title),
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    ScreenTitle(stringResource(R.string.share_app_title))
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {

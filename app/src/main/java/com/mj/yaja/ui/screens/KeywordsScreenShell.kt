@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.data.KeywordDefinition
 import com.mj.yaja.ui.components.AnimatedMenuButton
@@ -46,12 +47,7 @@ internal fun KeywordsTopBar(
 ) {
     CenterAlignedTopAppBar(
         title = {
-            Text(
-                stringResource(R.string.nav_people_places),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            ScreenTitle(stringResource(R.string.nav_people_places))
         },
         navigationIcon = {
             AnimatedMenuButton(

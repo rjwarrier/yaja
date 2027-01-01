@@ -43,6 +43,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.viewmodel.JournalViewModel
 import java.time.Instant
@@ -79,10 +80,7 @@ fun VersionHistorySettingsScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        stringResource(R.string.version_history_title),
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    ScreenTitle(stringResource(R.string.version_history_title))
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {

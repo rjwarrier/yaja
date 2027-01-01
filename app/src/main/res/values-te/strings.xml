@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">ఈరోజుకు జోడించండి</string>
     <string name="dashboard_agenda_more_format">మరో %1$d</string>
     <string name="dashboard_streak_goal_format">ఇంకా %1$s · లక్ష్యం %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d పనులు</string>
-    <string name="dashboard_glance_events_format">%1$d ఈవెంట్‌లు</string>
-    <string name="dashboard_glance_overdue_format">%1$d పెండింగ్</string>
-    <string name="dashboard_glance_upcoming_format">%1$d రాబోయే</string>
     <string name="dashboard_week_summary_format">7లో %1$d రోజులు</string>
-    <string name="dashboard_streak_summary_format">%1$d రోజుల వరుస</string>
     <string name="dashboard_recent_entries_title">ఇటీవలివి</string>
     <string name="dashboard_all_entries">అన్ని ఎంట్రీలు</string>
     <string name="dashboard_words_count_format">%1$d పదాలు</string>

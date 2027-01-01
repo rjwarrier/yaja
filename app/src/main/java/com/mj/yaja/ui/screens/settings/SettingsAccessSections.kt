@@ -63,6 +63,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.ui.design.LocalAnimationPreference
 import com.mj.yaja.ui.design.expressivePressMotion
 import androidx.compose.ui.Alignment
@@ -559,7 +560,7 @@ fun DataPrivacyDashboardScreen(
     androidx.compose.material3.Scaffold(
         topBar = {
             androidx.compose.material3.CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.settings_privacy_dashboard_title)) },
+                title = { ScreenTitle(stringResource(R.string.settings_privacy_dashboard_title)) },
                 navigationIcon = {
                     TextButton(onClick = onNavigateBack) {
                         Text(stringResource(R.string.action_back))

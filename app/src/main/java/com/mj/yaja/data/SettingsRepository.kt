@@ -974,6 +974,11 @@ class SettingsRepository(private val context: Context) {
         _versionHistoryRetentionDays.value = clamped
     }
 
+    /** Set once saved word counts have been redone without hidden entry metadata. */
+    var wordCountsExcludeMetadata: Boolean
+        get() = prefs.getBoolean(KEY_WORD_COUNTS_EXCLUDE_METADATA, false)
+        set(value) = prefs.edit().putBoolean(KEY_WORD_COUNTS_EXCLUDE_METADATA, value).apply()
+
     fun setLastKnownEntryCount(count: Int) {
         prefs.edit().putInt(KEY_LAST_ENTRY_COUNT, count).apply()
         _lastKnownEntryCount.value = count
@@ -1620,6 +1625,7 @@ class SettingsRepository(private val context: Context) {
         private const val KEY_SWIPE_TO_NAVIGATE_DATES = "swipe_to_navigate_dates"
         private const val KEY_SWIPE_DELETE_DIRECTION = "swipe_delete_direction"
         private const val KEY_SWIPE_TO_SYNC = "swipe_to_sync"
+        private const val KEY_WORD_COUNTS_EXCLUDE_METADATA = "word_counts_exclude_metadata"
         private const val KEY_LAST_ENTRY_COUNT = "last_entry_count"
         private const val KEY_LAST_BACKGROUND_FULL_REFRESH_AT = "last_background_full_refresh_at"
         private const val KEY_WIDGET_CORNER_RADIUS = "widget_corner_radius"

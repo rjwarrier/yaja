@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">הוספה להיום</string>
     <string name="dashboard_agenda_more_format">ועוד %1$d</string>
     <string name="dashboard_streak_goal_format">נותרו %1$s · יעד %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d משימות</string>
-    <string name="dashboard_glance_events_format">%1$d אירועים</string>
-    <string name="dashboard_glance_overdue_format">%1$d באיחור</string>
-    <string name="dashboard_glance_upcoming_format">%1$d מתקרבים</string>
     <string name="dashboard_week_summary_format">%1$d מתוך 7 ימים</string>
-    <string name="dashboard_streak_summary_format">רצף של %1$d ימים</string>
     <string name="dashboard_recent_entries_title">אחרונות</string>
     <string name="dashboard_all_entries">כל הרשומות</string>
     <string name="dashboard_words_count_format">%1$d מילים</string>

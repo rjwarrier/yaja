@@ -74,4 +74,11 @@ class BottomNavigationIndicatorTest {
                 resolveIndicatorWidth(roomy, showLabels = true)
         )
     }
+
+    @Test
+    fun panelHeightGrowsWithTextButNeverShrinks() {
+        assertEquals(76f, bottomPanelHeight(showLabels = false, fontScale = 0.9f).value, 0.01f)
+        assertEquals(114f, bottomPanelHeight(showLabels = false, fontScale = 1.5f).value, 0.01f)
+        assertEquals(147.2f, bottomPanelHeight(showLabels = true, fontScale = 3f).value, 0.01f)
+    }
 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.ui.viewmodel.JournalViewModel
@@ -40,12 +41,9 @@ fun PrivacySecuritySettingsScreen(
                 topBar = {
                         TopAppBar(
                                 title = {
-                                        Text(
-                                                stringResource(
+                                        ScreenTitle(stringResource(
                                                         R.string.settings_privacy_security_title
-                                                ),
-                                                color = MaterialTheme.colorScheme.primary
-                                        )
+                                                ))
                                 },
                                 navigationIcon = {
                                         IconButton(onClick = onNavigateBack) {

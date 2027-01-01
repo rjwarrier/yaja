@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">ಇಂದಿಗೆ ಸೇರಿಸಿ</string>
     <string name="dashboard_agenda_more_format">ಇನ್ನೂ %1$d</string>
     <string name="dashboard_streak_goal_format">%1$s ಬಾಕಿ · ಗುರಿ %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d ಕೆಲಸಗಳು</string>
-    <string name="dashboard_glance_events_format">%1$d ಘಟನೆಗಳು</string>
-    <string name="dashboard_glance_overdue_format">%1$d ಬಾಕಿ</string>
-    <string name="dashboard_glance_upcoming_format">%1$d ಮುಂಬರುವ</string>
     <string name="dashboard_week_summary_format">7ರಲ್ಲಿ %1$d ದಿನ</string>
-    <string name="dashboard_streak_summary_format">%1$d ದಿನಗಳ ಸರಣಿ</string>
     <string name="dashboard_recent_entries_title">ಇತ್ತೀಚಿನ</string>
     <string name="dashboard_all_entries">ಎಲ್ಲಾ ನಮೂದುಗಳು</string>
     <string name="dashboard_words_count_format">%1$d ಪದಗಳು</string>

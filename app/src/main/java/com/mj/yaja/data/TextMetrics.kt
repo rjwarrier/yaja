@@ -3,12 +3,14 @@ package com.mj.yaja.data
 private val checklistMarkerRegex = Regex("""\[(?: |x|X)\]""")
 private val multiSpaceRegex = Regex(""" {2,}""")
 private val whitespaceRegex = Regex("\\s+")
+private val hiddenCommentRegex = Regex("<!--.*?-->")
 
 fun stripChecklistMarkers(text: String): String =
     checklistMarkerRegex.replace(text, "").replace(multiSpaceRegex, " ")
 
+/** Words the reader sees: hidden `<!--time:...-->` style metadata doesn't count either. */
 fun countWordsIgnoringChecklistMarkers(text: String): Int =
-    stripChecklistMarkers(text).trim().split(whitespaceRegex).count { it.isNotBlank() }
+    stripChecklistMarkers(hiddenCommentRegex.replace(text, "")).trim().split(whitespaceRegex).count { it.isNotBlank() }
 
 fun countCharsIgnoringChecklistMarkers(text: String): Int =
     stripChecklistMarkers(text).length

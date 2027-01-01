@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mj.yaja.ui.design.AppStaggeredEntrance
@@ -68,12 +69,7 @@ fun KeywordDetailScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        keyword?.name ?: stringResource(R.string.keyword_detail_title_fallback),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    ScreenTitle(keyword?.name ?: stringResource(R.string.keyword_detail_title_fallback))
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {

@@ -62,6 +62,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.data.FabPlacement
@@ -120,14 +121,9 @@ fun AddEntryTopBar(
                                         )
                                 }
 
-                                Text(
+                                ScreenTitle(
                                         text = headerMode,
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.SemiBold,
                                         textAlign = TextAlign.Center,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
                                         modifier =
                                                 Modifier.weight(1f)
                                                         .padding(horizontal = 8.dp)

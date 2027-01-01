@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">ወደ ዛሬ ያክሉ</string>
     <string name="dashboard_agenda_more_format">+%1$d ተጨማሪ</string>
     <string name="dashboard_streak_goal_format">%1$s ይቀራል · ግብ %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d የሚሰሩ ነገሮች</string>
-    <string name="dashboard_glance_events_format">%1$d ክንውኖች</string>
-    <string name="dashboard_glance_overdue_format">%1$d ጊዜው ያለፈ</string>
-    <string name="dashboard_glance_upcoming_format">%1$d የሚመጡ</string>
     <string name="dashboard_week_summary_format">ከ7 ቀናት %1$d</string>
-    <string name="dashboard_streak_summary_format">%1$d ተከታታይ ቀናት</string>
     <string name="dashboard_recent_entries_title">የቅርብ ጊዜ</string>
     <string name="dashboard_all_entries">ሁሉም ማስታወሻዎች</string>
     <string name="dashboard_words_count_format">%1$d ቃላት</string>

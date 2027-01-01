@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Přidat k dnešku</string>
     <string name="dashboard_agenda_more_format">+%1$d dalších</string>
     <string name="dashboard_streak_goal_format">Zbývá %1$s · cíl %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d úkolů</string>
-    <string name="dashboard_glance_events_format">%1$d událostí</string>
-    <string name="dashboard_glance_overdue_format">%1$d po termínu</string>
-    <string name="dashboard_glance_upcoming_format">%1$d nadcházejících</string>
     <string name="dashboard_week_summary_format">%1$d ze 7 dní</string>
-    <string name="dashboard_streak_summary_format">Série %1$d dní</string>
     <string name="dashboard_recent_entries_title">Nedávné</string>
     <string name="dashboard_all_entries">Všechny záznamy</string>
     <string name="dashboard_words_count_format">%1$d slov</string>

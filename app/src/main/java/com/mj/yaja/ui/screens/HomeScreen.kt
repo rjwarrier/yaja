@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.ui.app.bottomPanelHeight
 import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -257,7 +258,7 @@ fun HomeScreen(
                                 if (showBottomBar) {
                                         when (navigationChromeMode) {
                                                 NavigationChromeMode.EXPRESSIVE_PANEL -> {
-                                                        if (showBottomPanelLabels) 92.dp else 76.dp
+                                                        bottomPanelHeight(showBottomPanelLabels)
                                                 }
                                                 NavigationChromeMode.FLOATING_BAR -> {
                                                         0.dp

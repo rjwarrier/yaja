@@ -9,6 +9,7 @@
 
 ### Improved
 - Combine "on this day" memories into one swipeable card on the Home dashboard.
+- Use one font, size, and style for every screen title.
 - Show a house on the Journal tab for Home and an open book for a day.
 - Move the Home write button to a labelled floating button at the bottom of the screen.
 - Show today's latest entry on Home, and use greetings that suit a day already written.
@@ -16,6 +17,8 @@
 - Count upcoming events over the same 10 days on Home and Todos.
 
 ### Fixed
+- Keep floating buttons clear of the bottom bar, and Home text readable, when text is large.
+- Count only visible words. Hidden entry times were included in Home, Statistics, and heatmap totals; saved totals are corrected once.
 - Return to Home with one Back press when Home is the default screen; tabs no longer pile up.
 - Highlight the Journal tab when returning to Home.
 - Start a new entry from Home instead of reopening one last viewed.

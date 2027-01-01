@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">오늘에 추가</string>
     <string name="dashboard_agenda_more_format">+%1$d개 더</string>
     <string name="dashboard_streak_goal_format">%1$s 남음 · 목표 %2$s</string>
-    <string name="dashboard_glance_todos_format">할 일 %1$d개</string>
-    <string name="dashboard_glance_events_format">일정 %1$d개</string>
-    <string name="dashboard_glance_overdue_format">%1$d개 기한 지남</string>
-    <string name="dashboard_glance_upcoming_format">%1$d개 예정</string>
     <string name="dashboard_week_summary_format">7일 중 %1$d일</string>
-    <string name="dashboard_streak_summary_format">%1$d일 연속</string>
     <string name="dashboard_recent_entries_title">최근</string>
     <string name="dashboard_all_entries">모든 항목</string>
     <string name="dashboard_words_count_format">%1$d단어</string>

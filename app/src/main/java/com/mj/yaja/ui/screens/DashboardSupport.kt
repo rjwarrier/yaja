@@ -80,6 +80,11 @@ internal fun buildDashboardAgenda(
         return DashboardAgenda(shown, ordered.size - shown.size)
 }
 
+private val LEADING_TIME = Regex("""^(\d{1,2}:\d{2}(?:\s?[AaPp][Mm])?)\s*[:\-–]\s+""")
+
+/** "18:00 : Dinner" reads as "18:00 · Dinner". */
+internal fun tidyEventTime(text: String): String = LEADING_TIME.replace(text, "$1 · ")
+
 private val STREAK_GOALS = intArrayOf(7, 30, 100, 200, 365)
 
 /** The next streak worth reaching; whole years once the first is done. */

@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">加入今天</string>
     <string name="dashboard_agenda_more_format">還有 %1$d 項</string>
     <string name="dashboard_streak_goal_format">還差 %1$s · 目標 %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d 項待辦</string>
-    <string name="dashboard_glance_events_format">%1$d 個事件</string>
-    <string name="dashboard_glance_overdue_format">%1$d 項逾期</string>
-    <string name="dashboard_glance_upcoming_format">%1$d 項將至</string>
     <string name="dashboard_week_summary_format">7天中的%1$d天</string>
-    <string name="dashboard_streak_summary_format">連續%1$d天</string>
     <string name="dashboard_recent_entries_title">最近</string>
     <string name="dashboard_all_entries">所有條目</string>
     <string name="dashboard_words_count_format">%1$d 字</string>

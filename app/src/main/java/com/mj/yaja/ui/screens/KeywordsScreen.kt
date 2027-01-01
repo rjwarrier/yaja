@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Alignment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.app.bottomPanelHeight
 import com.mj.yaja.R
 import androidx.compose.ui.res.stringResource
 import com.mj.yaja.data.KeywordDefinition
@@ -87,7 +88,7 @@ fun KeywordsScreen(
         if (showBottomBar) {
             when (navigationChromeMode) {
                 NavigationChromeMode.EXPRESSIVE_PANEL -> {
-                    if (showBottomPanelLabels) 92.dp else 76.dp
+                    bottomPanelHeight(showBottomPanelLabels)
                 }
                 NavigationChromeMode.FLOATING_BAR -> {
                     0.dp

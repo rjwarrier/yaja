@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.app.bottomPanelHeight
 import com.mj.yaja.data.EntryKind
 import com.mj.yaja.data.EventItem
 import com.mj.yaja.data.NavigationChromeMode
@@ -57,11 +58,11 @@ fun TodosScreen(
     val grouped = remember(todos) { todos.groupBy { it.date }.toList().sortedByDescending { it.first } }
     val groupedEvents = remember(events) { events.groupBy { it.date }.toList().sortedByDescending { it.first } }
 
-    val fabBottomPadding = remember(showBottomBar, navigationChromeMode, showBottomPanelLabels) {
+    val fabBottomPadding =
         if (showBottomBar) {
             when (navigationChromeMode) {
                 NavigationChromeMode.EXPRESSIVE_PANEL -> {
-                    if (showBottomPanelLabels) 92.dp else 76.dp
+                    bottomPanelHeight(showBottomPanelLabels)
                 }
                 NavigationChromeMode.FLOATING_BAR -> {
                     0.dp
@@ -70,7 +71,6 @@ fun TodosScreen(
         } else {
             0.dp
         }
-    }
 
     Scaffold(
         topBar = {

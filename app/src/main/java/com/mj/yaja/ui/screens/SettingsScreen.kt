@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.DropdownMenuItem
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.R
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -136,12 +137,7 @@ internal fun SettingsScreen(
                 topBar = {
                         TopAppBar(
                                 title = {
-                                        Text(
-                                                stringResource(R.string.settings_title),
-                                                style = MaterialTheme.typography.headlineSmall,
-                                                fontWeight = FontWeight.Normal,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                        )
+                                        ScreenTitle(stringResource(R.string.settings_title))
                                 },
                                 navigationIcon = {
                                         com.mj.yaja.ui.components.AnimatedMenuButton(

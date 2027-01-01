@@ -143,7 +143,9 @@ internal class JournalCacheCoordinator(
     private fun primeCachesFromDiskLocked(): Boolean {
         var loadedAnything = false
         try {
-            val allDays = runRoomOffMain { dao.getAllDaysSync(DEFAULT_JOURNAL_ID) }
+            val allDays = correctSavedWordCounts(
+                runRoomOffMain { dao.getAllDaysSync(DEFAULT_JOURNAL_ID) }
+            )
             if (allDays.isNotEmpty()) {
                 clearMemoryState()
 
@@ -177,6 +179,20 @@ internal class JournalCacheCoordinator(
             Log.e(TAG, "Failed to prime caches from Room", e)
         }
         return loadedAnything
+    }
+
+    /**
+     * Saved counts once included hidden time metadata as words. Recounts them a single time from
+     * the entries saved alongside. Runs under the prime lock, before anything can edit a day, so
+     * it can't write an older copy of a day over a newer one.
+     */
+    private fun correctSavedWordCounts(days: List<JournalDayCacheEntity>): List<JournalDayCacheEntity> {
+        if (days.isEmpty() || settingsRepository.wordCountsExcludeMetadata) return days
+        val corrected = days.map { it.copy(wordCount = countWordsIgnoringChecklistMarkers(it.entries)) }
+        val changed = corrected.filterIndexed { index, day -> day.wordCount != days[index].wordCount }
+        if (changed.isNotEmpty()) runRoomOffMain { dao.insertAll(changed) }
+        settingsRepository.wordCountsExcludeMetadata = true
+        return corrected
     }
 
     fun forceRefresh(lock: Any, onProgress: (Int, Int) -> Unit) {

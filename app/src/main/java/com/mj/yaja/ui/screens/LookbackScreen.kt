@@ -30,6 +30,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mj.yaja.ui.components.ScreenTitle
+import com.mj.yaja.ui.app.bottomPanelHeight
 import com.mj.yaja.data.NavigationChromeMode
 import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.ui.design.AppEntranceStrength
@@ -82,7 +84,7 @@ fun LookbackScreen(
                 if (showBottomBar) {
                         when (navigationChromeMode) {
                                 NavigationChromeMode.EXPRESSIVE_PANEL -> {
-                                        if (showBottomPanelLabels) 92.dp else 76.dp
+                                        bottomPanelHeight(showBottomPanelLabels)
                                 }
                                 NavigationChromeMode.FLOATING_BAR -> {
                                         0.dp
@@ -100,12 +102,7 @@ fun LookbackScreen(
                 topBar = {
                         CenterAlignedTopAppBar(
                                 title = {
-                                        Text(
-                                                "Lookback",
-                                                style = MaterialTheme.typography.headlineSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
-                                        )
+                                        ScreenTitle("Lookback")
                                 },
                                 navigationIcon = {
                                         com.mj.yaja.ui.components.AnimatedMenuButton(

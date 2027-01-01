@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -68,8 +70,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
-import android.text.format.DateFormat
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -85,6 +85,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.mj.yaja.ui.components.ScreenTitle
+import com.mj.yaja.ui.app.bottomPanelHeight
 import com.mj.yaja.R
 import com.mj.yaja.data.AnimationPreference
 import com.mj.yaja.ui.design.AppEntranceStrength
@@ -135,7 +137,7 @@ fun DashboardScreen(
         // Rolls over at local midnight. This screen can stay composed across one (backgrounded
         // overnight, timezone travel), and a frozen "today" would leave the hero card, week
         // strip and streak filtering silently wrong. It waits for the boundary rather than
-        // polling, so the whole screen recomposes once a day; the clock inside the hero card
+        // polling, so the whole screen recomposes once a day; the greeting inside the hero card
         // ticks on its own, where only that card pays for it.
         // The wait alone isn't enough: delay() runs on the uptime clock, which stops while the
         // phone is in deep sleep, so a dashboard left open overnight woke up still on yesterday.
@@ -214,7 +216,7 @@ fun DashboardScreen(
                 if (showBottomBar) {
                         when (navigationChromeMode) {
                                 com.mj.yaja.data.NavigationChromeMode.EXPRESSIVE_PANEL -> {
-                                        if (showBottomPanelLabels) 92.dp else 76.dp
+                                        bottomPanelHeight(showBottomPanelLabels)
                                 }
                                 com.mj.yaja.data.NavigationChromeMode.FLOATING_BAR -> 0.dp
                         }
@@ -706,16 +708,8 @@ private fun DashboardTopBar(onOpenDrawer: () -> Unit, onSearch: () -> Unit, onSe
                                         )
                                 }
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text(
+                                ScreenTitle(
                                         text = stringResource(R.string.dashboard_title),
-                                        style = MaterialTheme.typography.titleLarge.copy(
-                                                fontSize = 19.sp,
-                                                letterSpacing = (-0.19).sp
-                                        ),
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f)
                                 )
                                 Surface(
@@ -758,8 +752,8 @@ private fun DashboardTodayHeroCard(
         onBackupClick: () -> Unit,
         onOpenTasks: () -> Unit
 ) {
-        // Scoped here rather than to the screen: this is the only thing on the dashboard that
-        // shows a clock, and reading the tick further up recomposed the whole screen every minute.
+        // Scoped here rather than to the screen: only the greeting
+        // follows the time of day, and reading the tick further up recomposed the whole screen every minute.
         val now by produceState(initialValue = LocalTime.now()) {
                 while (true) {
                         delay(60_000L - System.currentTimeMillis() % 60_000L)
@@ -767,17 +761,8 @@ private fun DashboardTodayHeroCard(
                 }
         }
         val dateFormatter = remember { DateTimeFormatter.ofPattern("EEEE '·' d MMMM", Locale.getDefault()) }
-        // Follows the phone's 12/24-hour setting; a fixed "HH:mm" showed 24-hour time to
-        // everyone. Read each composition so flipping the setting takes effect on the next tick.
-        val is24Hour = DateFormat.is24HourFormat(LocalContext.current)
-        val timeFormatter = remember(is24Hour) {
-                DateTimeFormatter.ofPattern(
-                        DateFormat.getBestDateTimePattern(Locale.getDefault(), if (is24Hour) "Hm" else "hm")
-                )
-        }
-        // Derived from `now` (the same instant already shown in the meta row) rather than a
-        // separately cached clock read, so it can't drift out of sync with the displayed time
-        // or freeze on the hour it first composed at.
+        // Derived from `now` rather than a
+        // separately cached clock read, so it can't freeze on the hour it first composed at.
         // Rolled once per visit to the screen and then held: this card recomposes on every
         // minute tick, so re-rolling inline would swap the greeting out from under someone
         // mid-read. remember() gives a fresh one each time the dashboard is opened instead.
@@ -817,22 +802,11 @@ private fun DashboardTodayHeroCard(
                 modifier = Modifier.fillMaxWidth()
         ) {
                 Column(modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 14.dp)) {
-                        Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.Bottom
-                        ) {
-                                Text(
-                                        text = today.format(dateFormatter).uppercase(Locale.getDefault()),
-                                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.7.sp),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(
-                                        text = now.format(timeFormatter),
-                                        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.sp),
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                        }
+                        Text(
+                                text = today.format(dateFormatter).uppercase(Locale.getDefault()),
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.7.sp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
 
                         Spacer(modifier = Modifier.height(6.dp))
 
@@ -943,6 +917,8 @@ private fun DashboardTodayHeroCard(
 /** The next few tasks and events by name; the whole block opens Todos. */
 @Composable
 private fun DashboardAgendaList(agenda: DashboardAgenda, today: LocalDate, onClick: () -> Unit) {
+        // Large text leaves too little room for a title beside its date.
+        val stackDates = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
         val interactionSource = remember { MutableInteractionSource() }
         Column(
                 modifier = Modifier
@@ -976,22 +952,30 @@ private fun DashboardAgendaList(agenda: DashboardAgenda, today: LocalDate, onCli
                                         modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                        text = flattenPreview(item.text),
-                                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
-                                )
-                                getRelativePeriodLabel(item.date)?.let { relative ->
-                                        Spacer(modifier = Modifier.width(10.dp))
+                                val relative = getRelativePeriodLabel(item.date)
+                                val relativeText: @Composable () -> Unit = {
+                                        if (relative != null) {
+                                                Text(
+                                                        text = relative,
+                                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                                        color = if (item.isOverdue) tint else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        maxLines = 1
+                                                )
+                                        }
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                                text = relative,
-                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                                                color = if (item.isOverdue) tint else MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 1
+                                                text = tidyEventTime(flattenPreview(item.text)),
+                                                style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
                                         )
+                                        if (stackDates) relativeText()
+                                }
+                                if (!stackDates && relative != null) {
+                                        Spacer(modifier = Modifier.width(10.dp))
+                                        relativeText()
                                 }
                         }
                 }
@@ -1006,6 +990,7 @@ private fun DashboardAgendaList(agenda: DashboardAgenda, today: LocalDate, onCli
         }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DashboardWeekSection(
         today: LocalDate,
@@ -1024,10 +1009,10 @@ private fun DashboardWeekSection(
                 val writtenCount = remember(days, datesWithEntries) { days.count { it in datesWithEntries } }
                 val weekWords = remember(wordCounts) { wordCounts.values.sum() }
 
-                Row(
+                // Wraps the totals under the title when large text leaves no room beside it.
+                FlowRow(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Bottom
+                        horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                         Text(
                                 text = stringResource(R.string.dashboard_section_this_week),
@@ -1261,7 +1246,8 @@ private fun DashboardStatTile(
                                 text = label.uppercase(Locale.getDefault()),
                                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, letterSpacing = 1.14.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                         )
                         if (goal != null) {
@@ -1286,7 +1272,8 @@ private fun DashboardStatTile(
                                         text = goal.label,
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 1,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                 )
                         }

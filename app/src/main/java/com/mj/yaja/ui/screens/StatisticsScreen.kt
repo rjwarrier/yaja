@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.data.estimateReadingTimeMinutes
 import com.mj.yaja.ui.design.AppScreenReveal
@@ -215,12 +216,7 @@ fun StatisticsScreen(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
-                    Text(
-                        stringResource(R.string.settings_nav_statistics_title),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    ScreenTitle(stringResource(R.string.settings_nav_statistics_title))
                 },
                 navigationIcon = {
                     com.mj.yaja.ui.components.AnimatedMenuButton(

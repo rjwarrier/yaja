@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.design.AppScreenReveal
 import com.mj.yaja.ui.viewmodel.JournalViewModel
@@ -141,10 +142,7 @@ fun DataRecoverySettingsScreen(
                 topBar = {
                         TopAppBar(
                                 title = {
-                                        Text(
-                                                stringResource(R.string.settings_data_recovery_title),
-                                                color = MaterialTheme.colorScheme.primary
-                                        )
+                                        ScreenTitle(stringResource(R.string.settings_data_recovery_title))
                                 },
                                 navigationIcon = {
                                         IconButton(onClick = onNavigateBack) {

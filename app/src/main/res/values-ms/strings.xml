@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Tambah pada hari ini</string>
     <string name="dashboard_agenda_more_format">+%1$d lagi</string>
     <string name="dashboard_streak_goal_format">%1$s lagi · sasaran %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d perkara</string>
-    <string name="dashboard_glance_events_format">%1$d acara</string>
-    <string name="dashboard_glance_overdue_format">%1$d lewat tempoh</string>
-    <string name="dashboard_glance_upcoming_format">%1$d akan datang</string>
     <string name="dashboard_week_summary_format">%1$d daripada 7 hari</string>
-    <string name="dashboard_streak_summary_format">Jujukan %1$d hari</string>
     <string name="dashboard_recent_entries_title">Terkini</string>
     <string name="dashboard_all_entries">Semua entri</string>
     <string name="dashboard_words_count_format">%1$d perkataan</string>

@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.data.EventItem
 import com.mj.yaja.data.TodoItem
 import com.mj.yaja.R
@@ -81,11 +82,7 @@ internal fun TodosTopBar(
 ) {
     CenterAlignedTopAppBar(
         title = {
-            Text(
-                text = stringResource(R.string.settings_nav_todos_title),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
+            ScreenTitle(stringResource(R.string.settings_nav_todos_title))
         },
         navigationIcon = {
             AnimatedMenuButton(

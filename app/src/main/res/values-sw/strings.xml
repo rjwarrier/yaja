@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">Ongeza kwa leo</string>
     <string name="dashboard_agenda_more_format">+%1$d zaidi</string>
     <string name="dashboard_streak_goal_format">Bado %1$s · lengo %2$s</string>
-    <string name="dashboard_glance_todos_format">Kazi %1$d</string>
-    <string name="dashboard_glance_events_format">Matukio %1$d</string>
-    <string name="dashboard_glance_overdue_format">%1$d zilizochelewa</string>
-    <string name="dashboard_glance_upcoming_format">%1$d zinazokuja</string>
     <string name="dashboard_week_summary_format">Siku %1$d kati ya 7</string>
-    <string name="dashboard_streak_summary_format">Mfululizo wa siku %1$d</string>
     <string name="dashboard_recent_entries_title">Hivi karibuni</string>
     <string name="dashboard_all_entries">Maandiko yote</string>
     <string name="dashboard_words_count_format">Maneno %1$d</string>

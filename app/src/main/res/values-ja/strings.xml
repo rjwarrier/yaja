@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">今日に追加</string>
     <string name="dashboard_agenda_more_format">他%1$d件</string>
     <string name="dashboard_streak_goal_format">あと%1$s · 目標%2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d件のToDo</string>
-    <string name="dashboard_glance_events_format">%1$d件の予定</string>
-    <string name="dashboard_glance_overdue_format">%1$d 件が期限切れ</string>
-    <string name="dashboard_glance_upcoming_format">%1$d 件が予定</string>
     <string name="dashboard_week_summary_format">7日中%1$d日</string>
-    <string name="dashboard_streak_summary_format">%1$d日連続</string>
     <string name="dashboard_recent_entries_title">最近</string>
     <string name="dashboard_all_entries">すべてのエントリー</string>
     <string name="dashboard_words_count_format">%1$d語</string>

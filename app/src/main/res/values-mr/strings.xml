@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">आजमध्ये जोडा</string>
     <string name="dashboard_agenda_more_format">आणखी %1$d</string>
     <string name="dashboard_streak_goal_format">%1$s बाकी · ध्येय %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d कामे</string>
-    <string name="dashboard_glance_events_format">%1$d घटना</string>
-    <string name="dashboard_glance_overdue_format">%1$d थकित</string>
-    <string name="dashboard_glance_upcoming_format">%1$d येणारे</string>
     <string name="dashboard_week_summary_format">7 पैकी %1$d दिवस</string>
-    <string name="dashboard_streak_summary_format">%1$d दिवसांची मालिका</string>
     <string name="dashboard_recent_entries_title">अलीकडील</string>
     <string name="dashboard_all_entries">सर्व नोंदी</string>
     <string name="dashboard_words_count_format">%1$d शब्द</string>

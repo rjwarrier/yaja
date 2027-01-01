@@ -213,12 +213,7 @@
     <string name="dashboard_continue_today">ଆଜିରେ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="dashboard_agenda_more_format">ଆଉ %1$dଟି</string>
     <string name="dashboard_streak_goal_format">%1$s ବାକି · ଲକ୍ଷ୍ୟ %2$s</string>
-    <string name="dashboard_glance_todos_format">%1$d କାର୍ଯ୍ୟ</string>
-    <string name="dashboard_glance_events_format">%1$d ଘଟଣା</string>
-    <string name="dashboard_glance_overdue_format">%1$d ବକେୟା</string>
-    <string name="dashboard_glance_upcoming_format">%1$d ଆସୁଥିବା</string>
     <string name="dashboard_week_summary_format">7ରୁ %1$d ଦିନ</string>
-    <string name="dashboard_streak_summary_format">%1$d ଦିନର ଧାରା</string>
     <string name="dashboard_recent_entries_title">ସାମ୍ପ୍ରତିକ</string>
     <string name="dashboard_all_entries">ସମସ୍ତ ପ୍ରବେଶିକା</string>
     <string name="dashboard_words_count_format">%1$d ଶବ୍ଦ</string>

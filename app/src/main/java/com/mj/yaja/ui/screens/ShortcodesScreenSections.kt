@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mj.yaja.ui.components.ScreenTitle
 import com.mj.yaja.R
 import com.mj.yaja.ui.components.AnimatedMenuButton
 import com.mj.yaja.ui.design.AppEntranceStrength
@@ -58,12 +59,7 @@ internal fun ShortcodesTopBar(
 ) {
     LargeTopAppBar(
         title = {
-            Text(
-                stringResource(R.string.shortcodes_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            ScreenTitle(stringResource(R.string.shortcodes_title))
         },
         navigationIcon = {
             if (onNavigateBack != null) {
