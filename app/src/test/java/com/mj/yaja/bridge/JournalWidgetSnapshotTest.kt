@@ -33,9 +33,11 @@ class JournalWidgetSnapshotTest {
         isChecked = checked, dayLabel = "", lineHash = hash
     )
 
-    private fun event(text: String, index: Int = 0, mentioned: String? = null, recorded: String? = null) =
+    private fun event(
+        text: String, index: Int = 0, mentioned: String? = null, recorded: String? = null, date: LocalDate = today
+    ) =
         EventIndexEntity(
-            date = today.toString(), entryIndex = index, recordedTime = recorded,
+            date = date.toString(), entryIndex = index, recordedTime = recorded,
             mentionedTime = mentioned, displayText = text, lineHash = "event-$today-$index-${text.lowercase()}"
         )
 
@@ -294,6 +296,38 @@ class JournalWidgetSnapshotTest {
         assertEquals(listOf("08:00", "10:30", "15:15"), events.take(3).map { it.getString("start") })
         assertTrue(events.last().isNull("start"))
         assertTrue(events.all { it.isNull("end") })
+    }
+
+    @Test
+    fun theNextEventsAreSentOnlyWhenTodayHasNone() {
+        val ahead = listOf(
+            event("Month end", date = today.plusDays(30)),
+            event("Too far", date = today.plusDays(31)),
+            event("Yesterday", date = today.minusDays(1)),
+            event("Later", index = 1, mentioned = "3.15 PM", date = today.plusDays(2)),
+            event("No time", index = 0, recorded = "08:00", date = today.plusDays(2)),
+            event("10:30 : Early", index = 2, mentioned = "10.30 Hrs", date = today.plusDays(2)),
+            event("Tomorrow", date = today.plusDays(1)),
+            event("Seventh", date = today.plusDays(7))
+        )
+        val json = build(sources(events = ahead))
+        val events = json.getJSONObject("events")
+        assertEquals(0, events.getInt("count"))
+        assertEquals(0, events.getJSONArray("today").length())
+        val listed = json.items("events", "upcoming")
+        assertEquals(listOf("Tomorrow", "Early", "Later", "No time"), listed.map { it.getString("title") })
+        assertEquals(listOf(1L, 2L, 2L, 2L).map { today.plusDays(it).toString() }, listed.map { it.getString("date") })
+        assertTrue("A written time is not a start", listed.last().isNull("start"))
+        val counts = events.getJSONArray("upcomingCounts").let { array -> List(array.length(), array::getInt) }
+        assertEquals(30, counts.size)
+        assertEquals(mapOf(0 to 1, 1 to 3, 6 to 1, 29 to 1), counts.withIndex().filter { it.value > 0 }.associate { it.index to it.value })
+
+        val busy = build(sources(events = ahead + event("Today"))).getJSONObject("events")
+        assertFalse(busy.has("upcoming") || busy.has("upcomingCounts"))
+        val none = build(sources(events = emptyList())).getJSONObject("events")
+        assertEquals(0, none.getJSONArray("upcoming").length())
+        assertEquals(30, none.getJSONArray("upcomingCounts").length())
+        assertFalse(text(sources(events = ahead), locked = true).contains("Tomorrow"))
     }
 
     @Test

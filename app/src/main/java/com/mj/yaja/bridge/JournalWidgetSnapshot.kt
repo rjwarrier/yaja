@@ -20,6 +20,7 @@ private const val TITLE_MAX_CHARS = 120
 private const val DAYS = 30
 private const val MAX_TODOS = 6
 private const val MAX_EVENTS = 4
+private const val UPCOMING_DAYS = 30
 
 /** What Yaja has saved. Null means it isn't known: an index not built yet, or a read that failed. */
 internal data class JournalWidgetSources(
@@ -194,12 +195,13 @@ private fun eventsSection(
     locked: Boolean,
     items: JSONArray
 ): JSONObject {
-    val events = rows.filter { it.date == today.toString() }
-        .distinctBy(ids::of)
-        .map { it to eventStart(it) }
+    val dated = rows.mapNotNull { event -> event.date.toDate()?.let { it to event } }
+        .distinctBy { (_, event) -> ids.of(event) }
+    val events = dated.filter { it.first == today }
+        .map { (_, event) -> event to eventStart(event) }
         .sortedWith(compareBy<Pair<EventIndexEntity, LocalTime?>, LocalTime?>(nullsLast()) { it.second }
             .thenBy { it.first.entryIndex })
-    for ((event, start) in events.take(MAX_EVENTS)) {
+    fun list(event: EventIndexEntity, start: LocalTime?) {
         val item = JSONObject()
             .put("id", ids.of(event))
             .put("date", event.date)
@@ -208,7 +210,25 @@ private fun eventsSection(
         if (!locked) widgetTitle(withoutLeadingTime(event.displayText))?.let { item.put("title", it) }
         items.put(item)
     }
-    return JSONObject().put("count", events.size).put("today", items)
+    val section = JSONObject().put("count", events.size)
+    if (events.isNotEmpty()) {
+        events.take(MAX_EVENTS).forEach { (event, start) -> list(event, start) }
+        return section.put("today", items)
+    }
+
+    // Nothing today, so what comes next. Before its day, an entry's recorded time is only when it
+    // was written, so just a time in the text counts as the start.
+    val ahead = dated.filter { it.first > today && it.first <= today.plusDays(UPCOMING_DAYS.toLong()) }
+        .map { (date, event) -> Triple(date, event, parseEventTime(event.mentionedTime)) }
+        .sortedWith(compareBy<Triple<LocalDate, EventIndexEntity, LocalTime?>> { it.first }
+            .thenBy(nullsLast<LocalTime>()) { it.third }
+            .thenBy { it.second.entryIndex })
+    ahead.take(MAX_EVENTS).forEach { (_, event, start) -> list(event, start) }
+    val perDay = ahead.groupingBy { it.first }.eachCount()
+    return section
+        .put("today", JSONArray())
+        .put("upcoming", items)
+        .put("upcomingCounts", JSONArray((1L..UPCOMING_DAYS).map { perDay[today.plusDays(it)] ?: 0 }))
 }
 
 private val eventTime =
