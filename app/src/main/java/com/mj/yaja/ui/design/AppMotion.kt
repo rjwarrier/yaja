@@ -41,6 +41,12 @@ private val MaterialEmphasizedEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 
 val LocalAnimationPreference = staticCompositionLocalOf { AnimationPreference.FULL }
 
+/**
+ * Whether content animates in by itself when it first appears. Off inside the navigation host, where
+ * the screen is already sliding in: two or three entrances on top of each other made tabs stutter.
+ */
+val LocalContentEntrance = staticCompositionLocalOf { true }
+
 fun AnimationPreference.scaledDuration(baseMillis: Int): Int =
     when (this) {
         AnimationPreference.FULL -> baseMillis
@@ -226,7 +232,7 @@ fun ProvideAnimationPreference(
 @Composable
 fun rememberAppEntrance(delayMillis: Long = 90L): Boolean {
     val animationPreference = LocalAnimationPreference.current
-    if (animationPreference == AnimationPreference.OFF) return true
+    if (animationPreference == AnimationPreference.OFF || !LocalContentEntrance.current) return true
     var entered by remember { mutableStateOf(false) }
     LaunchedEffect(animationPreference, delayMillis) {
         entered = false
@@ -246,7 +252,7 @@ fun AppStaggeredEntrance(
     content: @Composable () -> Unit
 ) {
     val animationPreference = LocalAnimationPreference.current
-    if (animationPreference == AnimationPreference.OFF) {
+    if (animationPreference == AnimationPreference.OFF || !LocalContentEntrance.current) {
         Box(modifier = modifier) { content() }
         return
     }
@@ -332,6 +338,8 @@ fun AppStaggeredEntrance(
     }
 }
 
+private class FirstReveal(var pending: Boolean = true)
+
 @Composable
 fun AppScreenReveal(
     visible: Boolean,
@@ -345,9 +353,16 @@ fun AppScreenReveal(
         return
     }
 
-    var revealed by remember(key) { mutableStateOf(false) }
+    // Under a screen transition only a later change of [key], such as another day, is animated.
+    val skipFirstReveal = !LocalContentEntrance.current
+    val firstReveal = remember { FirstReveal() }
+    val showAtOnce = remember(key) { skipFirstReveal && firstReveal.pending && visible }
+    var revealed by remember(key) { mutableStateOf(showAtOnce) }
     LaunchedEffect(visible, key, animationPreference) {
-        if (visible) {
+        firstReveal.pending = false
+        if (showAtOnce && visible) {
+            revealed = true
+        } else if (visible) {
             revealed = false
             delay(animationPreference.scaledDelay(36).toLong())
             revealed = true

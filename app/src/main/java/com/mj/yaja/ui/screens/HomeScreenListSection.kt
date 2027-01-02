@@ -1,13 +1,8 @@
 package com.mj.yaja.ui.screens
 
 import com.mj.yaja.ui.theme.LocalSmallDisplay
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -28,17 +23,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.mj.yaja.ui.design.LocalAnimationPreference
 import com.mj.yaja.ui.design.itemSpring
-import com.mj.yaja.ui.design.enterOrNone
-import com.mj.yaja.ui.design.scaledDelay
-import com.mj.yaja.ui.design.scaledDuration
-import com.mj.yaja.data.AnimationPreference
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
@@ -47,7 +34,6 @@ import com.mj.yaja.data.DueRevisitItem
 import com.mj.yaja.data.EntryStyle
 import com.mj.yaja.data.KeywordDefinition
 import java.time.LocalDate
-import kotlinx.coroutines.delay
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
 
@@ -119,17 +105,7 @@ internal fun HomeLoadedEntriesSection(
                                                 1f
                                         }
                                 val preference = LocalAnimationPreference.current
-                                var appeared by remember { mutableStateOf(false) }
-                                LaunchedEffect(Unit) {
-                                        if (preference == AnimationPreference.OFF) {
-                                                appeared = true
-                                        } else {
-                                                val scaledDelay = preference.scaledDelay((index * 40).coerceAtMost(200))
-                                                delay(scaledDelay.toLong())
-                                                appeared = true
-                                        }
-                                }
-                                val baseModifier =
+                                val itemModifier =
                                         Modifier.animateItem(
                                                 fadeInSpec = preference.itemSpring(
                                                         stiffness = Spring.StiffnessLow
@@ -145,19 +121,7 @@ internal fun HomeLoadedEntriesSection(
                                                 scaleX = scale
                                                 scaleY = scale
                                         }
-                                val itemModifier = baseModifier
-                                AnimatedVisibility(
-                                        visible = appeared,
-                                        enter = preference.enterOrNone(
-                                                slideInVertically(
-                                                        tween(
-                                                                preference.scaledDuration(220),
-                                                                easing = FastOutSlowInEasing
-                                                        )
-                                                ) { it / 3 } + fadeIn(tween(preference.scaledDuration(220)))
-                                        ),
-                                        modifier = itemModifier
-                                ) {
+                                Box(modifier = itemModifier) {
                                         JournalEntryItem(
                                                 trailingControl = if (enableDragAndDrop && selectedEntryItemIds.isEmpty() && reorderedEntryItems.size > 1) {
                                                         {

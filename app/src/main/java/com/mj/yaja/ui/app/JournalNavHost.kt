@@ -1,5 +1,7 @@
 package com.mj.yaja.ui.app
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.mj.yaja.ui.design.LocalContentEntrance
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -27,6 +29,7 @@ fun JournalNavHost(
     isDrawerOpen: Boolean
 ) {
     val motionPreference = LocalAnimationPreference.current
+    CompositionLocalProvider(LocalContentEntrance provides false) {
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -85,5 +88,6 @@ fun JournalNavHost(
             viewModel = viewModel,
             onOpenDrawer = onOpenDrawer
         )
+    }
     }
 }

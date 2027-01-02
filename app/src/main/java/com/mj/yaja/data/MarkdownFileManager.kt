@@ -661,8 +661,8 @@ class MarkdownFileManager(
     fun getDailyMetricsSnapshotForDates(dates: Iterable<LocalDate>): Map<LocalDate, DailyJournalMetrics> =
         journalQueryService.getDailyMetricsSnapshotForDates(dates)
 
-    fun getWordCountSnapshotSince(startDate: LocalDate): Map<LocalDate, Int> =
-        journalQueryService.getWordCountSnapshotSince(startDate)
+    fun getWordCountSnapshotSince(startDate: LocalDate, relistFiles: Boolean): Map<LocalDate, Int> =
+        journalQueryService.getWordCountSnapshotSince(startDate, relistFiles)
 
     fun searchEntries(query: String): List<SearchResult> =
         journalSearchService.searchEntries(query)

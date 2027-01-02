@@ -115,6 +115,25 @@ internal fun filterDatesForStatisticsRange(
                 (range.end == null || date <= range.end)
         }
 
+/**
+ * The entry total to save for Home after a statistics run, or null to keep the saved one: only a
+ * count of every day qualifies, and not if entries were added or deleted while it ran. A far lower
+ * count more likely means unreadable files, and saving it would hide the missing-entries warning.
+ */
+internal fun entryCountToSave(
+    period: StatisticsPeriod,
+    counted: Int,
+    savedAtStart: Int,
+    savedNow: Int
+): Int? =
+    counted.takeIf {
+        period == StatisticsPeriod.ALL_TIME &&
+            savedAtStart == savedNow &&
+            counted > 0 &&
+            counted != savedNow &&
+            counted >= savedNow * 0.8
+    }
+
 internal fun analyzeEntryForStatistics(
     entry: String,
     useMLKit: Boolean,

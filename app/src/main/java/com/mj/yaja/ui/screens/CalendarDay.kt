@@ -1,13 +1,9 @@
 package com.mj.yaja.ui.screens
 
-import androidx.compose.animation.*
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import com.mj.yaja.ui.design.LocalAnimationPreference
-import com.mj.yaja.ui.design.floatSpring
-import com.mj.yaja.ui.design.floatTween
-import com.mj.yaja.ui.design.enterOrNone
-import com.mj.yaja.ui.design.exitOrNone
 import com.mj.yaja.data.AnimationPreference
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -83,19 +79,17 @@ fun CalendarDay(
         // Today's gentle pulse. Kept as State (no .value read here) so it's consumed inside
         // graphicsLayer's draw-phase lambda below — the cell redraws each frame without recomposing.
         val pulseScale: State<Float> = if (isToday && !isSelected && animationPreference != AnimationPreference.OFF) {
-                val infiniteTransition = rememberInfiniteTransition(label = "TodayPulse")
                 val targetPulse = if (animationPreference == AnimationPreference.REDUCED) 1.01f else 1.03f
                 val duration = if (animationPreference == AnimationPreference.REDUCED) 2400 else 1200
-                infiniteTransition.animateFloat(
-                        initialValue = 1f,
-                        targetValue = targetPulse,
-                        animationSpec =
-                                infiniteRepeatable(
-                                        animation = tween(duration, easing = FastOutSlowInEasing),
-                                        repeatMode = RepeatMode.Reverse
-                                ),
-                        label = "Pulse"
-                )
+                // Twice to catch the eye, then still, so an open calendar stops redrawing.
+                val pulse = remember { Animatable(1f) }
+                LaunchedEffect(targetPulse, duration) {
+                        repeat(2) {
+                                pulse.animateTo(targetPulse, tween(duration, easing = FastOutSlowInEasing))
+                                pulse.animateTo(1f, tween(duration, easing = FastOutSlowInEasing))
+                        }
+                }
+                pulse.asState()
         } else {
                 remember { mutableStateOf(1f) }
         }
@@ -177,30 +171,7 @@ fun CalendarDay(
                                 color = dayColor
                         )
 
-                        AnimatedVisibility(
-                                visible = hasEntries || hasFollowUp,
-                                enter = animationPreference.enterOrNone(
-                                        scaleIn(
-                                                animationSpec =
-                                                        animationPreference.floatSpring(
-                                                                dampingRatio =
-                                                                        Spring.DampingRatioMediumBouncy,
-                                                                stiffness = Spring.StiffnessLow
-                                                        ),
-                                                initialScale = 0f
-                                        ) + fadeIn(animationSpec = animationPreference.floatTween(220))
-                                ),
-                                exit = animationPreference.exitOrNone(
-                                        scaleOut(
-                                                animationSpec =
-                                                        animationPreference.floatSpring(
-                                                                dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                stiffness = Spring.StiffnessLow
-                                                        ),
-                                                targetScale = 0f
-                                        ) + fadeOut(animationSpec = animationPreference.floatTween(180))
-                                )
-                        ) {
+                        if (hasEntries || hasFollowUp) {
                                 Box(
                                         modifier = Modifier.height(
                                                 if (density == CalendarDensityPreference.DENSE) 4.dp else 6.dp

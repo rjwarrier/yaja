@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.mj.yaja.data.database.JournalDatabase
 import com.mj.yaja.data.database.EventIndexEntity
+import com.mj.yaja.data.database.SQL_DATE_BATCH
 import com.mj.yaja.data.storage.JournalStorageFingerprint
 import com.mj.yaja.ui.utils.MarkdownUtils
 import java.time.LocalDate
@@ -122,9 +123,9 @@ class EventIndexRepository private constructor(context: Context) {
         versionCounter.incrementAndGet()
         persistenceScope.launch {
             database.runInTransaction {
-                val dateStrings = dateSet.map { it.toString() }
-                if (dateStrings.isNotEmpty()) {
-                    eventDao.deleteByDates(dateStrings)
+                // Android 11 and older allow only 999 values in one database command.
+                dateSet.map { it.toString() }.chunked(SQL_DATE_BATCH).forEach { batch ->
+                    eventDao.deleteByDates(batch)
                 }
                 if (rebuilt.isNotEmpty()) {
                     eventDao.insertAll(rebuilt)

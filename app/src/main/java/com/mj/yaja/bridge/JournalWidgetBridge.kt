@@ -12,7 +12,6 @@ import com.mj.yaja.data.SettingsRepository
 import com.mj.yaja.data.TodoIndexRepository
 import com.mj.yaja.data.database.JournalDatabase
 import com.mj.yaja.data.database.TodoIndexEntity
-import com.mj.yaja.ui.viewmodel.detectDominantScriptSnapshot
 import java.io.File
 import java.security.SecureRandom
 import java.time.Instant
@@ -183,11 +182,7 @@ internal object JournalWidgetBridge {
         val database = JournalDatabase.getDatabase(app)
         val journal = database.journalCacheDao()
         // Outside the transaction: reading every entry would hold up a save.
-        val languages = journal.getAllDaysSync(JOURNAL_ID).asSequence()
-            .flatMap { it.entries }
-            .map { it.replace(metadata, "") }
-            .groupingBy(::detectDominantScriptSnapshot)
-            .eachCount()
+        val languages = dayLanguages.totals(journal.getAllDaysSync(JOURNAL_ID).map { it.date to it.entries })
         return database.runInTransaction<JournalWidgetSources> {
             val matches = database.keywordMatchDao()
             val matched = matches
@@ -213,7 +208,7 @@ internal object JournalWidgetBridge {
         }
     }
 
-    private val metadata = Regex("<!--.*?-->\\n?")
+    private val dayLanguages = JournalDayLanguages()
 
     /** Whether titles are withheld: a PIN is set and the user hasn't allowed them anyway. */
     private fun isLocked(context: Context): Boolean {

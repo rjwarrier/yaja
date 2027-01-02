@@ -93,7 +93,12 @@ class HeatmapWidgetProvider : AppWidgetProvider() {
         private const val CACHE_TTL_MS = 60_000L
         private const val RECENT_HORIZON_DAYS = 548L // ~18 months
 
+        // Set when the app itself changed the journal: its list of days is already up to date, so
+        // the folder needn't be listed again. The system's own periodic refresh still lists it.
+        @Volatile private var changedInApp = false
+
         fun invalidateCache() {
+            changedInApp = true
             cachedWordCounts = null
             cacheTimestamp = 0L
         }
@@ -322,7 +327,9 @@ class HeatmapWidgetProvider : AppWidgetProvider() {
             val settingsRepo = SettingsRepository.getInstance(context)
             val fileManager = MarkdownFileManager.getInstance(context, settingsRepo)
             val startDate = LocalDate.now().minusDays(RECENT_HORIZON_DAYS - 1)
-            result.putAll(fileManager.getWordCountSnapshotSince(startDate))
+            val relistFiles = !changedInApp
+            changedInApp = false
+            result.putAll(fileManager.getWordCountSnapshotSince(startDate, relistFiles))
             HeatmapLoadResult(wordCounts = result, failed = false)
         } catch (_: Exception) {
             HeatmapLoadResult(wordCounts = result, failed = true)

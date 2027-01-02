@@ -6,6 +6,9 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
+/** How many dates go in one delete: Android 11 and older allow at most 999 values per command. */
+internal const val SQL_DATE_BATCH = 500
+
 @Dao
 interface TodoIndexDao {
     @Query("SELECT * FROM todo_index ORDER BY date DESC, entryIndex ASC, lineIndexInEntry ASC")

@@ -48,18 +48,28 @@ object KeywordMatcher {
         date: String,
         keyword: KeywordDefinition,
         fuzzyThreshold: Float = 0.90f
+    ): List<KeywordMatch> =
+        findMatches(PreparedEntry(entry), entryIndex, date, PreparedKeyword(keyword), fuzzyThreshold)
+
+    /** The same search with the repeated work done once, for scanning many entries and keywords. */
+    internal fun findMatches(
+        entry: PreparedEntry,
+        entryIndex: Int,
+        date: String,
+        prepared: PreparedKeyword,
+        fuzzyThreshold: Float
     ): List<KeywordMatch> {
+        val keyword = prepared.keyword
         if (!keyword.isEnabled) return emptyList()
 
-        val cleaned = stripTimestamps(entry)
+        val cleaned = entry.cleaned
         if (cleaned.isBlank()) return emptyList()
 
         val results = mutableListOf<KeywordMatch>()
         val occupiedRanges = linkedSetOf<IntRange>()
 
         // 1. Exact canonical name
-        val namePattern = buildPattern(keyword.name)
-        namePattern.findAll(cleaned).forEach { mr ->
+        prepared.namePattern.findAll(cleaned).forEach { mr ->
             if (occupiedRanges.add(mr.range)) {
                 results += KeywordMatch(
                     keywordId  = keyword.id,
@@ -76,20 +86,8 @@ object KeywordMatcher {
         }
 
         // 2. Exact alias matches
-        val normalizedName = keyword.name.trim().lowercase()
-        val distinctAliases = keyword.aliases
-            .asSequence()
-            .map { it.trim() }
-            .filter { it.isNotBlank() }
-            .distinctBy { it.lowercase() }
-            .filter { it.lowercase() != normalizedName }
-            .sortedByDescending { it.length }
-            .toList()
-
-        for (alias in distinctAliases) {
-            if (alias.isBlank()) continue
-            val aliasPattern = buildPattern(alias)
-            aliasPattern.findAll(cleaned).forEach { mr ->
+        for (alias in prepared.aliases) {
+            alias.pattern.findAll(cleaned).forEach { mr ->
                 if (!hasOverlappingRange(occupiedRanges, mr.range)) {
                     occupiedRanges.add(mr.range)
                     results += KeywordMatch(
@@ -110,22 +108,19 @@ object KeywordMatcher {
         // 3. Fuzzy matching — only if nothing exact was found yet
         if (results.isEmpty()) {
             // Tokenise cleaned text into words for fuzzy comparison
-            val words = tokenizeWithRanges(cleaned)
+            val words = entry.words
             // Try fuzzy name
-            val nameTokens = tokenize(keyword.name)
             val fuzzyNameResult = findFuzzyPhrase(
-                words, cleaned, nameTokens, keyword.id, date, entryIndex,
+                words, cleaned, prepared.nameTokens, keyword.id, date, entryIndex,
                 fuzzyThreshold, KeywordMatchType.FUZZY_NAME
             )
             if (fuzzyNameResult != null) results += fuzzyNameResult
 
             // Try fuzzy aliases
             if (results.isEmpty()) {
-                for (alias in distinctAliases) {
-                    if (alias.isBlank()) continue
-                    val aliasTokens = tokenize(alias)
+                for (alias in prepared.aliases) {
                     val fuzzyAliasResult = findFuzzyPhrase(
-                        words, cleaned, aliasTokens, keyword.id, date, entryIndex,
+                        words, cleaned, alias.tokens, keyword.id, date, entryIndex,
                         fuzzyThreshold, KeywordMatchType.FUZZY_ALIAS
                     )
                     if (fuzzyAliasResult != null) {
@@ -183,7 +178,38 @@ object KeywordMatcher {
             .mapNotNull { token -> token.replace(NON_LETTER_DIGIT_REGEX, "").takeIf { it.isNotEmpty() } }
             .toList()
 
-    private data class TokenSpan(
+    /** An entry without its hidden metadata, split into words only if a fuzzy search needs them. */
+    internal class PreparedEntry(entry: String) {
+        val cleaned: String = stripTimestamps(entry)
+        val words: List<TokenSpan> by lazy(LazyThreadSafetyMode.NONE) { tokenizeWithRanges(cleaned) }
+    }
+
+    /** A keyword with its search patterns built. Meant for one rebuild on one thread. */
+    internal class PreparedKeyword(val keyword: KeywordDefinition) {
+        val namePattern: Regex by lazy(LazyThreadSafetyMode.NONE) { buildPattern(keyword.name) }
+        val nameTokens: List<String> by lazy(LazyThreadSafetyMode.NONE) { tokenize(keyword.name) }
+
+        /** Trimmed, without repeats of each other or the name, longest first. */
+        val aliases: List<PreparedAlias> by lazy(LazyThreadSafetyMode.NONE) {
+            val normalizedName = keyword.name.trim().lowercase()
+            keyword.aliases
+                .asSequence()
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+                .distinctBy { it.lowercase() }
+                .filter { it.lowercase() != normalizedName }
+                .sortedByDescending { it.length }
+                .map(::PreparedAlias)
+                .toList()
+        }
+    }
+
+    internal class PreparedAlias(alias: String) {
+        val pattern: Regex = buildPattern(alias)
+        val tokens: List<String> = tokenize(alias)
+    }
+
+    internal data class TokenSpan(
         val normalized: String,
         val raw: String,
         val start: Int,

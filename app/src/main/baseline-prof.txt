@@ -1,0 +1,26 @@
+# Code Android compiles ahead of time when Yaja is installed, so the first launch doesn't have to
+# work it out while running. Covers opening the app and the tabs; Compose ships its own list.
+HSPLcom/mj/yaja/YajaApplication;->**(**)**
+HSPLcom/mj/yaja/YajaApplication$**;->**(**)**
+HSPLcom/mj/yaja/MainActivity;->**(**)**
+HSPLcom/mj/yaja/MainActivity$**;->**(**)**
+HSPLcom/mj/yaja/MainActivityKt**;->**(**)**
+HSPLcom/mj/yaja/data/**;->**(**)**
+HSPLcom/mj/yaja/ui/app/**;->**(**)**
+HSPLcom/mj/yaja/ui/navigation/**;->**(**)**
+HSPLcom/mj/yaja/ui/theme/**;->**(**)**
+HSPLcom/mj/yaja/ui/design/**;->**(**)**
+HSPLcom/mj/yaja/ui/components/**;->**(**)**
+HSPLcom/mj/yaja/ui/utils/**;->**(**)**
+HSPLcom/mj/yaja/ui/viewmodel/**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Dashboard**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Home**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/home/**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/JournalEntry**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Calendar**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Statistics**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/statistics/**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Todos**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Lookback**;->**(**)**
+HSPLcom/mj/yaja/ui/screens/Keywords**;->**(**)**
+Lcom/mj/yaja/**;

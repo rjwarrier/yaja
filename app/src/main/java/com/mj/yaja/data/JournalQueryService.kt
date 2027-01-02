@@ -86,9 +86,9 @@ internal class JournalQueryService(
         return snapshot
     }
 
-    fun getWordCountSnapshotSince(startDate: LocalDate): Map<LocalDate, Int> {
+    fun getWordCountSnapshotSince(startDate: LocalDate, relistFiles: Boolean): Map<LocalDate, Int> {
         val snapshot = linkedMapOf<LocalDate, Int>()
-        allJournalDatesProvider(true)
+        allJournalDatesProvider(relistFiles)
             .asSequence()
             .filter { !it.isBefore(startDate) }
             .sorted()

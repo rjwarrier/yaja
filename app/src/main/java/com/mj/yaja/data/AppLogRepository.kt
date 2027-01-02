@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.documentfile.provider.DocumentFile
 import java.io.File
 import java.io.PrintWriter
+import java.io.RandomAccessFile
 import java.io.StringWriter
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -19,6 +20,7 @@ class AppLogRepository private constructor(
     private val context: Context,
     private val settingsRepository: SettingsRepository
 ) {
+    private val localLogLock = Any()
     private val logScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     fun logInfo(event: String, details: String = "") {
@@ -90,7 +92,9 @@ class AppLogRepository private constructor(
                 true
             } else {
                 val file = localLogFile()
-                if (file.exists()) file.writeText("", Charsets.UTF_8)
+                synchronized(localLogLock) {
+                    if (file.exists()) file.writeText("", Charsets.UTF_8)
+                }
                 true
             }
         }.getOrElse {
@@ -112,7 +116,9 @@ class AppLogRepository private constructor(
                     ?.use { it.write(pruneByRetention(current).toByteArray(Charsets.UTF_8)) }
             } else {
                 val file = localLogFile()
-                if (file.exists()) file.writeText(pruneByRetention(file.readText(Charsets.UTF_8)), Charsets.UTF_8)
+                synchronized(localLogLock) {
+                    if (file.exists()) file.writeText(pruneByRetention(file.readText(Charsets.UTF_8)), Charsets.UTF_8)
+                }
             }
         }.onFailure {
             Log.w(TAG, "Failed to prune app log", it)
@@ -142,8 +148,24 @@ class AppLogRepository private constructor(
     private fun appendLocal(line: String) {
         val file = localLogFile()
         file.parentFile?.mkdirs()
-        val current = if (file.exists()) file.readText(Charsets.UTF_8) else ""
-        file.writeText(trimForAppend(pruneByRetention(current), line), Charsets.UTF_8)
+        synchronized(localLogLock) {
+            // Old events are dropped when the app starts; until the file is full, a line is just added.
+            if (file.length() + line.length <= MAX_LOG_CHARS) {
+                file.appendText(if (endsMidLine(file)) "\n$line" else line, Charsets.UTF_8)
+            } else {
+                val kept = pruneByRetention(file.readText(Charsets.UTF_8))
+                // Leaves room, or a full log would be rewritten for every line again.
+                file.writeText(trimForAppend(kept, line, MAX_LOG_CHARS * 3 / 4), Charsets.UTF_8)
+            }
+        }
+    }
+
+    private fun endsMidLine(file: File): Boolean {
+        if (file.length() == 0L) return false
+        return RandomAccessFile(file, "r").use {
+            it.seek(it.length() - 1)
+            it.read() != '\n'.code
+        }
     }
 
     private fun appendSaf(storageUri: String, line: String) {
@@ -157,13 +179,13 @@ class AppLogRepository private constructor(
             ?.use { it.write(trimForAppend(pruneByRetention(current), line).toByteArray(Charsets.UTF_8)) }
     }
 
-    private fun trimForAppend(current: String, line: String): String {
+    private fun trimForAppend(current: String, line: String, maxChars: Int = MAX_LOG_CHARS): String {
         val next = buildString {
             if (current.isNotBlank()) append(current.trimEnd()).append('\n')
             append(line)
         }
-        if (next.length <= MAX_LOG_CHARS) return next
-        return next.takeLast(MAX_LOG_CHARS).substringAfter('\n', next.takeLast(MAX_LOG_CHARS))
+        if (next.length <= maxChars) return next
+        return next.takeLast(maxChars).substringAfter('\n', next.takeLast(maxChars))
     }
 
     private fun formatLine(level: String, event: String, details: String): String =

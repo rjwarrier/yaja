@@ -1,6 +1,8 @@
 package com.mj.yaja.ui.screens
 
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -14,11 +16,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import com.mj.yaja.ui.design.scaledDuration
 import com.mj.yaja.ui.design.scaledDistance
 import androidx.compose.animation.core.tween
@@ -495,10 +493,11 @@ fun CalendarMonthCoverageSummary(
                 } else {
                         currentMonth.lengthOfMonth()
                 }
-        val entriesInMonth =
+        val entriesInMonth = remember(datesWithEntries, currentMonth, today) {
                 datesWithEntries.count {
                         YearMonth.from(it) == currentMonth && !it.isAfter(today)
                 }
+        }
         val pct = if (denominator > 0) (entriesInMonth * 100) / denominator else 0
 
         Surface(
@@ -530,21 +529,20 @@ fun CalendarMonthCoverageSummary(
                                         ),
                                         label = "month_coverage_progress"
                                 )
-                                val phaseShift = if (preference == AnimationPreference.OFF) {
-                                        remember { mutableStateOf(0f) }
-                                } else {
-                                        rememberInfiniteTransition(label = "month_coverage_wave")
-                                                .animateFloat(
-                                                initialValue = 0f,
-                                                targetValue = 1f,
-                                                animationSpec = infiniteRepeatable(
-                                                        animation = tween(
-                                                                durationMillis = preference.scaledDuration(18000).coerceAtLeast(7200),
-                                                                easing = LinearEasing
+                                // The wave rolls once as the ring fills, then rests: left running, it kept
+                                // the whole screen redrawing for as long as the calendar was open.
+                                val phaseShift = remember { Animatable(0f) }
+                                LaunchedEffect(preference) {
+                                        if (preference != AnimationPreference.OFF) {
+                                                phaseShift.snapTo(0f)
+                                                phaseShift.animateTo(
+                                                        targetValue = 0.125f,
+                                                        animationSpec = tween(
+                                                                durationMillis = preference.scaledDuration(1600),
+                                                                easing = LinearOutSlowInEasing
                                                         )
-                                                ),
-                                                label = "month_coverage_wave_phase"
-                                        )
+                                                )
+                                        }
                                 }
                                 Canvas(
                                         modifier = Modifier.size(if (density == CalendarDensityPreference.DENSE) 40.dp else 48.dp)

@@ -17,8 +17,14 @@
 - Count upcoming events over the same 10 days on Home and Todos.
 - Smooth animations by redrawing only what moves, and open the week strip on the selected day.
 - Reopen Statistics without recalculating every day, which also slowed the next tab opened.
+- Open tabs with one animation instead of several, and keep each tab where it was left.
+- Let an open calendar rest once its ring and today's highlight have moved, which saves battery.
+- Calculate Statistics from saved word counts, and index people and places faster.
+- Do less work after saving an entry, and list custom journal folders with far fewer requests.
 
 ### Fixed
+- Correct Home's entry total whenever Statistics counts every entry.
+- Prevent a likely crash when rebuilding todos and events for journals over 999 days on Android 11 and older.
 - Keep the saved day cache complete after changing the storage location.
 - Close ways past the PIN screen: Back, the side menu, widgets, and reopening after Android closed the app.
 - Keep unsaved writing when the app locks or the phone is rotated.

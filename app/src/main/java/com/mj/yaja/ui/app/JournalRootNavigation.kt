@@ -55,8 +55,28 @@ internal fun NavHostController.journalRootRoute(preference: DefaultScreenPrefere
  */
 internal fun NavHostController.navigateFromRoot(route: String, preference: DefaultScreenPreference) {
     val root = journalRootRoute(preference)
+    val leaving = currentBackStackEntry?.destination?.route
+    val keepTab = root != null && shouldKeepTab(leaving, previousBackStackEntry?.destination?.route, root)
     navigate(route) {
         launchSingleTop = true
-        if (root != null) popUpTo(root) { inclusive = root == route }
+        restoreState = route in REMEMBERED_TABS
+        // The root itself is only uncovered, so it is still where it was left.
+        if (root != null) popUpTo(root) { saveState = keepTab }
     }
 }
+
+/** Tabs that come back scrolled and filtered as they were left. */
+private val REMEMBERED_TABS = setOf(
+    Route.Calendar.path,
+    Route.Lookback.path,
+    Route.Statistics.path,
+    Route.Todos.path,
+    Route.Keywords.path
+)
+
+/**
+ * Whether the tab being left may be remembered: only when it lies directly on the root. Anything
+ * opened on top would be saved with it and come back in place of the tab, an unsaved draft included.
+ */
+internal fun shouldKeepTab(leaving: String?, below: String?, root: String): Boolean =
+    leaving in REMEMBERED_TABS && below == root

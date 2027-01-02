@@ -2588,6 +2588,7 @@ class JournalViewModel(
             }
             val useMLKit = settingsRepository.useMLKitDetection.value
             val textsForMLKit = if (useMLKit) mutableListOf<String>() else null
+            val savedEntryCountAtStart = settingsRepository.lastKnownEntryCount.value
 
             val result = withContext(Dispatchers.IO) {
                 val range =
@@ -2623,10 +2624,14 @@ class JournalViewModel(
                     val entries = fileManager.getEntriesForDate(date)
                     if (entries.isNotEmpty()) {
                         entrySnapshot[date] = entries
-                        metricsSnapshot[date] = DailyJournalMetrics(
-                            entryCount = entries.size,
-                            wordCount = countWordsIgnoringChecklistMarkers(entries)
-                        )
+                        // The count saved with the day, unless the day changed in between.
+                        metricsSnapshot[date] =
+                            fileManager.getDailyMetricsSnapshotForDates(listOf(date))[date]
+                                ?.takeIf { it.entryCount == entries.size }
+                                ?: DailyJournalMetrics(
+                                    entryCount = entries.size,
+                                    wordCount = countWordsIgnoringChecklistMarkers(entries)
+                                )
                     }
                     if (index == 0 || (index + 1) % 40 == 0 || index == allDates.lastIndex) {
                         val loadProgress = ((index + 1).toFloat() / allDates.size.toFloat()) * 0.30f
@@ -2826,6 +2831,12 @@ class JournalViewModel(
             statisticsRangeStart = result.rangeStart
             statisticsRangeEnd = result.rangeEnd
             _allTimeStats.value = stats
+            entryCountToSave(
+                period = period,
+                counted = stats.totalEntries,
+                savedAtStart = savedEntryCountAtStart,
+                savedNow = settingsRepository.lastKnownEntryCount.value
+            )?.let(settingsRepository::setLastKnownEntryCount)
             lastStatisticsRequestKey = requestKey
             lastStatisticsCompletedAt = System.currentTimeMillis()
             _statisticsProgress.value =

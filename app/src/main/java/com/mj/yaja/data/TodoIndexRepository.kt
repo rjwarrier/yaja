@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.mj.yaja.data.database.JournalDatabase
 import com.mj.yaja.data.database.TodoIndexEntity
+import com.mj.yaja.data.database.SQL_DATE_BATCH
 import com.mj.yaja.data.storage.JournalStorageFingerprint
 import java.util.concurrent.atomic.AtomicLong
 import java.time.LocalDate
@@ -223,9 +224,9 @@ class TodoIndexRepository private constructor(context: Context) {
         versionCounter.incrementAndGet()
         persistenceScope.launch {
             database.runInTransaction {
-                val dateStrings = dateSet.map { it.toString() }
-                if (dateStrings.isNotEmpty()) {
-                    todoDao.deleteByDates(dateStrings)
+                // Android 11 and older allow only 999 values in one database command.
+                dateSet.map { it.toString() }.chunked(SQL_DATE_BATCH).forEach { batch ->
+                    todoDao.deleteByDates(batch)
                 }
                 if (rebuilt.isNotEmpty()) {
                     todoDao.insertAll(rebuilt)

@@ -134,7 +134,6 @@ fun CalendarScreen(
                 Box(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
                         AppScreenReveal(
                                 visible = true,
-                                key = uiState.selectedDate,
                                 modifier = Modifier.fillMaxSize()
                         ) {
                                 Column(

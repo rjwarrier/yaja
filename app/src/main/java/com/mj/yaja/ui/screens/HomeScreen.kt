@@ -404,6 +404,14 @@ fun HomeScreenContent(
 
         // Reorderable list state
         val listState = rememberLazyListState()
+        // The list keeps its place between visits, but another day starts from its top.
+        var listedDate by rememberSaveable { mutableStateOf(selectedDate.toString()) }
+        LaunchedEffect(selectedDate) {
+                if (listedDate != selectedDate.toString()) {
+                        listedDate = selectedDate.toString()
+                        listState.scrollToItem(0)
+                }
+        }
         var reorderingDate by remember { mutableStateOf<LocalDate?>(null) }
         val reorderState = rememberReorderableLazyListState(
                 lazyListState = listState,

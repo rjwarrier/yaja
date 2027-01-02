@@ -155,25 +155,8 @@ class JournalStorage(
         val datesWithData = mutableSetOf<LocalDate>()
         if (uriString != null) {
             try {
-                val rootUri = Uri.parse(uriString)
-                val rootDir = DocumentFile.fromTreeUri(context, rootUri) ?: return emptySet()
-                rootDir.listFiles()?.forEach { yearDir ->
-                    if (yearDir.isDirectory && yearDir.name?.toIntOrNull() != null) {
-                        yearDir.listFiles()?.forEach { monthDir ->
-                            if (monthDir.isDirectory && monthDir.name?.toIntOrNull() != null) {
-                                monthDir.listFiles()?.forEach { dayFile ->
-                                    if (dayFile.name?.endsWith(".md") == true) {
-                                        val dateString = (dayFile.name ?: return@forEach).removeSuffix(".md")
-                                        try {
-                                            datesWithData.add(LocalDate.parse(dateString))
-                                        } catch (_: Exception) {
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                val lister = SafFolderLister(context, Uri.parse(uriString), logError)
+                listDayFiles(lister.rootId, lister::children).mapTo(datesWithData) { it.first }
             } catch (e: Exception) {
                 logError("Exception caught", e)
             }
@@ -208,28 +191,11 @@ class JournalStorage(
         uriString: String,
         onProgress: (Int, Int) -> Unit
     ): Int {
-        val files = mutableListOf<Pair<LocalDate, DocumentFile>>()
+        val lister: SafFolderLister
+        val files: List<Pair<LocalDate, ListedDocument>>
         try {
-            val rootUri = Uri.parse(uriString)
-            val rootDir = DocumentFile.fromTreeUri(context, rootUri) ?: return 0
-            rootDir.listFiles()?.forEach { yearDir ->
-                if (yearDir.isDirectory && yearDir.name?.toIntOrNull() != null) {
-                    yearDir.listFiles()?.forEach { monthDir ->
-                        if (monthDir.isDirectory && monthDir.name?.toIntOrNull() != null) {
-                            monthDir.listFiles()?.forEach { dayFile ->
-                                val fileName = dayFile.name ?: return@forEach
-                                if (dayFile.isFile && fileName.endsWith(".md")) {
-                                    runCatching {
-                                        LocalDate.parse(fileName.removeSuffix(".md"))
-                                    }.getOrNull()?.let { date ->
-                                        files.add(date to dayFile)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            lister = SafFolderLister(context, Uri.parse(uriString), logError)
+            files = listDayFiles(lister.rootId, lister::children)
         } catch (e: Exception) {
             logError("Exception caught", e)
             return 0
@@ -243,7 +209,7 @@ class JournalStorage(
             try {
                 val entryName = "journal/${date.year}/${date.format(monthFormatter)}/$date.md"
                 zip.putNextEntry(java.util.zip.ZipEntry(entryName))
-                context.contentResolver.openInputStream(dayFile.uri)?.use { input ->
+                context.contentResolver.openInputStream(lister.uriOf(dayFile))?.use { input ->
                     input.copyTo(zip)
                     copied++
                 }
@@ -551,48 +517,23 @@ class JournalStorage(
 
     private fun createDateMetadataResolver(uriString: String?): (LocalDate) -> Pair<Long, Long>? {
         return if (uriString != null) {
-            val rootUri = Uri.parse(uriString)
-            val rootDir = DocumentFile.fromTreeUri(context, rootUri)
-            if (rootDir == null) {
-                { null }
-            } else {
-                run {
-                    val yearDirs = rootDir.listFiles()
-                        ?.filter { it.isDirectory }
-                        ?.associateBy { it.name.orEmpty() }
-                        .orEmpty()
-                    val monthDirsByYear = mutableMapOf<String, Map<String, DocumentFile>>()
-                    val resolver: (LocalDate) -> Pair<Long, Long>? = { date ->
-                        try {
-                            val yearKey = date.year.toString()
-                            val monthKey = date.format(monthFormatter)
-                            val yearDir = yearDirs[yearKey]
-                            if (yearDir == null) {
-                                null
-                            } else {
-                                val monthDirs = monthDirsByYear.getOrPut(yearKey) {
-                                    yearDir.listFiles()
-                                        ?.filter { it.isDirectory }
-                                        ?.associateBy { it.name.orEmpty() }
-                                        .orEmpty()
-                                }
-                                val monthDir = monthDirs[monthKey]
-                                if (monthDir == null) {
-                                    null
-                                } else {
-                                    val dayFile = monthDir.findFile("$date.md")
-                                    if (dayFile == null) null
-                                    else dayFile.length().coerceAtLeast(0L) to dayFile.lastModified().coerceAtLeast(0L)
-                                }
-                            }
-                        } catch (e: Exception) {
-                            logError("Failed to read file metadata for $date", e)
-                            null
-                        }
-                    }
-                    resolver
+            val lister = SafFolderLister(context, Uri.parse(uriString), logError)
+            // Each folder is listed once, when a date in it is first asked for.
+            val foldersById = mutableMapOf<String, Map<String, ListedDocument>>()
+            fun find(folderId: String, name: String): ListedDocument? =
+                foldersById.getOrPut(folderId) { lister.children(folderId).associateBy { it.name } }[name]
+            val resolver: (LocalDate) -> Pair<Long, Long>? = { date ->
+                try {
+                    find(lister.rootId, date.year.toString())?.takeIf { it.isDirectory }
+                        ?.let { year -> find(year.id, date.format(monthFormatter)) }?.takeIf { it.isDirectory }
+                        ?.let { month -> find(month.id, "$date.md") }
+                        ?.let { it.size.coerceAtLeast(0L) to it.modifiedAt.coerceAtLeast(0L) }
+                } catch (e: Exception) {
+                    logError("Failed to read file metadata for $date", e)
+                    null
                 }
             }
+            resolver
         } else {
             { date ->
                 try {

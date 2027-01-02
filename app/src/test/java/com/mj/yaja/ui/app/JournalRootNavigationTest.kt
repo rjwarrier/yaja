@@ -11,6 +11,16 @@ class JournalRootNavigationTest {
         journalRootRoute(preference) { it in stack }
 
     @Test
+    fun onlyATabDirectlyOnTheRootIsRemembered() {
+        assertEquals(true, shouldKeepTab("calendar", "dashboard", "dashboard"))
+        // Another screen on top, or the root itself, must not be brought back in a tab's place.
+        assertEquals(false, shouldKeepTab(Route.AddEntry.path, "calendar", "dashboard"))
+        assertEquals(false, shouldKeepTab("calendar", "home", "dashboard"))
+        assertEquals(false, shouldKeepTab("home", "dashboard", "dashboard"))
+        assertEquals(false, shouldKeepTab(Route.PinLock.path, null, "dashboard"))
+    }
+
+    @Test
     fun dashboardIsRootWhenAppOpenedOnIt() {
         assertEquals("dashboard", root(DefaultScreenPreference.HOME, "dashboard", "calendar"))
         assertEquals("dashboard", root(DefaultScreenPreference.HOME, "dashboard", "home"))

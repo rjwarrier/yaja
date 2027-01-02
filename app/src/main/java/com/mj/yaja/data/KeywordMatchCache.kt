@@ -126,7 +126,7 @@ class KeywordMatchCache private constructor(private val context: Context) {
                 val newFlatByKeyword = HashMap<String, MutableList<KeywordMatch>>()
                 val newMatchCounts = HashMap<String, Int>()
 
-                val enabledKeywords = keywords.filter { it.isEnabled }
+                val enabledKeywords = keywords.filter { it.isEnabled }.map(KeywordMatcher::PreparedKeyword)
                 val totalEntries = allEntries.values.sumOf { it.size }.coerceAtLeast(1)
                 var processedEntries = 0
                 val rebuildStartedAt = System.currentTimeMillis()
@@ -216,7 +216,7 @@ class KeywordMatchCache private constructor(private val context: Context) {
                 val newFlatByKeyword = HashMap<String, MutableList<KeywordMatch>>()
                 val newMatchCounts = HashMap<String, Int>()
 
-                val enabledKeywords = keywords.filter { it.isEnabled }
+                val enabledKeywords = keywords.filter { it.isEnabled }.map(KeywordMatcher::PreparedKeyword)
                 val orderedDates = dates.sortedDescending()
                 val totalDates = orderedDates.size.coerceAtLeast(1)
                 var processedDates = 0
@@ -304,7 +304,7 @@ class KeywordMatchCache private constructor(private val context: Context) {
         try {
             withContext(Dispatchers.IO) {
                 val dateStr = date.toString()
-                val enabledKeywords = keywords.filter { it.isEnabled }
+                val enabledKeywords = keywords.filter { it.isEnabled }.map(KeywordMatcher::PreparedKeyword)
                 val newMatchesForDate = mutableListOf<KeywordMatch>()
                 val totalEntries = entries.size.coerceAtLeast(1)
                 var processedEntries = 0
@@ -608,12 +608,13 @@ class KeywordMatchCache private constructor(private val context: Context) {
         entry: String,
         entryIndex: Int,
         date: String,
-        keywords: List<KeywordDefinition>,
+        keywords: List<KeywordMatcher.PreparedKeyword>,
         fuzzyThreshold: Float
     ): List<KeywordMatch> {
+        val preparedEntry = KeywordMatcher.PreparedEntry(entry)
         val rawMatches = buildList {
             keywords.forEach { keyword ->
-                addAll(KeywordMatcher.findMatches(entry, entryIndex, date, keyword, fuzzyThreshold))
+                addAll(KeywordMatcher.findMatches(preparedEntry, entryIndex, date, keyword, fuzzyThreshold))
             }
         }
         return KeywordMatcher.resolveOverlappingMatches(rawMatches)
