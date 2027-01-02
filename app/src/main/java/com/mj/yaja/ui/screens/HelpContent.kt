@@ -1,5 +1,10 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.animation.core.Spring
+import com.mj.yaja.ui.design.itemSpring
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.ui.unit.IntSize
+import com.mj.yaja.ui.design.LocalAnimationPreference
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -347,7 +352,12 @@ internal fun CollapsibleHelpCard(
         Column(
             modifier = Modifier
                 .padding(horizontal = 18.dp, vertical = 18.dp)
-                .animateContentSize()
+                .animateContentSize(
+                    animationSpec = LocalAnimationPreference.current.itemSpring(
+                        stiffness = Spring.StiffnessMediumLow,
+                        visibilityThreshold = IntSize.VisibilityThreshold
+                    )
+                )
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

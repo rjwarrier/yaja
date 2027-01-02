@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.ui.unit.IntOffset
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -82,7 +83,7 @@ internal fun <T> SettingsSegmentedChoiceRow(
                 Box(Modifier.width(trackWidth).height(height).clip(shape)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh).padding(3.dp)
                     .selectableGroup().testTag("settings-segments-$title")) {
-                    Box(Modifier.offset(x = offset).width(slot).fillMaxHeight()
+                    Box(Modifier.offset { IntOffset(offset.roundToPx(), 0) }.width(slot).fillMaxHeight()
                         .shadow(1.dp, shape).background(MaterialTheme.colorScheme.surface, shape))
                     Row(Modifier.fillMaxSize()) {
                         options.forEachIndexed { i, (_, value) ->

@@ -1,5 +1,12 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.animation.core.Spring
+import com.mj.yaja.ui.design.itemSpring
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.State
 import com.mj.yaja.ui.theme.LocalSmallDisplay
 import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.animation.AnimatedContent
@@ -14,7 +21,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -218,7 +224,7 @@ fun StarLabelDialog(
 fun UndoDeleteBar(
     visible: Boolean,
     deletedEntryCount: Int,
-    undoCountdownValue: Float,
+    undoCountdownValue: () -> Float,
     onUndo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -257,15 +263,19 @@ fun UndoDeleteBar(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.size(36.dp)) {
+                    val currentCountdown by rememberUpdatedState(undoCountdownValue)
+                    val secondsLeft by remember {
+                        derivedStateOf { kotlin.math.ceil((currentCountdown() * 5).toDouble()).toInt() }
+                    }
                     CircularProgressIndicator(
-                        progress = { undoCountdownValue },
+                        progress = undoCountdownValue,
                         modifier = Modifier.size(36.dp),
                         color = contentColor,
                         trackColor = contentColor.copy(alpha = 0.22f),
                         strokeWidth = 3.dp
                     )
                     Text(
-                        text = "${kotlin.math.ceil((undoCountdownValue * 5).toDouble()).toInt()}",
+                        text = "$secondsLeft",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = contentColor
@@ -766,11 +776,19 @@ private fun HomeDateNavigator(
         remember(selectedDate, dateStripAnchor) {
             ChronoUnit.DAYS.between(dateStripAnchor, selectedDate).toInt().coerceIn(0, dateStripCount - 1)
         }
-    val dateStripState = rememberLazyListState()
-    LaunchedEffect(selectedDate) {
-        val targetIndex = (selectedDateIndex - 3).coerceIn(0, dateStripCount - 7)
-        dateStripState.animateScrollToItem(targetIndex)
+    // Start at the selected day rather than scrolling there from ten years back.
+    val dateStripState = rememberLazyListState(
+        initialFirstVisibleItemIndex = (selectedDateIndex - 3).coerceIn(0, dateStripCount - 7)
+    )
+    suspend fun centerDate(index: Int) {
+        val targetIndex = (index - 3).coerceIn(0, dateStripCount - 7)
+        if (motionPreference == AnimationPreference.OFF) {
+            dateStripState.scrollToItem(targetIndex)
+        } else {
+            dateStripState.animateScrollToItem(targetIndex)
+        }
     }
+    LaunchedEffect(selectedDate) { centerDate(selectedDateIndex) }
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
@@ -897,7 +915,12 @@ private fun HomeDateNavigator(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .animateContentSize()
+                            .animateContentSize(
+                                animationSpec = motionPreference.itemSpring(
+                                    stiffness = Spring.StiffnessMediumLow,
+                                    visibilityThreshold = IntSize.VisibilityThreshold
+                                )
+                            )
                             .padding(
                                 horizontal = headerPaddingHorizontal,
                                 vertical = headerPaddingVertical
@@ -1345,14 +1368,12 @@ private fun HomeDateNavigator(
 
                     Surface(
                         onClick = {
-                            coroutineScope.launch {
-                                dateStripState.animateScrollToItem((index - 3).coerceIn(0, dateStripCount - 7))
-                            }
+                            // Picking another day scrolls through the effect above.
+                            if (isSelected) coroutineScope.launch { centerDate(index) }
                             onSelectDate(date)
                         },
                         modifier = Modifier
                             .width(dateCellWidth)
-                            .animateItem()
                             .graphicsLayer {
                                 scaleX = chipScale
                                 scaleY = chipScale
@@ -1443,6 +1464,7 @@ fun SearchResultsContent(
     onResultClicked: (LocalDate) -> Unit,
     hideTextModeEnabled: Boolean
 ) {
+    val motionPreference = LocalAnimationPreference.current
     Column {
         Text(
             text = pluralStringResource(R.plurals.home_matches_found_count, searchResults.size, searchResults.size),
@@ -1464,9 +1486,9 @@ fun SearchResultsContent(
                     visible = true,
                     index = index,
                     modifier = Modifier.animateItem(
-                        fadeInSpec = spring(stiffness = androidx.compose.animation.core.Spring.StiffnessLow),
-                        fadeOutSpec = spring(stiffness = androidx.compose.animation.core.Spring.StiffnessLow),
-                        placementSpec = spring(
+                        fadeInSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessLow),
+                        fadeOutSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessLow),
+                        placementSpec = motionPreference.itemSpring(
                             dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
                             stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
                         )
@@ -1583,23 +1605,23 @@ fun EmptyEntriesState(
     onIconClick: () -> Unit
 ) {
     val motionPreference = LocalAnimationPreference.current
-    val infiniteTransition = rememberInfiniteTransition(label = "EmptyBreathing")
-    val iconScale by infiniteTransition.animateFloat(
-        initialValue = if (motionPreference == AnimationPreference.OFF) 1f else 0.97f,
-        targetValue = when (motionPreference) {
-            AnimationPreference.FULL -> 1.06f
-            AnimationPreference.REDUCED -> 1.02f
-            AnimationPreference.OFF -> 1f
-        },
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = if (motionPreference == AnimationPreference.REDUCED) 1100 else 1500,
-                easing = FastOutSlowInEasing
+    val iconScale: State<Float> = if (motionPreference == AnimationPreference.OFF) {
+        remember { mutableStateOf(1f) }
+    } else {
+        val infiniteTransition = rememberInfiniteTransition(label = "EmptyBreathing")
+        infiniteTransition.animateFloat(
+            initialValue = 0.97f,
+            targetValue = if (motionPreference == AnimationPreference.REDUCED) 1.02f else 1.06f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(
+                    durationMillis = if (motionPreference == AnimationPreference.REDUCED) 1100 else 1500,
+                    easing = FastOutSlowInEasing
+                ),
+                repeatMode = RepeatMode.Reverse
             ),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "IconScale"
-    )
+            label = "IconScale"
+        )
+    }
 
     AppStaggeredEntrance(
         visible = true,
@@ -1623,8 +1645,8 @@ fun EmptyEntriesState(
                         .size(100.dp)
                         .clickable(onClick = onIconClick)
                         .graphicsLayer {
-                            scaleX = iconScale
-                            scaleY = iconScale
+                            scaleX = iconScale.value
+                            scaleY = iconScale.value
                         }
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -1715,7 +1737,8 @@ private fun HomeTodayFab(
         label = "today_fab_rotation"
     )
 
-    if (showTodayFab || todayFabAlpha > 0.01f) {
+    val todayFabFading by remember { derivedStateOf { todayFabAlpha > 0.01f } }
+    if (showTodayFab || todayFabFading) {
         FloatingActionButton(
             onClick = {
                 if (!drawerOpen) onJumpToToday()

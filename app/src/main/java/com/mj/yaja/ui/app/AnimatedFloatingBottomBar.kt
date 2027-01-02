@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.app
 
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.Crossfade
 import com.mj.yaja.ui.design.tweenSpec
 import androidx.compose.animation.core.Spring
@@ -140,7 +141,7 @@ fun AnimatedFloatingBottomBar(
             Box(modifier = Modifier.height(navigationFabSize).wrapContentWidth()) {
                 Box(
                     modifier = Modifier
-                        .offset(x = indicatorOffset, y = indicatorInset)
+                        .offset { IntOffset(indicatorOffset.roundToPx(), indicatorInset.roundToPx()) }
                         .size(indicatorSize)
                         .background(
                             MaterialTheme.colorScheme.secondaryContainer,

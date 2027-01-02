@@ -1,11 +1,14 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.ui.design.exitOrNone
+import com.mj.yaja.ui.design.enterOrNone
+import com.mj.yaja.ui.design.tweenSpec
+import com.mj.yaja.ui.design.LocalAnimationPreference
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -130,11 +133,16 @@ internal fun ShortcodesScreenContent(
     onEdit: (String, String) -> Unit,
     onDelete: (String) -> Unit
 ) {
+    val motionPreference = LocalAnimationPreference.current
     AnimatedContent(
         targetState = customShortcodes.isEmpty(),
         transitionSpec = {
-            (fadeIn(animationSpec = tween(220)) + slideInVertically(tween(240)) { it / 10 }) togetherWith
-                fadeOut(animationSpec = tween(180))
+            motionPreference.enterOrNone(
+                fadeIn(animationSpec = motionPreference.tweenSpec(220)) +
+                    slideInVertically(motionPreference.tweenSpec(240)) { it / 10 }
+            ) togetherWith motionPreference.exitOrNone(
+                fadeOut(animationSpec = motionPreference.tweenSpec(180))
+            )
         },
         modifier = Modifier.padding(paddingValues),
         label = "ScreenContent"

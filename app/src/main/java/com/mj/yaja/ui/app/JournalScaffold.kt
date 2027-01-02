@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.app
 
+import androidx.compose.runtime.State
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -537,11 +538,12 @@ private fun SquigglyLinearProgressIndicator(
     trackColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceVariant
 ) {
     val motionPreference = LocalAnimationPreference.current
-    val phase = if (motionPreference == AnimationPreference.OFF) {
-        0f
+    // Kept as State and read while drawing, so the wave redraws without recomposing.
+    val phase: State<Float> = if (motionPreference == AnimationPreference.OFF) {
+        remember { mutableStateOf(0f) }
     } else {
         val infiniteTransition = rememberInfiniteTransition(label = "squiggly")
-        val animatedPhase by infiniteTransition.animateFloat(
+        infiniteTransition.animateFloat(
             initialValue = 0f,
             targetValue = 2f * PI.toFloat(),
             animationSpec = infiniteRepeatable(
@@ -557,8 +559,8 @@ private fun SquigglyLinearProgressIndicator(
             ),
             label = "phase"
         )
-        animatedPhase
     }
+    val path = remember { Path() }
 
     Canvas(modifier = modifier) {
         val width = size.width
@@ -574,7 +576,8 @@ private fun SquigglyLinearProgressIndicator(
         )
 
         if (progress > 0f) {
-            val path = Path()
+            path.reset()
+            val currentPhase = phase.value
             val points = 100
             val waveLength = 40.dp.toPx()
             val amplitude = 3.dp.toPx()
@@ -582,7 +585,7 @@ private fun SquigglyLinearProgressIndicator(
             for (i in 0..points) {
                 val x = (i.toFloat() / points.toFloat()) * progressWidth
                 val relativeX = x / waveLength
-                val y = (height / 2) + (amplitude * sin((relativeX * 2 * PI + phase).toDouble())).toFloat()
+                val y = (height / 2) + (amplitude * sin((relativeX * 2 * PI + currentPhase).toDouble())).toFloat()
 
                 if (i == 0) {
                     path.moveTo(x, y)

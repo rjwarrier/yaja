@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -225,12 +226,15 @@ fun SectionHeader(title: String, icon: androidx.compose.ui.graphics.vector.Image
 
         Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 18.dp, bottom = 14.dp).alpha(alpha)
+                modifier = Modifier.padding(top = 18.dp, bottom = 14.dp).graphicsLayer { this.alpha = alpha }
         ) {
                 Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer,
                         shape = RoundedCornerShape(18.dp),
-                        modifier = Modifier.size(40.dp).scale(scale)
+                        modifier = Modifier.size(40.dp).graphicsLayer {
+                                scaleX = scale
+                                scaleY = scale
+                        }
                 ) {
                         Box(
                                 contentAlignment = Alignment.Center,
@@ -394,14 +398,14 @@ fun FlashbackCard(
 @Composable
 fun HighlightCard(date: LocalDate, onClick: () -> Unit, label: String = "") {
         val animationPreference = LocalAnimationPreference.current
-        val alpha = if (animationPreference == AnimationPreference.OFF) {
-                1f
+        // Read while drawing, so the twinkle never recomposes the card.
+        val twinkleAlpha: State<Float> = if (animationPreference == AnimationPreference.OFF) {
+                remember { mutableStateOf(1f) }
         } else {
                 val infiniteTransition = rememberInfiniteTransition(label = "StarTwinkle")
                 val startAlpha = if (animationPreference == AnimationPreference.REDUCED) 0.85f else 0.6f
                 val duration = if (animationPreference == AnimationPreference.REDUCED) 2000 else 1000
-                val alphaState by
-                        infiniteTransition.animateFloat(
+                infiniteTransition.animateFloat(
                                 initialValue = startAlpha,
                                 targetValue = 1f,
                                 animationSpec =
@@ -411,7 +415,6 @@ fun HighlightCard(date: LocalDate, onClick: () -> Unit, label: String = "") {
                                         ),
                                 label = "TwinkleAlpha"
                         )
-                alphaState
         }
 
         ElevatedCard(
@@ -439,8 +442,8 @@ fun HighlightCard(date: LocalDate, onClick: () -> Unit, label: String = "") {
                                         Icon(
                                                 imageVector = Icons.Rounded.Star,
                                                 contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = alpha),
-                                                modifier = Modifier.size(24.dp)
+                                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                                modifier = Modifier.size(24.dp).graphicsLayer { alpha = twinkleAlpha.value }
                                         )
                                 }
                         }

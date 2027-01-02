@@ -33,7 +33,7 @@ fun BoxScope.HomeScreenOverlays(
         onConfirmLabelDialog: () -> Unit,
         showUndoDeleteBar: Boolean,
         deletedEntryCount: Int,
-        undoCountdownValue: Float,
+        undoCountdownValue: () -> Float,
         onUndoDelete: () -> Unit
 ) {
         if (showDayLabelDialog) {

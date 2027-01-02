@@ -113,19 +113,22 @@ fun <T> AnimationPreference.itemSpring(
     dampingRatio: Float = Spring.DampingRatioNoBouncy,
     stiffness: Float = Spring.StiffnessMedium,
     reducedDampingRatio: Float = (dampingRatio + 0.1f).coerceAtMost(1f),
-    reducedStiffness: Float = stiffness * 1.15f
+    reducedStiffness: Float = stiffness * 1.15f,
+    visibilityThreshold: T? = null
 ): FiniteAnimationSpec<T> =
     when (this) {
         AnimationPreference.OFF -> snap()
         AnimationPreference.REDUCED ->
             spring(
                 dampingRatio = reducedDampingRatio,
-                stiffness = reducedStiffness
+                stiffness = reducedStiffness,
+                visibilityThreshold = visibilityThreshold
             )
         AnimationPreference.FULL ->
             spring(
                 dampingRatio = dampingRatio,
-                stiffness = stiffness
+                stiffness = stiffness,
+                visibilityThreshold = visibilityThreshold
             )
     }
 

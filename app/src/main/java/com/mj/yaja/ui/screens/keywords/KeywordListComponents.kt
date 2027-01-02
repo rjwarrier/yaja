@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.runtime.State
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
@@ -134,24 +135,16 @@ internal fun KeywordCard(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val preference = LocalAnimationPreference.current
-    val compactCountAlpha = if (preference == AnimationPreference.OFF) {
-        if (expanded) 0f else 1f
-    } else {
-        animateFloatAsState(
-            targetValue = if (expanded) 0f else 1f,
-            animationSpec = preference.floatTween(180),
-            label = "keyword_compact_count_alpha"
-        ).value
-    }
-    val compactCountScale = if (preference == AnimationPreference.OFF) {
-        if (expanded) 0.92f else 1f
-    } else {
-        animateFloatAsState(
-            targetValue = if (expanded) 0.92f else 1f,
-            animationSpec = preference.floatTween(220),
-            label = "keyword_compact_count_scale"
-        ).value
-    }
+    val compactCountAlpha by animateFloatAsState(
+        targetValue = if (expanded) 0f else 1f,
+        animationSpec = preference.floatTween(180),
+        label = "keyword_compact_count_alpha"
+    )
+    val compactCountScale by animateFloatAsState(
+        targetValue = if (expanded) 0.92f else 1f,
+        animationSpec = preference.floatTween(220),
+        label = "keyword_compact_count_scale"
+    )
 
     ElevatedCard(
         onClick = { expanded = !expanded },
@@ -205,7 +198,7 @@ internal fun KeywordCard(
                         shape = RoundedCornerShape(999.dp),
                         modifier = Modifier
                             .padding(top = 6.dp)
-                            .alpha(compactCountAlpha)
+                            .graphicsLayer { alpha = compactCountAlpha }
                     ) {
                         Text(
                             text = "$matchCount entries",
@@ -337,12 +330,12 @@ private fun KeywordStatusBadge(
 @Composable
 private fun KeywordIndexingIndicator() {
     val preference = LocalAnimationPreference.current
-    val shimmerAlpha = if (preference == AnimationPreference.OFF) {
-        1f
+    val shimmerAlpha: State<Float> = if (preference == AnimationPreference.OFF) {
+        remember { mutableStateOf(1f) }
     } else {
         val startAlpha = if (preference == AnimationPreference.REDUCED) 0.8f else 0.45f
         val duration = if (preference == AnimationPreference.REDUCED) 1800 else 900
-        val shimmerAlphaState by rememberInfiniteTransition(label = "keyword-indexing")
+        rememberInfiniteTransition(label = "keyword-indexing")
             .animateFloat(
                 initialValue = startAlpha,
                 targetValue = 1f,
@@ -352,14 +345,13 @@ private fun KeywordIndexingIndicator() {
                 ),
                 label = "keyword-indexing-alpha"
             )
-        shimmerAlphaState
     }
 
     LinearProgressIndicator(
         modifier = Modifier
             .fillMaxWidth()
             .height(3.dp)
-            .alpha(shimmerAlpha),
+            .graphicsLayer { alpha = shimmerAlpha.value },
         color = MaterialTheme.colorScheme.primary,
         trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
     )

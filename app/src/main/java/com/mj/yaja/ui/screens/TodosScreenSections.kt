@@ -1,5 +1,9 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.foundation.lazy.LazyItemScope
+import com.mj.yaja.data.AnimationPreference
+import com.mj.yaja.ui.design.itemSpring
+import com.mj.yaja.ui.design.LocalAnimationPreference
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -346,25 +350,12 @@ internal fun TodosScreenContent(
                                                 AppStaggeredEntrance(
                                                     visible = entranceTriggered,
                                                     index = (index + 4).coerceAtMost(7),
-                                                    strength = AppEntranceStrength.SUBTLE
+                                                    strength = AppEntranceStrength.SUBTLE,
+                                                    modifier = todoItemMotion(LocalAnimationPreference.current)
                                                 ) {
                                                     DataFontScaleWrapper {
                                                         EventItemCard(
-                                                            item = item,
-                                                            modifier = Modifier.animateItem(
-                                                                fadeInSpec = androidx.compose.animation.core.spring(
-                                                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                    stiffness = Spring.StiffnessLow
-                                                                ),
-                                                                fadeOutSpec = androidx.compose.animation.core.spring(
-                                                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                    stiffness = Spring.StiffnessLow
-                                                                ),
-                                                                placementSpec = androidx.compose.animation.core.spring(
-                                                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                    stiffness = Spring.StiffnessMediumLow
-                                                                )
-                                                            )
+                                                            item = item
                                                         )
                                                     }
                                                 }
@@ -422,27 +413,14 @@ internal fun TodosScreenContent(
                                                 AppStaggeredEntrance(
                                                     visible = entranceTriggered,
                                                     index = (index + 4).coerceAtMost(7),
-                                                    strength = AppEntranceStrength.SUBTLE
+                                                    strength = AppEntranceStrength.SUBTLE,
+                                                    modifier = todoItemMotion(LocalAnimationPreference.current)
                                                 ) {
                                                     DataFontScaleWrapper {
                                                         TodoItemCard(
                                                             item = keyedItem.item,
                                                             renderCheckboxesAsText = renderCheckboxesAsText,
-                                                            onToggle = { onToggleTodo(keyedItem.item) },
-                                                            modifier = Modifier.animateItem(
-                                                                fadeInSpec = androidx.compose.animation.core.spring(
-                                                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                    stiffness = Spring.StiffnessLow
-                                                                ),
-                                                                fadeOutSpec = androidx.compose.animation.core.spring(
-                                                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                    stiffness = Spring.StiffnessLow
-                                                                ),
-                                                                placementSpec = androidx.compose.animation.core.spring(
-                                                                    dampingRatio = Spring.DampingRatioNoBouncy,
-                                                                    stiffness = Spring.StiffnessMediumLow
-                                                                )
-                                                            )
+                                                            onToggle = { onToggleTodo(keyedItem.item) }
                                                         )
                                                     }
                                                 }
@@ -493,27 +471,14 @@ internal fun TodosScreenContent(
                                         AppStaggeredEntrance(
                                             visible = entranceTriggered,
                                             index = (index + 4).coerceAtMost(7),
-                                            strength = AppEntranceStrength.SUBTLE
+                                            strength = AppEntranceStrength.SUBTLE,
+                                            modifier = todoItemMotion(LocalAnimationPreference.current)
                                         ) {
                                             DataFontScaleWrapper {
                                                 TodoItemCard(
                                                     item = keyedItem.item,
                                                     renderCheckboxesAsText = renderCheckboxesAsText,
-                                                    onToggle = { onToggleTodo(keyedItem.item) },
-                                                    modifier = Modifier.animateItem(
-                                                        fadeInSpec = androidx.compose.animation.core.spring(
-                                                            dampingRatio = Spring.DampingRatioNoBouncy,
-                                                            stiffness = Spring.StiffnessLow
-                                                        ),
-                                                        fadeOutSpec = androidx.compose.animation.core.spring(
-                                                            dampingRatio = Spring.DampingRatioNoBouncy,
-                                                            stiffness = Spring.StiffnessLow
-                                                        ),
-                                                        placementSpec = androidx.compose.animation.core.spring(
-                                                            dampingRatio = Spring.DampingRatioNoBouncy,
-                                                            stiffness = Spring.StiffnessMediumLow
-                                                        )
-                                                    )
+                                                    onToggle = { onToggleTodo(keyedItem.item) }
                                                 )
                                             }
                                         }
@@ -542,3 +507,11 @@ internal fun List<TodoItem>.withDuplicateHashCounters(): List<KeyedTodoItem> {
         KeyedTodoItem(item, duplicateIndex)
     }
 }
+
+/** Must be applied to a list item's outermost layout; lazy lists ignore it on nested content. */
+private fun LazyItemScope.todoItemMotion(motionPreference: AnimationPreference): Modifier =
+    Modifier.animateItem(
+        fadeInSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessLow),
+        placementSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessMediumLow),
+        fadeOutSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessLow)
+    )

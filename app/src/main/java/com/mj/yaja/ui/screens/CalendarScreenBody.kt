@@ -1,5 +1,7 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -528,8 +530,11 @@ fun CalendarMonthCoverageSummary(
                                         ),
                                         label = "month_coverage_progress"
                                 )
-                                val phaseShift by rememberInfiniteTransition(label = "month_coverage_wave")
-                                        .animateFloat(
+                                val phaseShift = if (preference == AnimationPreference.OFF) {
+                                        remember { mutableStateOf(0f) }
+                                } else {
+                                        rememberInfiniteTransition(label = "month_coverage_wave")
+                                                .animateFloat(
                                                 initialValue = 0f,
                                                 targetValue = 1f,
                                                 animationSpec = infiniteRepeatable(
@@ -540,6 +545,7 @@ fun CalendarMonthCoverageSummary(
                                                 ),
                                                 label = "month_coverage_wave_phase"
                                         )
+                                }
                                 Canvas(
                                         modifier = Modifier.size(if (density == CalendarDensityPreference.DENSE) 40.dp else 48.dp)
                                 ) {
@@ -553,7 +559,7 @@ fun CalendarMonthCoverageSummary(
                                                 sweepAngle = 360f,
                                                 amplitude = 0.9.dp.toPx(),
                                                 waves = 8,
-                                                phaseShift = phaseShift,
+                                                phaseShift = phaseShift.value,
                                                 color = trackColor,
                                                 strokeWidth = strokeWidth
                                         )
@@ -565,7 +571,7 @@ fun CalendarMonthCoverageSummary(
                                                         sweepAngle = 360f * animatedProgress,
                                                         amplitude = 0.9.dp.toPx(),
                                                         waves = 8,
-                                                        phaseShift = phaseShift,
+                                                        phaseShift = phaseShift.value,
                                                         color = progressColor,
                                                         strokeWidth = strokeWidth
                                                 )

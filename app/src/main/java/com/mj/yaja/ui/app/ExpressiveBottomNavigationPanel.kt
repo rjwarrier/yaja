@@ -1,5 +1,6 @@
 package com.mj.yaja.ui.app
 
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -255,10 +256,12 @@ fun ExpressiveBottomNavigationPanel(
 
                     Box(
                         modifier = Modifier
-                            .offset(
-                                x = animatedIndicatorOffset,
-                                y = (containerHeight - indicatorHeight) / 2
-                            )
+                            .offset {
+                                IntOffset(
+                                    animatedIndicatorOffset.roundToPx(),
+                                    ((containerHeight - indicatorHeight) / 2).roundToPx()
+                                )
+                            }
                             .width(animatedIndicatorWidth)
                             .height(indicatorHeight)
                             .graphicsLayer {

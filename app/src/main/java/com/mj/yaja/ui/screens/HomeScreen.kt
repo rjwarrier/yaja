@@ -1,5 +1,7 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.ui.MotionDurationScale
+import kotlinx.coroutines.withContext
 import com.mj.yaja.ui.app.bottomPanelHeight
 import com.mj.yaja.data.DayHeaderMode
 import androidx.compose.animation.*
@@ -103,10 +105,14 @@ fun HomeScreen(
         LaunchedEffect(lastDeleted) {
                 if (lastDeleted != null) {
                         undoCountdown.snapTo(1f)
-                        undoCountdown.animateTo(
-                                targetValue = 0f,
-                                animationSpec = tween(durationMillis = 5000, easing = LinearEasing)
-                        )
+                        // This ring is also the undo timer, so it must last five real seconds
+                        // even when Android's own animation speed is changed or turned off.
+                        withContext(RealTimeMotion) {
+                                undoCountdown.animateTo(
+                                        targetValue = 0f,
+                                        animationSpec = tween(durationMillis = 5000, easing = LinearEasing)
+                                )
+                        }
                         viewModel.finalizeDeleteCountdown()
                 }
         }
@@ -293,7 +299,7 @@ fun HomeScreen(
                         },
                         showUndoDeleteBar = lastDeleted != null,
                         deletedEntryCount = lastDeleted?.entries?.size ?: 0,
-                        undoCountdownValue = undoCountdown.value,
+                        undoCountdownValue = { undoCountdown.value },
                         onUndoDelete = { viewModel.undoDelete() }
                 )
 }
@@ -807,3 +813,6 @@ internal fun DueRevisitCard(
         }
 }
 
+private object RealTimeMotion : MotionDurationScale {
+        override val scaleFactor: Float = 1f
+}

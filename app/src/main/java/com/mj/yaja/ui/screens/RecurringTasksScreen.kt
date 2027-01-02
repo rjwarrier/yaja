@@ -1,14 +1,18 @@
 package com.mj.yaja.ui.screens
 
+import com.mj.yaja.data.AnimationPreference
+import com.mj.yaja.ui.design.exitOrNone
+import com.mj.yaja.ui.design.enterOrNone
+import com.mj.yaja.ui.design.itemSpring
+import androidx.compose.animation.core.VisibilityThreshold
+import com.mj.yaja.ui.design.tweenSpec
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -216,15 +220,16 @@ fun RecurringTasksScreen(
         },
         containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
+        val motionPreference = LocalAnimationPreference.current
         AnimatedContent(
             targetState = showEditor,
             transitionSpec = {
                 if (targetState) {
-                    (slideInHorizontally(initialOffsetX = { it }) + fadeIn(animationSpec = tween(300)))
-                        .togetherWith(slideOutHorizontally(targetOffsetX = { -it / 3 }) + fadeOut(animationSpec = tween(300)))
+                    motionPreference.enterOrNone(slideInHorizontally(initialOffsetX = { it }) + fadeIn(animationSpec = motionPreference.tweenSpec(300)))
+                        .togetherWith(motionPreference.exitOrNone(slideOutHorizontally(targetOffsetX = { -it / 3 }) + fadeOut(animationSpec = motionPreference.tweenSpec(300))))
                 } else {
-                    (slideInHorizontally(initialOffsetX = { -it / 3 }) + fadeIn(animationSpec = tween(300)))
-                        .togetherWith(slideOutHorizontally(targetOffsetX = { it }) + fadeOut(animationSpec = tween(300)))
+                    motionPreference.enterOrNone(slideInHorizontally(initialOffsetX = { -it / 3 }) + fadeIn(animationSpec = motionPreference.tweenSpec(300)))
+                        .togetherWith(motionPreference.exitOrNone(slideOutHorizontally(targetOffsetX = { it }) + fadeOut(animationSpec = motionPreference.tweenSpec(300))))
                 }
             },
             label = "editor_transition"
@@ -327,7 +332,14 @@ fun RecurringTasksScreen(
                                 val schedule = remember(item) {
                                     viewModel.getRecurringTaskCardSchedule(item)
                                 }
-                                Box(modifier = Modifier.animateItem()) {
+                                Box(modifier = Modifier.animateItem(
+                                    fadeInSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessMediumLow),
+                                    placementSpec = motionPreference.itemSpring(
+                                        stiffness = Spring.StiffnessMediumLow,
+                                        visibilityThreshold = IntOffset.VisibilityThreshold
+                                    ),
+                                    fadeOutSpec = motionPreference.itemSpring(stiffness = Spring.StiffnessMediumLow)
+                                )) {
                                     RecurringTaskCard(
                                         item = item,
                                         nextDate = schedule.nextDate,
@@ -396,14 +408,15 @@ private fun RecurringTaskCard(
     onDelete: () -> Unit,
     onToggleActive: (Boolean) -> Unit
 ) {
+    val motionPreference = LocalAnimationPreference.current
     val animatedColor by animateColorAsState(
         targetValue = if (item.isActive) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.54f),
-        animationSpec = tween(durationMillis = 250),
+        animationSpec = motionPreference.tweenSpec(250),
         label = "card_color"
     )
     val contentAlpha by animateFloatAsState(
         targetValue = if (item.isActive) 1f else 0.62f,
-        animationSpec = tween(durationMillis = 250),
+        animationSpec = motionPreference.tweenSpec(250),
         label = "content_alpha"
     )
 
@@ -892,17 +905,17 @@ private fun RecurringTaskEditorPage(
                     modifier = Modifier
                         .fillMaxWidth()
                         .animateContentSize(
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioNoBouncy,
+                            animationSpec = LocalAnimationPreference.current.itemSpring(
                                 stiffness = Spring.StiffnessMediumLow
                             )
                         ),
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
+                    val contentMotion = LocalAnimationPreference.current
                     AnimatedContent(
                         targetState = scheduleMode,
-                        transitionSpec = { recurringTaskContentTransition() },
+                        transitionSpec = { recurringTaskContentTransition(contentMotion) },
                         label = "schedule_mode_description"
                     ) { mode ->
                         Text(
@@ -1058,17 +1071,17 @@ private fun RecurringTaskEditorPage(
                     modifier = Modifier
                         .fillMaxWidth()
                         .animateContentSize(
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioNoBouncy,
+                            animationSpec = LocalAnimationPreference.current.itemSpring(
                                 stiffness = Spring.StiffnessMediumLow
                             )
                         ),
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surfaceContainer
                 ) {
+                    val contentMotion = LocalAnimationPreference.current
                     AnimatedContent(
                         targetState = endMode,
-                        transitionSpec = { recurringTaskContentTransition() },
+                        transitionSpec = { recurringTaskContentTransition(contentMotion) },
                         label = "end_mode_content"
                     ) { mode ->
                         Column(
@@ -1325,11 +1338,10 @@ private fun RecurringTaskEditorCard(content: @Composable ColumnScope.() -> Unit)
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow
-                )
-            ),
+                            animationSpec = LocalAnimationPreference.current.itemSpring(
+                                stiffness = Spring.StiffnessMediumLow
+                            )
+                        ),
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
@@ -1413,9 +1425,10 @@ private fun RecurringTaskExecutionPreviewCard(
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
+                val contentMotion = LocalAnimationPreference.current
                 AnimatedContent(
                     targetState = description,
-                    transitionSpec = { recurringTaskContentTransition() },
+                    transitionSpec = { recurringTaskContentTransition(contentMotion) },
                     label = "recurring_task_preview_description"
                 ) { previewText ->
                     Text(
@@ -1460,18 +1473,22 @@ private fun RecurringTaskExecutionPreviewCard(
     }
 }
 
-private fun recurringTaskContentTransition() =
-    (fadeIn(
-        animationSpec = tween(durationMillis = 170, delayMillis = 60, easing = FastOutSlowInEasing)
-    ) + scaleIn(
-        initialScale = 0.985f,
-        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing)
-    )).togetherWith(
-        fadeOut(animationSpec = tween(durationMillis = 110, easing = FastOutSlowInEasing)) +
-            scaleOut(
-                targetScale = 0.985f,
-                animationSpec = tween(durationMillis = 110, easing = FastOutSlowInEasing)
-            )
+private fun recurringTaskContentTransition(motionPreference: AnimationPreference) =
+    motionPreference.enterOrNone(
+        fadeIn(
+            animationSpec = motionPreference.tweenSpec(durationMillis = 170, delayMillis = 60)
+        ) + scaleIn(
+            initialScale = 0.985f,
+            animationSpec = motionPreference.tweenSpec(220)
+        )
+    ).togetherWith(
+        motionPreference.exitOrNone(
+            fadeOut(animationSpec = motionPreference.tweenSpec(110)) +
+                scaleOut(
+                    targetScale = 0.985f,
+                    animationSpec = motionPreference.tweenSpec(110)
+                )
+        )
     )
 
 @Composable
@@ -1510,7 +1527,7 @@ private fun <T> RecurringTaskSegmentedSelector(
             ) {
                 Box(
                     modifier = Modifier
-                        .offset(x = pillOffset)
+                        .offset { IntOffset(pillOffset.roundToPx(), 0) }
                         .width(slotWidth)
                         .fillMaxHeight()
                         .background(
@@ -1532,7 +1549,7 @@ private fun <T> RecurringTaskSegmentedSelector(
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
-                            animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
+                            animationSpec = animationPreference.tweenSpec(180),
                             label = "recurring_task_segment_text_color"
                         )
                         Box(
@@ -1568,13 +1585,14 @@ private fun RecurringTaskOptionChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val motionPreference = LocalAnimationPreference.current
     val backgroundColor by animateColorAsState(
         targetValue = if (selected) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
             MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.66f)
         },
-        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+        animationSpec = motionPreference.tweenSpec(200),
         label = "chip_bg"
     )
     val textColor by animateColorAsState(
@@ -1583,7 +1601,7 @@ private fun RecurringTaskOptionChip(
         } else {
             MaterialTheme.colorScheme.onSurfaceVariant
         },
-        animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
+        animationSpec = motionPreference.tweenSpec(200),
         label = "chip_text"
     )
 

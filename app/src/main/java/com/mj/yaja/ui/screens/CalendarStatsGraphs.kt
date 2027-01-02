@@ -1,13 +1,9 @@
 package com.mj.yaja.ui.screens
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
+import kotlin.math.roundToInt
+import androidx.compose.ui.layout.layout
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,7 +39,6 @@ import androidx.compose.material3.HorizontalDivider
 import com.mj.yaja.ui.design.LocalAnimationPreference
 import com.mj.yaja.ui.design.floatTween
 import com.mj.yaja.ui.design.floatSpring
-import com.mj.yaja.data.AnimationPreference
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -850,105 +845,6 @@ fun YearlyConsistencyGraph(stats: List<Pair<Int, Float>>) {
         }
 }
 
-@Composable
-fun MorphingBackground(
-        modifier: Modifier = Modifier,
-        color: Color = Color.Unspecified
-) {
-        val animationPreference = LocalAnimationPreference.current
-        val backgroundColor =
-                if (color == Color.Unspecified) {
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                } else {
-                        color
-                }
-        val tl: Float
-        val tr: Float
-        val bl: Float
-        val br: Float
-
-        if (animationPreference == AnimationPreference.OFF) {
-                tl = 0.5f
-                tr = 0.5f
-                bl = 0.5f
-                br = 0.5f
-        } else {
-                val infiniteTransition = rememberInfiniteTransition(label = "material_morph")
-                val durationMultiplier = if (animationPreference == AnimationPreference.REDUCED) 2f else 1f
-                val tlMin = if (animationPreference == AnimationPreference.REDUCED) 0.4f else 0.8f
-                val tlMax = if (animationPreference == AnimationPreference.REDUCED) 0.6f else 0.2f
-
-                val trMin = if (animationPreference == AnimationPreference.REDUCED) 0.4f else 0.2f
-                val trMax = if (animationPreference == AnimationPreference.REDUCED) 0.6f else 0.8f
-
-                val blMin = if (animationPreference == AnimationPreference.REDUCED) 0.4f else 0.7f
-                val blMax = if (animationPreference == AnimationPreference.REDUCED) 0.6f else 0.3f
-
-                val brMin = if (animationPreference == AnimationPreference.REDUCED) 0.4f else 0.4f
-                val brMax = if (animationPreference == AnimationPreference.REDUCED) 0.6f else 0.9f
-
-                tr = infiniteTransition.animateFloat(
-                        initialValue = trMin,
-                        targetValue = trMax,
-                        animationSpec =
-                                infiniteRepeatable(
-                                        animation = tween((3200 * durationMultiplier).toInt(), easing = FastOutSlowInEasing),
-                                        repeatMode = RepeatMode.Reverse
-                                ),
-                        label = "tr"
-                ).value
-
-                tl = infiniteTransition.animateFloat(
-                        initialValue = tlMin,
-                        targetValue = tlMax,
-                        animationSpec =
-                                infiniteRepeatable(
-                                        animation = tween((2800 * durationMultiplier).toInt(), easing = FastOutSlowInEasing),
-                                        repeatMode = RepeatMode.Reverse
-                                ),
-                        label = "tl"
-                ).value
-
-                br = infiniteTransition.animateFloat(
-                        initialValue = brMin,
-                        targetValue = brMax,
-                        animationSpec =
-                                infiniteRepeatable(
-                                        animation = tween((3500 * durationMultiplier).toInt(), easing = FastOutSlowInEasing),
-                                        repeatMode = RepeatMode.Reverse
-                                ),
-                        label = "br"
-                ).value
-
-                bl = infiniteTransition.animateFloat(
-                        initialValue = blMin,
-                        targetValue = blMax,
-                        animationSpec =
-                                infiniteRepeatable(
-                                        animation = tween((3000 * durationMultiplier).toInt(), easing = FastOutSlowInEasing),
-                                        repeatMode = RepeatMode.Reverse
-                                ),
-                        label = "bl"
-                ).value
-        }
-
-        Box(
-                modifier =
-                        modifier
-                                .graphicsLayer {
-                                        shape =
-                                                RoundedCornerShape(
-                                                        topStartPercent = (tl * 100).toInt(),
-                                                        topEndPercent = (tr * 100).toInt(),
-                                                        bottomEndPercent = (br * 100).toInt(),
-                                                        bottomStartPercent = (bl * 100).toInt()
-                                                )
-                                        clip = true
-                                }
-                                .background(backgroundColor)
-        )
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun KeywordStatsSection(
@@ -1115,18 +1011,14 @@ private fun RankedKeywordRow(
         containerColor: Color
 ) {
         val preference = LocalAnimationPreference.current
-        val animatedFill = if (preference == AnimationPreference.OFF) {
-                fill.coerceIn(0f, 1f)
-        } else {
-                animateFloatAsState(
+        val animatedFill by animateFloatAsState(
                         targetValue = fill.coerceIn(0f, 1f),
                         animationSpec = preference.floatTween(
                                 durationMillis = 700,
                                 delayMillis = index * 80
                         ),
                         label = "bar_fill"
-                ).value
-        }
+        )
         val rankAlpha = when (index) { 0 -> 1.0f; 1 -> 0.75f; else -> 0.55f }
 
         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -1196,7 +1088,14 @@ private fun RankedKeywordRow(
                         Box(
                                 modifier = Modifier
                                         .fillMaxHeight()
-                                        .fillMaxWidth(animatedFill)
+                                        // Sized during layout so the bar grows without recomposing the row.
+                                        .layout { measurable, constraints ->
+                                                val width = (constraints.maxWidth * animatedFill).roundToInt()
+                                                val placeable = measurable.measure(
+                                                        constraints.copy(minWidth = width, maxWidth = width)
+                                                )
+                                                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+                                        }
                                         .background(
                                                 Brush.horizontalGradient(
                                                         colors = listOf(

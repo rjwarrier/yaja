@@ -1,5 +1,9 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.State
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -45,7 +49,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.mj.yaja.ui.design.LocalAnimationPreference
 import com.mj.yaja.data.AnimationPreference
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -277,14 +280,13 @@ fun LookbackEmptyState() {
                 contentAlignment = Alignment.Center
         ) {
                 val animationPreference = LocalAnimationPreference.current
-                val scale = if (animationPreference == AnimationPreference.OFF) {
-                        1f
+                val scale: State<Float> = if (animationPreference == AnimationPreference.OFF) {
+                        remember { mutableStateOf(1f) }
                 } else {
                         val infiniteTransition = rememberInfiniteTransition(label = "EmptyState")
                         val targetScale = if (animationPreference == AnimationPreference.REDUCED) 1.02f else 1.05f
                         val duration = if (animationPreference == AnimationPreference.REDUCED) 4000 else 2000
-                        val scaleState by
-                                infiniteTransition.animateFloat(
+                        infiniteTransition.animateFloat(
                                         initialValue = 1f,
                                         targetValue = targetScale,
                                         animationSpec =
@@ -303,14 +305,16 @@ fun LookbackEmptyState() {
                                                 ),
                                         label = "IconBreathing"
                                 )
-                        scaleState
                 }
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
                                 imageVector = Icons.Rounded.History,
                                 contentDescription = null,
-                                modifier = Modifier.size(64.dp).scale(scale),
+                                modifier = Modifier.size(64.dp).graphicsLayer {
+                                        scaleX = scale.value
+                                        scaleY = scale.value
+                                },
                                 tint =
                                         MaterialTheme.colorScheme.onSurfaceVariant.copy(
                                                 alpha = 0.2f

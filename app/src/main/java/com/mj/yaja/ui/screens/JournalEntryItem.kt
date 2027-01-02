@@ -1,5 +1,9 @@
 package com.mj.yaja.ui.screens
 
+import kotlin.math.roundToInt
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.runtime.derivedStateOf
 import com.mj.yaja.ui.theme.LocalSmallDisplay
 import android.os.Build
 import android.view.HapticFeedbackConstants
@@ -34,6 +38,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxState
 import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
@@ -167,23 +172,24 @@ fun JournalEntryItem(
                 backgroundContent = {
                         if (!swipeToDeleteEnabled || !isDeleteSwipeArmed) return@SwipeToDismissBox
 
-                        val offset =
-                                try {
-                                        dismissState.requireOffset()
-                                } catch (e: Exception) {
-                                        0f
-                                }
-                        val fraction = (offset.absoluteValue / 300f).coerceIn(0f, 1f)
+                        // Derived, so dragging only recomposes when the icon appears or the
+                        // direction flips. The per-frame progress is read while drawing.
+                        val dismissDirection by remember(dismissState) {
+                                derivedStateOf { dismissState.dismissDirection }
+                        }
+                        val showDeleteIcon by remember(dismissState) {
+                                derivedStateOf { dismissState.swipeFraction() > 0.05f }
+                        }
 
                         val alignment =
-                                when (dismissState.dismissDirection) {
+                                when (dismissDirection) {
                                         SwipeToDismissBoxValue.StartToEnd -> Alignment.CenterStart
                                         SwipeToDismissBoxValue.EndToStart -> Alignment.CenterEnd
                                         else -> Alignment.Center
                                 }
 
                         val color =
-                                if (dismissState.dismissDirection != SwipeToDismissBoxValue.Settled
+                                if (dismissDirection != SwipeToDismissBoxValue.Settled
                                 ) {
                                         MaterialTheme.colorScheme.errorContainer
                                 } else {
@@ -197,19 +203,19 @@ fun JournalEntryItem(
                                                 .padding(horizontal = 24.dp),
                                 contentAlignment = alignment
                         ) {
-                                if (fraction > 0.05f) {
+                                if (showDeleteIcon) {
                                         Icon(
                                                 imageVector = Icons.Rounded.Delete,
                                                 contentDescription = stringResource(R.string.action_delete),
                                                 tint = MaterialTheme.colorScheme.onErrorContainer,
                                                 modifier =
                                                         Modifier.graphicsLayer {
+                                                                val fraction = dismissState.swipeFraction()
                                                                 val s = 0.6f + 0.6f * fraction
                                                                 scaleX = s
                                                                 scaleY = s
                                                                 rotationZ =
-                                                                        if (dismissState
-                                                                                        .dismissDirection ==
+                                                                        if (dismissDirection ==
                                                                                         SwipeToDismissBoxValue
                                                                                                 .EndToStart
                                                                         ) {
@@ -228,18 +234,12 @@ fun JournalEntryItem(
                         }
                 },
                 content = {
-                        val offset =
-                                try {
-                                        dismissState.requireOffset()
-                                } catch (e: Exception) {
-                                        0f
-                                }
                         val wobbleModifier =
-                                if (!swipeToDeleteEnabled && offset != 0f) {
-                                        Modifier.graphicsLayer {
+                                if (!swipeToDeleteEnabled) {
+                                        Modifier.absoluteOffset {
                                                 // Counteract 80% of the swipe for a "wobble" feel
                                                 // in both directions
-                                                translationX = -offset * 0.8f
+                                                IntOffset((-dismissState.offsetOrZero() * 0.8f).roundToInt(), 0)
                                         }
                                 } else Modifier
 
@@ -687,3 +687,14 @@ fun JournalEntryItem(
                 }
         )
 }
+
+/** The swipe distance, or 0 before the row has been measured. */
+private fun SwipeToDismissBoxState.offsetOrZero(): Float =
+        try {
+                requireOffset()
+        } catch (e: IllegalStateException) {
+                0f
+        }
+
+private fun SwipeToDismissBoxState.swipeFraction(): Float =
+        (offsetOrZero().absoluteValue / 300f).coerceIn(0f, 1f)

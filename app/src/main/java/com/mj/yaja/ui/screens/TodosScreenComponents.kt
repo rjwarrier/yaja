@@ -1,5 +1,7 @@
 package com.mj.yaja.ui.screens
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
@@ -57,7 +59,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -318,7 +319,7 @@ internal fun TodoFilterChips(
             ) {
                 Surface(
                     modifier = Modifier
-                        .offset(x = animatedOffset)
+                        .offset { IntOffset(animatedOffset.roundToPx(), 0) }
                         .width(slotWidth)
                         .height(barHeight - (segmentInset * 2)),
                     shape = RoundedCornerShape(12.dp),
@@ -561,7 +562,10 @@ internal fun TodoItemCard(
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(animationSpec = motionPreference.tweenSpec(180))
-            .scale(cardScale)
+            .graphicsLayer {
+                scaleX = cardScale
+                scaleY = cardScale
+            }
             .expressivePressMotion(interactionSource, pressedScale = 0.97f),
         shape = RoundedCornerShape(22.dp),
         color = containerColor,
