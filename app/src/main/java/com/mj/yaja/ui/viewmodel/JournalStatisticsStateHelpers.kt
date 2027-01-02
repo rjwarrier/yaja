@@ -92,6 +92,13 @@ internal fun shouldLoadStatistics(
         now - lastCompletedAt >= freshnessMs
 }
 
+/** The days added, removed or edited since [analyzed] was read. */
+internal fun findChangedStatisticsDates(
+    analyzed: Map<LocalDate, List<String>>,
+    current: Map<LocalDate, List<String>>
+): Set<LocalDate> =
+    (analyzed.keys + current.keys).filterTo(linkedSetOf()) { analyzed[it] != current[it] }
+
 internal fun shouldLoadHeatmap(
     force: Boolean,
     hasHeatmap: Boolean,

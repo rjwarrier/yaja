@@ -151,6 +151,7 @@ class JournalViewModel(
     private data class StatisticsBuildResult(
         val stats: com.mj.yaja.ui.screens.AllTimeStatsData,
         val contributions: LinkedHashMap<LocalDate, DayStatisticsAnalysis>,
+        val entries: Map<LocalDate, List<String>>,
         val rangeStart: LocalDate?,
         val rangeEnd: LocalDate?
     )
@@ -473,6 +474,12 @@ class JournalViewModel(
     private var statisticsRangeStart: LocalDate? = null
     private var statisticsRangeEnd: LocalDate? = null
     private var statisticsContributionCache = linkedMapOf<LocalDate, DayStatisticsAnalysis>()
+    // The entries the contributions above were worked out from, so a later check can tell which
+    // days have changed since, whoever changed them.
+    private var statisticsAnalyzedEntries: Map<LocalDate, List<String>> = emptyMap()
+    // The request that filled the two caches above. Behind latestStatisticsRequestId while a
+    // newer calculation runs, or if it failed, when they don't describe the figures on screen.
+    private var statisticsContributionRequestId = -1L
     private val statisticsIncrementalMutex = Mutex()
     private var lastHeatmapRefreshAt: Long = 0L
     private var lastMonthlyStatsRefreshAt: Long = 0L
@@ -1618,7 +1625,8 @@ class JournalViewModel(
     }
 
     /**
-     * Drops both entry-snapshot caches. A restore, an import, a storage-folder switch or a cache
+     * Drops both entry-snapshot caches and marks the statistics out of date. A restore, an
+     * import, a storage-folder switch or a cache
      * rebuild can change every date at once, so per-date invalidation can't cover them. The two
      * caches are cleared together here because clearing only the lookback one left the dashboard
      * serving Recent previews and word counts from the previous journal.
@@ -1629,6 +1637,9 @@ class JournalViewModel(
             dashboardRecentSnapshotCache.clear()
             dashboardRecentCacheEpoch++
         }
+        // Many days may differ now, so the next visit works everything out again.
+        lastStatisticsCompletedAt = 0L
+        lastHeatmapRefreshAt = 0L
     }
 
     /**
@@ -2478,6 +2489,7 @@ class JournalViewModel(
             freshnessMs = STATS_FRESHNESS_MS
         )
         if (!loadDecision.shouldLoad) {
+            reconcileLoadedStatistics()
             return
         }
         calculateStatsByPeriod(period, startDate, endDate)
@@ -2561,6 +2573,8 @@ class JournalViewModel(
           val requestId = ++latestStatisticsRequestId
           statisticsJob?.cancel()
           lastStatisticsRequestKey = requestKey
+          // Not fresh until this finishes; a failed calculation must not pass for the last good one.
+          lastStatisticsCompletedAt = 0L
           _statisticsSettling.value = true
           _statisticsProgress.value = 0f
           if (_allTimeStats.value == null) {
@@ -2597,6 +2611,7 @@ class JournalViewModel(
                     return@withContext StatisticsBuildResult(
                         stats = emptyAllTimeStatsSnapshot(),
                         contributions = linkedMapOf(),
+                        entries = emptyMap(),
                         rangeStart = rangeStart,
                         rangeEnd = rangeEnd
                     )
@@ -2625,6 +2640,7 @@ class JournalViewModel(
                     return@withContext StatisticsBuildResult(
                         stats = emptyAllTimeStatsSnapshot(),
                         contributions = linkedMapOf(),
+                        entries = emptyMap(),
                         rangeStart = rangeStart,
                         rangeEnd = rangeEnd
                     )
@@ -2793,6 +2809,7 @@ class JournalViewModel(
                         }
                     ),
                     contributions = contributionSnapshot,
+                    entries = entrySnapshot,
                     rangeStart = rangeStart,
                     rangeEnd = rangeEnd
                 )
@@ -2804,6 +2821,8 @@ class JournalViewModel(
             }
             val stats = result.stats
             statisticsContributionCache = result.contributions
+            statisticsAnalyzedEntries = result.entries
+            statisticsContributionRequestId = requestId
             statisticsRangeStart = result.rangeStart
             statisticsRangeEnd = result.rangeEnd
             _allTimeStats.value = stats
@@ -2846,6 +2865,8 @@ class JournalViewModel(
             if (requestId == latestStatisticsRequestId) {
                 _statisticsSettling.value = false
                 _statisticsProgress.value = null
+                // Entries changed while this ran were skipped by the per-day update.
+                reconcileLoadedStatistics()
             }
             if (showToasts && requestId == latestStatisticsRequestId) {
                 _toastEvents.emit("Stats Computed")
@@ -2872,52 +2893,88 @@ class JournalViewModel(
     }
 
     private fun updateLoadedStatisticsForChangedDate(date: LocalDate) {
-        if (_allTimeStats.value == null || _statisticsSettling.value) return
         if (!isDateInsideLoadedStatisticsRange(date)) return
-        if (statisticsContributionCache.isEmpty() && _allTimeStats.value?.totalEntries != 0) {
-            lastStatisticsCompletedAt = 0L
-            return
-        }
+        reconcileLoadedStatistics(onlyDate = date)
+    }
 
+    /**
+     * Brings the loaded figures up to date by re-analysing only the days whose entries differ from
+     * the ones they were worked out from: [onlyDate], or any day when null. Comparing entries,
+     * rather than relying on being told, also covers widgets, Tasker, recurring tasks and files
+     * changed outside the app.
+     *
+     * Does nothing during a full calculation, which calls this itself once it has finished.
+     */
+    private fun reconcileLoadedStatistics(onlyDate: LocalDate? = null) {
+        if (_allTimeStats.value == null || _statisticsSettling.value) return
         viewModelScope.launch(Dispatchers.Default) {
             statisticsIncrementalMutex.withLock {
-                if (_statisticsSettling.value || !isDateInsideLoadedStatisticsRange(date)) return@withLock
+                // A heatmap rebuild under way would overwrite the days corrected below.
+                heatmapJob?.join()
+                val startedAt = System.currentTimeMillis()
+                val requestId = statisticsContributionRequestId
+                if (_statisticsSettling.value || requestId != latestStatisticsRequestId) return@withLock
                 val useMLKit = settingsRepository.useMLKitDetection.value
-                val entries = withContext(Dispatchers.IO) {
-                    fileManager.getEntriesForDate(date)
+                val analyzed = statisticsAnalyzedEntries
+                val range = StatisticsDateRange(start = statisticsRangeStart, end = statisticsRangeEnd)
+                val current = withContext(Dispatchers.IO) {
+                    val dates = onlyDate?.let(::setOf) ?: fileManager.getAllJournalDatesLightweight()
+                    prepareEntriesSnapshot(fileManager, filterDatesForStatisticsRange(dates, range))
                 }
-                val metrics =
-                    if (entries.isEmpty()) {
-                        null
+                val changedDates = findChangedStatisticsDates(
+                    analyzed = if (onlyDate == null) analyzed else analyzed.filterKeys { it == onlyDate },
+                    current = current
+                )
+
+                val contributions = sortedMapOf<LocalDate, DayStatisticsAnalysis>()
+                contributions.putAll(statisticsContributionCache)
+                val analyzedEntries = LinkedHashMap(analyzed)
+                val timeRegex = Regex("""<!--time:(\d{2}):\d{2}""")
+                val metadataRegex = Regex("<!--.*?-->\\n?")
+                changedDates.forEach { date ->
+                    val entries = current[date]
+                    if (entries == null) {
+                        contributions.remove(date)
+                        analyzedEntries.remove(date)
                     } else {
-                        DailyJournalMetrics(
-                            entryCount = entries.size,
-                            wordCount = countWordsIgnoringChecklistMarkers(entries)
+                        contributions[date] = analyzeDayForStatistics(
+                            date = date,
+                            metrics = DailyJournalMetrics(
+                                entryCount = entries.size,
+                                wordCount = countWordsIgnoringChecklistMarkers(entries)
+                            ),
+                            entries = entries,
+                            useMLKit = useMLKit,
+                            timeRegex = timeRegex,
+                            metadataRegex = metadataRegex
                         )
+                        analyzedEntries[date] = entries
                     }
-                val updatedContributions = LinkedHashMap(statisticsContributionCache)
-                if (metrics == null) {
-                    updatedContributions.remove(date)
-                } else {
-                    updatedContributions[date] = analyzeDayForStatistics(
-                        date = date,
-                        metrics = metrics,
-                        entries = entries,
-                        useMLKit = useMLKit,
-                        timeRegex = Regex("""<!--time:(\d{2}):\d{2}"""),
-                        metadataRegex = Regex("<!--.*?-->\\n?")
-                    )
                 }
 
-                statisticsContributionCache = updatedContributions
-                val currentLanguageDistribution = _allTimeStats.value?.languageDistribution.orEmpty()
-                _allTimeStats.value = buildStatsFromContributionCache(
-                    contributions = updatedContributions,
-                    preserveLanguageDistribution = currentLanguageDistribution,
+                // Rebuilt even when no day changed: starred days, template use and the current
+                // streak can move on without an entry changing.
+                val stats = buildStatsFromContributionCache(
+                    contributions = contributions,
+                    preserveLanguageDistribution = _allTimeStats.value?.languageDistribution.orEmpty(),
                     useMLKit = useMLKit
                 )
-                updateLoadedHeatmapForChangedDate(date, metrics?.wordCount)
-                lastStatisticsCompletedAt = System.currentTimeMillis()
+                withContext(Dispatchers.Main) {
+                    // A full calculation may have started meanwhile; its results win.
+                    if (_statisticsSettling.value || requestId != latestStatisticsRequestId) return@withContext
+                    statisticsContributionCache = LinkedHashMap(contributions)
+                    statisticsAnalyzedEntries = analyzedEntries
+                    // Freshness is left alone, so ML Kit's language split, which only a full
+                    // calculation redoes, is never older than STATS_FRESHNESS_MS.
+                    _allTimeStats.value = stats
+                    updateLoadedHeatmap(
+                        dates = if (onlyDate == null) contributions.keys + changedDates else changedDates,
+                        contributions = contributions
+                    )
+                }
+                if (onlyDate == null) {
+                    logPerf("statistics.reconcile", System.currentTimeMillis() - startedAt)
+                }
             }
         }
     }
@@ -2926,16 +2983,20 @@ class JournalViewModel(
         (statisticsRangeStart == null || !date.isBefore(statisticsRangeStart)) &&
             (statisticsRangeEnd == null || !date.isAfter(statisticsRangeEnd))
 
-    private fun updateLoadedHeatmapForChangedDate(date: LocalDate, wordCount: Int?) {
-        if (_heatmapData.value.isEmpty()) return
-        val updatedHeatmap = _heatmapData.value.toMutableMap()
-        if (wordCount == null) {
-            updatedHeatmap.remove(date)
-        } else {
-            updatedHeatmap[date] = wordCount
+    private fun updateLoadedHeatmap(
+        dates: Set<LocalDate>,
+        contributions: Map<LocalDate, DayStatisticsAnalysis>
+    ) {
+        val heatmap = _heatmapData.value
+        if (heatmap.isEmpty()) return
+        val outdated = dates.filter { heatmap[it] != contributions[it]?.totalWordsDelta }
+        if (outdated.isEmpty()) return
+        val updatedHeatmap = heatmap.toMutableMap()
+        outdated.forEach { date ->
+            val wordCount = contributions[date]?.totalWordsDelta
+            if (wordCount == null) updatedHeatmap.remove(date) else updatedHeatmap[date] = wordCount
         }
         _heatmapData.value = updatedHeatmap
-        lastHeatmapRefreshAt = System.currentTimeMillis()
     }
 
     private fun buildStatsFromContributionCache(

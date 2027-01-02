@@ -16,6 +16,7 @@
 - Improve week-strip and clock contrast, and enlarge the "All entries" tap area.
 - Count upcoming events over the same 10 days on Home and Todos.
 - Smooth animations by redrawing only what moves, and open the week strip on the selected day.
+- Reopen Statistics without recalculating every day, which also slowed the next tab opened.
 
 ### Fixed
 - Keep the saved day cache complete after changing the storage location.
@@ -33,6 +34,7 @@
 - Highlight the Journal tab when returning to Home.
 - Start a new entry from Home instead of reopening one last viewed.
 - Keep the five-second undo after deleting when the phone's own animations are turned off.
+- Count entries added or edited while Statistics is still calculating.
 - Follow the animation setting on recurring tasks, shortcodes, help, search results, and the calendar progress ring.
 
 ## 3.2 - December 10, 2026

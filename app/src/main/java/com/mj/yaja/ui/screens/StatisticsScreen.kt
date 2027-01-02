@@ -440,10 +440,11 @@ fun StatisticsScreen(
         }
     }
 
-    // Calculate all-time stats and heatmap data on screen load
+    // Recalculates only when the loaded figures are missing, old, or for another period; otherwise
+    // just the days that changed are updated.
     LaunchedEffect(Unit) {
-        viewModel.calculateStatsByPeriod(StatisticsPeriod.ALL_TIME)
-        viewModel.updateHeatmapData()
+        viewModel.ensureHeatmapDataLoaded()
+        viewModel.ensureStatisticsLoaded(StatisticsPeriod.ALL_TIME)
     }
 
     // Step 1: Pick start date
